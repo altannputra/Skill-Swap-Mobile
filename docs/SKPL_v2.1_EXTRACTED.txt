@@ -1,0 +1,1100 @@
+=== PAGE 1 ===
+ 
+ 
+ 
+ 
+SPESIFIKASI KEBUTUHAN PERANGKAT LUNAK 
+ 
+ 
+ 
+SkillSwap (Peer-to-Peer Skill Sharing Platform) 
+ 
+ 
+ 
+ 
+ 
+ 
+untuk: 
+Mahasiswa Udinus 
+ 
+ 
+ 
+ 
+Dipersiapkan oleh: 
+ 
+A11.2025 16177 - Altan Assyfa Naura Putra 
+A11.2025.16 – Zoyanito Tsaqif 
+ 
+ 
+Program Studi Teknik Informatika 
+FIK - UDINUS 
+Jl. Imam Bonjol no. 207, Semarang 
+ 
+ 
+ 
+ 
+ 
+ 
+Nomor Dokumen Halaman 
+SKPL-SKW-2026-001 
+<#>/<jml # 
+SKPL 
+
+=== PAGE 2 ===
+Program Studi Teknik Informatika SKPL Halaman 2/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+ Program Studi Revisi Revisi: 2.0 Tgl: 28/10/2026 
+
+=== PAGE 3 ===
+Program Studi Teknik Informatika SKPL Halaman 3/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+DAFTAR PERUBAHAN 
+ 
+Revisi Deskripsi 
+A Versi 1.0 - Draft awal SKPL: Konsep barter keahlian dasar, 1 token starter, validasi 
+sesi kode OTP, opt-in lanjut sesi, dan review mutual. 
+B Versi 2.0 - Pemutakhiran menyeluruh berdasarkan PRD v2.0 (Approved for 
+Development): 
+1. Penerapan Ekonomi Token Tertutup (Zero Cash) bergaransi Escrow (1 jam = 1 
+token, starter 3 token). 
+2. Validasi Kehadiran Dua Arah: Dynamic Salted QR Code (TOTP refresh 60 detik) + 4-
+digit OTP fallback. 
+3. Review Deadlock Resolver via Auto-Release SLA (48 Jam) & Smart Booking Timeout 
+(24 Jam). 
+4. Skill Request Board (Reverse Marketplace) & In-App Coordination Chat dengan 
+quick action chips titik temu kampus. 
+5. Anti-Collusion Lock (durasi sesi min 30 menit & pembatasan mutual transfer max 
+2x per 7 hari). 
+6. Dispute Resolution System lengkap dengan audit trail bukti dan hak sanggah 
+(rebuttal 24 jam). 
+7. Trust Score & Academic Portfolio Badges (basis 100 poin, sanksi no-show/late 
+cancel). 
+8. Emergency Faucet (pemulihan saldo darurat 1 token) & Learning Objectives 
+Checklist. 
+9. Role Switcher & Sidang Demo Mode untuk simulasi 2 peran pada 1 perangkat. 
+C Versi 2.1 - Penyelarasan Teknis Arsitektur & Kebutuhan Solo Developer:  
+1. Harmonisasi Kebutuhan Fungsional SKPL -SKW-F01 s/d F16 dengan DFD Level 1 dan dekomposisi 
+Level 2 (1.1-1.4, 2.1-2.4, 4.1-4.4, 6.1-6.4). 
+2. Penegasan F16 (Verifikasi Kual ifikasi Tutor oleh Admin dengan verification_status 
+PENDING/APPROVED/REJECTED dan link portofolio).  
+3. Pembaruan F06 (Multi-Session Tracking via current_session_number dan 
+total_planned_sessions, escrow per 1 jam sesi).  
+4. Standardisasi F14 (Kategori & pro ficiency_level BEGINNER/INTERMEDIATE/ADVANCED).  
+5. Pengetatan F04 (OTP fallback 3 menit/180 detik + brute -force lockout 3x, Dynamic QR TOTP 60 
+detik). 
+6. Penyederhanaan F10 (Lightweight REST Chat API + Quick Action Chips + audit trail sengketa, 
+titik temu upfront spot resmi kampus tanpa peta GPS berbayar).  
+7. Penambahan Subbab Batasan Solo Developer & Rencana Pengembangan Lanjutan (Deferred to 
+Phase 2). 
+D Versi 2.2 (Standarisasi UTS): Rasionalisasi kebutuhan fungsional ke Happy 
+Path untuk efisiensi pemodelan ujian RPL. Disederhanakan menjadi 4 
+proses inti, 4 data store, dan 3 entitas eksternal murni (Learner, Tutor, 
+Admin). Fitur sekunder (Chat, Sengketa, Request Board) dialihkan ke Phase 
+2. 
+ 
+ 
+ 
+INDEX / TGL - A 
+(15/10/20 
+26) 
+B 
+(28/10/20 
+26) 
+C 
+(28/10/2026) 
+D E F G 
+
+=== PAGE 4 ===
+Program Studi Teknik Informatika SKPL Halaman 4/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+Ditulis oleh   Altan 
+A.N.P & 
+Zoyanito T. 
+Altan A.N.P & 
+Zoyanito T. 
+    
+Diperiksa 
+oleh 
+  Dosen 
+Pembimbi 
+ng / 
+Reviewer 
+Dosen 
+Pembimbing / 
+Reviewer 
+    
+Disetujui 
+oleh 
+  Koordinat 
+or TA / 
+Dosen 
+Pengampu 
+Koordinator 
+TA / Dosen 
+Pengampu 
+    
+
+=== PAGE 5 ===
+Program Studi Teknik Informatika SKPL Halaman 5/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+Daftar Isi 
+1. Pendahuluan ................................ ................................ ................................ .......................  6 
+1.1 Tujuan Penulisan Dokumen ................................ ................................ .......................  6 
+1.2 Lingkup Masalah ................................ ................................ ................................ ....... 6 
+1.3 Definisi, Istilah dan Singkatan ................................ ................................ ..................  6 
+1.4 Aturan Penomoran ................................ ................................ ................................ ..... 7 
+1.5 Referensi ................................ ................................ ................................ ...................  7 
+1.6 Deskripsi umum Dokumen (Ikhtisar) ................................ ................................ ......... 7 
+2 Deskripsi Umum Perangkat Lunak ................................ ................................ ...................  8 
+2.1 Deskripsi Umum Sistem ................................ ................................ ............................  8 
+2.2 Karakteristik Pengguna ................................ ................................ ..............................  8 
+2.3 Batasan................................ ................................ ................................ ......................  9 
+2.4 Lingkungan Operasi ................................ ................................ ................................ .. 9 
+3 Deskripsi Kebutuhan ................................ ................................ ................................ ...... 10 
+3.1 Kebutuhan Antarmuka Eksternal ................................ ................................ .............  10 
+3.1.1 Antarmuka pemakai ................................ ................................ ..........................  10 
+3.1.2 Antarmuka Perangkat Keras ................................ ................................ ..............  10 
+3.1.3 Antarmuka Perangkat Lunak ................................ ................................ .............  10 
+3.1.4 Antarmuka Komunikasi ................................ ................................ ....................  10 
+3.2 Kebutuhan Fungsional ................................ ................................ .............................  10 
+3.2.1 Diagram Konteks ................................ ................................ ..............................  12 
+3.2.2 DFD Level 1 ................................ .......................  Error! Bookmark not defined. 
+3.2.2.1 DFD Level 2 <???>................................ .......... Error! Bookmark not defined. 
+3.2.2.2 DFD Level 2 <???> ................................ .......... Error! Bookmark not defined. 
+3.2.3 Data Store ................................ ................................ ................................ ......... 14 
+3.3 Kebutuhan Data ................................ ................................ ................................ ....... 15 
+3.3.1 E-R diagram................................ ................................ ................................ ...... 15 
+3.4 Kebutuhan Non Fungsional ................................ ................................ .....................  15 
+3.5 Batasan Perancangan ................................ ................................ ...............................  17 
+3.6 Kerunutan (traceability) ................................ ................................ ...........................  17 
+3.6.1 Kebutuhan Fungsional vs Proses ................................ ................................ ....... 17 
+3.6.2 Data Store vs E-R ................................ ................................ .............................  18 
+3.7 Ringkasan Kebutuhan ................................ ................................ ..............................  18 
+3.7.1 Kebutuhan Fungsional................................ ................................ .......................  19 
+
+=== PAGE 6 ===
+Program Studi Teknik Informatika SKPL Halaman 6/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+3.7.2 Kebutuhan Non Fungsional ................................ ................................ ...............  19 
+Setelah Daftar Isi Boleh ada Daftar Tabel dan Daftar Gambar 
+
+=== PAGE 7 ===
+Program Studi Teknik Informatika SKPL Halaman 7/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+1. Pendahuluan 
+ 
+1.1 Tujuan Penulisan Dokumen 
+Dokumen SKPL ini dibuat untuk mendefinisikan seluruh kebutuhan fungsional dan 
+non-fungsional dari perangkat lunak SkillSwap. Dokumen ini ditujukan sebagai acuan 
+bagi tim pengembang (developer), penguji (tester), serta dosen pengampu dalam 
+mengevaluasi batasan, fitur, dan arsitektur sistem yang akan dibangun. 
+1.2 Lingkup Masalah 
+SkillSwap adalah platform aplikasi mobile (Flutter) dan backend (Laravel REST API + MySQL) yang 
+memfasilitasi mahasiswa perguruan tinggi untuk saling bertukar keahlian secara peer-to-peer tanpa 
+transaksi uang tunai. Aplikasi ini mengimplementasikan Ekonomi Token Tertutup (Zero Cash) di 
+mana 1 Jam Belajar bernilai 1 Token, dan setiap mahasiswa baru memperoleh saldo awal 3 Token. 
+Sistem mengatasi 4 permasalahan utama: 
+1. Mentoring Satu Arah (Freeloader): Pengguna hanya ingin menerima bimbingan gratis tanpa 
+bersedia berbagi keahlian mereka. 
+2. Ghosting & Ketidakhadiran: Janji temu bimbingan dibatalkan sepihak tanpa sanksi yang adil. 
+3. Review Deadlock: Sesi telah selesai namun salah satu pihak enggan mengisi ulasan sehingga 
+token menggantung selamanya. 
+4. Supply-Demand Mismatch: Mahasiswa yang membutuhkan keahlian spesifik kesulitan 
+menemukan tutor yang relevan. 
+ 
+Solusi utama mencakup penjaminan transaksi via Smart Escrow (hold 1 token per jam sesi), validasi 
+kehadiran tatap muka dua arah (Dynamic QR Code TOTP 60 detik dengan fallback kode 4 -digit OTP 
+masa berlaku 3 menit), perlindungan durasi minimal 30 menit sesi  (anti-collusion), checklist 
+pertanggungjawaban capaian belajar 1 jam sesi, penyelesaian review otomatis (Auto -Release SLA 
+48 Jam), serta pemeliharaan integritas interaksi mahasiswa berbasis Trust Score. 
+ 
+ 
+1.3 Definisi, Istilah dan Singkatan 
+ SKPL: Spesifikasi Kebutuhan Perangkat Lunak. 
+ Learner: Pengguna yang mengajukan permintaan untuk mempelajari suatu 
+skill. 
+ Tutor: Pengguna yang mengajari skill yang dikuasainya. 
+ Token: Nilai barter virtual dalam aplikasi (Zero Cash). 1 Token bernilai setara dengan 1 Jam 
+Belajar. 
+ OTP (One -Time Password) Sesi: 4 digit kode numerik berbasis CSPRNG dengan batas 
+kadaluarsa ketat 3 menit (180 detik) yang muncul di layar Learner sebagai metode fallback 
+jika pemindaian QR Code mengalami kendala teknis kamera. 
+
+=== PAGE 8 ===
+Program Studi Teknik Informatika SKPL Halaman 8/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+ Escrow: Rekening penampungan token sementara oleh sistem yang menahan 1 token 
+Learner sejak pemesanan diajukan hingga kehadiran fisik tervalidasi dan review 
+diserahkan (atau rilis otomatis melalui batas waktu Auto-Release SLA 48 Jam). 
+ 
+ 
+ 
+1.4 Aturan Penomoran 
+Kebutuhan fungsional diberi kode SKPL-SKW-F[Nomor] dan kebutuhan non -
+fungsional diberi kode SKPL-SKW-NF[Nomor]. 
+ 
+ 
+1.5 Referensi 
+ Template SKPL Program Studi Teknik Informatika, FIK - UDINUS. 
+ Dokumentasi Framework Flutter dan Laravel REST API. 
+Product Requirements Document (PRD) SkillSwap Versi 2.0 (Enhanced & Architectural  
+Ready). 
+ 
+1.6 Deskripsi umum Dokumen (Ikhtisar) 
+Dokumen ini terbagi menjadi 3 bab. Bab 1 berisi pendahuluan. Bab 2 menjelaskan 
+deskripsi umum perangkat lunak termasuk pengguna dan  batasan sistem. Bab 3 
+menjabarkan deskripsi kebutuhan sistem secara spesifik, pemodelan data (DFD & 
+ERD), serta kebutuhan non-fungsional. 
+
+=== PAGE 9 ===
+Program Studi Teknik Informatika SKPL Halaman 9/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+2 Deskripsi Umum Perangkat Lunak 
+ 
+ 
+ 
+ 
+2.1 Deskripsi Umum Sistem 
+Sistem SkillSwap bertindak sebagai perantara terintegrasi (Smart Broker) untuk penjadwalan, 
+penjaminan saldo escrow, dan validasi sesi belajar barter antar mahasiswa Universitas Dian 
+Nuswantoro. Sistem menjamin komitmen kedua belah pihak melalui alur utama  (Core Happy Path) 
+yang terstruktur: 
+1. 1. Penelusuran Katalog & Pemesanan Sesi: Learner mencari keahlian yang dibutuhkan pada 
+katalog terverifikasi, memilih jadwal tatap muka dan menyepakati titik temu kampus resmi 
+upfront (Perpustakaan Lt. 2, Gedung H, atau Kantin Kampus). Sistem secara otomatis 
+mengunci (hold) 1 Token milik Learner ke dalam penampungan penjaminan (Smart Escrow). 
+2. 2. Konfirmasi Tutor SLA 24 Jam: Tutor menerima notifikasi pemesanan dan wajib 
+memberikan konfirmasi (Accept/Decline) dalam batas waktu 24 jam. Jika batas waktu 
+terlampaui tanpa konfirmasi, sistem membatalkan pemesanan secara otomatis dan 
+mengembalikan 100% token ke dompet Learner. 
+3. 3. Multi-Session Tracking: Sistem mendukung bimbingan bertahap berkelanjutan (misal 
+paket 3–5 pertemuan), di mana penahanan dan pencairan token escrow dieksekusi secara 
+ketat per 1 jam pertemuan agar adil dan melindungi kedua pihak. 
+4. 4. Proteksi Durasi Minimal 30 Menit: Tombol presensi kehadiran hanya aktif setelah sesi 
+bimbingan berjalan sekurang-kurangnya 30 menit dari waktu mulai guna mencegah 
+kecurangan rotasi token fiktif (anti-collusion). 
+5. Validasi Kehadiran Dua Arah (OTP 4-Digit & Dynamic QR): Di lokasi pertemuan kampus, Learner 
+menampilkan kode 4-digit OTP (masa berlaku ketat 3 menit / 180 detik) dan Dynamic QR Code TOTP 60 
+detik di layarnya. Tutor memindai QR atau mengetikkan kode OTP tersebut ke dalam aplikasinya untuk 
+membuktikan kehadiran fisik kedua belah pihak. 
+5. 6. Checklist Bukti Capaian Belajar: Learner dan Tutor menyepakati dan memverifikasi 1–3 target 
+capaian materi (Proof of Learning) yang telah dipelajari selama 1 jam sesi sebelum status sesi 
+dinyatakan selesai. 
+6. 7. Penilaian (Review) & Pencairan Token Escrow: Learner memberikan rating bintang 1–5 
+dan ulasan sikap/kedisiplinan Tutor. Begitu ulasan diserahkan (atau melalui mekanisme Auto-
+Release SLA 48 Jam jika Learner tidak mengisi review), 1 Token escrow langsung dicairkan ke 
+saldo aktif Tutor dan skor reputasi pengguna (Trust Score) bertambah +2 poin. 
+7. 8. Reputasi Akademik (Trust Score): Sistem memelihara integritas interaksi mahasiswa 
+melalui skor reputasi awal 100 poin, memberikan penghargaan atas sesi sukses, serta 
+menyematkan lencana keahlian akademik bagi tutor berkinerja tinggi. 
+2.2 Karakteristik Pengguna 
+ 
+ 
+Kategori Pengguna Tugas Hak Akses ke aplikasi 
+
+=== PAGE 10 ===
+Program Studi Teknik Informatika SKPL Halaman 10/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+Mahasiswa (Learner & Tutor) Mendaftar akun 
+(@mhs.dinus.ac.id), 
+mendaftarkan keahlian & link 
+portofolio (Tutor), mencari 
+keahlian pada katalog terverifikasi 
+dan mem-booking sesi tatap muka 
+dengan penentuan titik temu 
+kampus upfront (Learner), 
+mengonfirmasi pemesanan masuk 
+SLA 24 jam (Tutor), menampilkan 
+Dynamic QR / memasukkan kode 
+OTP 4-digit 3 menit di lokasi 
+pertemuan kampus, menyepakati 
+checklist capaian belajar 1 jam, 
+mengisi evaluasi ulasan rating 
+bintang 1–5, dan menerima 
+pencairan token escrow (+1 
+token). 
+Modul Mobile Mahasiswa (Profil 
+Keahlian, Katalog Explore, Form 
+Booking Titik Temu, Sesi Aktif & 
+Presensi OTP, Evaluasi Review, 
+Escrow Wallet). 
+Admin (Dosen / Tim Pengelola) Mengelola master data kategori 
+keahlian, memeriksa dan 
+memvalidasi berkas 
+portofolio/KHS calon tutor 
+(Approved/Rejected) sebelum 
+aktif di katalog publik, memantau 
+integritas transaksi token escrow, 
+serta mengawasi data aktivitas 
+bimbingan dan skor reputasi 
+(Trust Score) mahasiswa. 
+Modul Web Admin Dashboard 
+(Master Kategori, Ledger Audit 
+Escrow, Verifikasi Portofolio 
+Tutor, Manajemen Pengguna & 
+Trust Score). 
+Peran Tambahan Deskripsi Tanggung Jawab Hak Akses 
+Sistem Internal (Automated 
+Engine) 
+Mengeksekusi logika pewaktu 
+internal (Auto-Cancel 24 jam jika 
+tutor tidak merespons, Auto-
+Release 48 jam pencairan token 
+jika review pending). 
+Job Scheduler / Database 
+Transaction Engine (ACID-
+compliant). 
+ 
+ 
+2.3 Batasan 
+ Sesi bimbingan SkillSwap difokuskan pada pertemuan tatap muka langsung di titik 
+temu resmi kampus (Perpustakaan Lt. 2, Gedung H, Kantin Kampus) yang telah 
+disepakati saat pemesanan guna menjamin efektivitas transfer keahlian praktis. 
+ Pendaftaran diwajibkan  menggunakan akun email resmi kampus terverifikasi 
+(@mhs.dinus.ac.id). Tombol validasi kehadiran hanya aktif minimal 30 menit pasca 
+jadwal sesi dimulai guna mencegah kecurangan rotasi token fiktif (anti -collusion). 
+Sistem membatasi transaksi barter antara dua akun yang sama maksimal 2 kali dalam 
+rentang waktu 7 hari berturut-turut guna menjaga keadilan perputaran token. 
+ 
+ 
+ 
+
+=== PAGE 11 ===
+Program Studi Teknik Informatika SKPL Halaman 11/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+2.4 Lingkungan Operasi 
+ Server Back -End: PHP 8.2+, Framework Laravel 11 (REST API Architecture), Web Server 
+Nginx/Apache, DBMS MySQL 8.0 dengan isolasi transaksi ACID (InnoDB, lockForUpdate). 
+ Client (Front-End Mobile): Mobile App multiplatform dikembangkan menggunakan Flutter 
+SDK, mendukung kamera perangkat untuk pemindaian QR Code dan local secure storage 
+untuk autentikasi JWT. 
+ Sistem Operasi Client: Android versi 8.0 (Oreo) ke atas dan iOS 13+. 
+
+=== PAGE 12 ===
+Program Studi Teknik Informatika SKPL Halaman 12/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+3 Deskripsi Kebutuhan 
+ 
+3.1 Kebutuhan Antarmuka Eksternal 
+Hanya diisi jika P/L memerlukan fasilitas khusus . 
+ 
+3.1.1 Antarmuka pemakai 
+Antarmuka pengguna smartphone berbasis Material 3 (Flutter) yang responsif dan intuitif. 
+Dilengkapi alur eksplorasi katalog keahlian terverifikasi, form pemesanan sesi terstruktur dengan pilihan 
+preset titik temu kampus, tampilan Dynamic QR Code dengan ind ikator countdown waktu (60 detik), 
+modal dialog input 4-digit OTP (3 menit), serta checklist interaktif capaian belajar 1 jam bimbingan. 
+3.1.2 Antarmuka Perangkat Keras 
+1. Kamera Smartphone: Berfungsi untuk pemindaian Dynamic QR Code oleh Tutor guna validasi 
+kehadiran sesi. 
+2. Layar Sentuh Smartphone: Berfungsi untuk navigasi, menampilkan QR Code beresolusi tinggi 
+bagi Learner, serta input numerik kode OTP cadangan. 
+3. Modul Jaringan Nirkabel (Wi-Fi / 4G / LTE): Untuk transmisi data transaksi API terenkripsi ke 
+server backend. 
+3.1.3 Antarmuka Perangkat Lunak 
+1. Mobile Barcode/QR Scanner Engine (Library mobile_scanner pada Flutter). 
+2. Secure Storage Engine (Flutter Secure Storage / Keychain / Keystore) untuk penyimpanan aman token 
+otentikasi JWT. 
+3. REST  API  Client  (Dio  /  HTTP  Client)  untuk  serialisasi  payload  JSON  terenkripsi  SSL/TLS. 
+4. Task Scheduler (Laravel Task Scheduling / Cron Job) pada server backend untuk eksekusi otomatis Auto-
+Release SLA 48 Jam dan Booking Timeout 24 Jam. 
+3.1.4 Antarmuka Komunikasi 
+1. Protokol Komunikasi: HTTPS (Hypertext Transfer Protocol Secure) dengan enkripsi TLS 1.3 untuk seluruh 
+komunikasi data client-server. 
+2. Format Pertukaran Data: JSON (JavaScript Object Notation) murni pada seluruh endpoint REST API. 
+3. Enkripsi Payload: TOTP Salted Hash berbasis waktu dan booking_code untuk payload Dynamic QR Code. 
+ 
+3.2 Kebutuhan Fungsional 
+Diawali dengan membuat daftar kebutuhan fungsional P/L, lengkap dengan ID dan penjelasan 
+jika perlu. Bisa dibuat dalam bentuk tabel. 
+ 
+ID Kebutuhan Penjelasan 
+ID Kebutuhan Penjelasan 
+SKPL-SKW-
+F01 
+Registrasi Akun Mahasiswa & Starter 3 Token Pengguna mendaftar menggunakan 
+email resmi kampus 
+(@mhs.dinus.ac.id) terverifikasi, 
+
+=== PAGE 13 ===
+Program Studi Teknik Informatika SKPL Halaman 13/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+otomatis memperoleh saldo awal 3 
+Token barter dan inisialisasi skor 
+reputasi (Trust Score) 100 poin. 
+SKPL-SKW-
+F02 
+Manajemen Profil & Portofolio Keahlian Barter Mahasiswa dapat mendaftarkan 
+keahlian barter lengkap dengan 
+taksonomi kategori, tingkat kemahiran 
+(Beginner, Intermediate, Advanced), 
+deskripsi materi ajar, serta lampiran 
+tautan portofolio/KHS. 
+SKPL-SKW-
+F03 
+Verifikasi Kualifikasi Calon Tutor oleh Admin Admin/Dosen Pengelola memeriksa 
+berkas portofolio calon Tutor. Keahlian 
+memiliki status verifikasi (Pending, 
+Approved, Rejected) dan hanya akan 
+aktif di katalog publik setelah 
+memperoleh status Approved dari 
+Admin. 
+SKPL-SKW-
+F04 
+Pencarian Katalog & Pemesanan Sesi (Booking) Learner dapat menelusuri katalog tutor 
+terverifikasi, memilih jadwal tatap 
+muka, dan menentukan titik temu 
+kampus resmi upfront (Perpustakaan 
+Lt. 2, Gedung H, Kantin) beserta 
+catatan meja spesifik. 
+SKPL-SKW-
+F05 
+Penjaminan Saldo Escrow (Lock 1 Token per Jam) Sistem otomatis mengunci (hold) 1 
+Token milik Learner ke dalam status 
+penjaminan (ESCROW_HOLD) secara 
+atomik saat booking diajukan guna 
+menjamin ketersediaan imbalan 
+sebelum bimbingan dimulai. 
+SKPL-SKW-
+F06 
+Konfirmasi Tutor SLA 24 Jam & Multi-Session 
+Tracking 
+Tutor wajib merespons pemesanan 
+maksimal 24 jam (Accept/Decline). Jika 
+batas waktu terlampaui, sistem 
+otomatis me-refund 100% token ke 
+Learner. Sistem juga mendukung 
+pelacakan bimbingan berseri (multi-
+session) secara bertahap. 
+SKPL-SKW-
+F07 
+Proteksi Durasi Sesi Minimal 30 Menit (Anti-
+Collusion) 
+Tombol validasi kehadiran hanya aktif 
+minimal 30 menit setelah jadwal sesi 
+dimulai. Sistem membatasi interaksi 
+barter antar dua akun yang sama 
+maksimal 2 kali per 7 hari guna 
+mencegah kecurangan token farming. 
+SKPL-SKW-
+F08 
+Validasi Kehadiran Dua Arah (OTP 4-Digit & 
+Dynamic QR) 
+Learner menampilkan Dynamic QR 
+Code (TOTP 60s) dan kode fallback 4-
+digit OTP CSPRNG masa berlaku ketat 3 
+menit (180 detik). Tutor menginput 
+kode OTP (maksimal 3x salah) untuk 
+memvalidasi kehadiran tatap muka. 
+SKPL-SKW-
+F09 
+Checklist Bukti Capaian Belajar (Proof of Learning) Learner dan Tutor menyepakati 1–3 
+target capaian belajar saat booking 
+yang wajib dicentang dan diverifikasi 
+saat sesi selesai sebagai bukti 
+
+=== PAGE 14 ===
+Program Studi Teknik Informatika SKPL Halaman 14/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+pertanggungjawaban akademik 
+sebelum sesi dinyatakan rampung. 
+SKPL-SKW-
+F10 
+Penilaian (Review) & Rating Bintang 1–5 Pasca verifikasi kehadiran, Learner 
+mengisi evaluasi bintang 1–5 serta 
+komentar ulasan sikap dan kedisiplinan 
+Tutor yang tersimpan secara permanen 
+pada basis data. 
+SKPL-SKW-
+F11 
+Pencairan Token Escrow (+1 Token) & Pembaruan 
+Trust Score 
+Sistem mencairkan 1 Token escrow ke 
+saldo aktif dompet Tutor pasca 
+pengisian review (atau via Auto-
+Release SLA 48 Jam jika Learner pasif), 
+serta menambahkan +2 poin pada 
+Trust Score kedua pihak atas sesi yang 
+sukses. 
+ID Kebutuhan Penjelasan 
+ 
+Pada subbab berikutnya, buatlah diagram konteks dan DFD level berikutnya. 
+ 
+3.2.1 3.2.1 Diagram Konteks (DFD Level 0) 
+Diagram Konteks memodelkan seluruh batasan sistem informasi SkillSwap sebagai satu lingkaran proses tunggal (0 
+SISTEM INFORMASI SKILLSWAP) yang berinteraksi dengan tiga entitas eksternal murni: Mahasiswa (Learner), 
+Mahasiswa (Tutor), dan Admin (Dosen / Pengelola). Diagram konteks versi UTS ini telah dirasionalisasikan dengan 
+mematuhi standar baku rekayasa perangkat lunak dan notasi Yourdon/DeMarco: entitas eksternal hanya mewakili 
+pihak luar (manusia/organisasi), sedangkan logika pewaktu otomatis adalah mekanisme internal proses sistem. 
+Seluruh aliran data masukan (input) berupa data mentah/transaksi, dan aliran keluaran (output) berupa informasi, 
+status, atau laporan. 
+ 
+Gambar 3.1 Diagram Konteks Sistem SkillSwap (Notasi Yourdon/DeMarco - 3 Entitas Eksternal Murni) 
+1. Rincian Aliran Data Masuk (Input) dan Aliran Informasi Keluar (Output) pada Diagram 
+Konteks: 
+a. Mahasiswa (Learner): 
+   • Input (Data): Data registrasi akun (@mhs.dinus.ac.id), form booking sesi (jadwal 
+bimbingan, catatan titik temu kampus, hold 1 token escrow), kode presensi kehadiran 
+(OTP 4-digit), checklist bukti capaian belajar, nilai rating & ulasan tutor. 
+   • Output (Informasi): Info profil & saldo token aktif (starter modal 3 token), katalog 
+keahlian & profil tutor terverifikasi, status konfirmasi booking sesi & pengingat jadwal, 
+tautan web Google Maps titik temu kampus, konfirmasi presensi sukses & sesi selesai. 
+
+
+=== PAGE 15 ===
+Program Studi Teknik Informatika SKPL Halaman 15/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+b. Mahasiswa (Tutor): 
+   • Input (Data): Data registrasi & profil keahlian barter, tautan portofolio/bukti nilai 
+KHS (SKPL-SKW-F16), konfirmasi booking sesi masuk (accept/decline dalam SLA 24 jam), 
+input kode presensi kehadiran (OTP 4-digit), konfirmasi checklist capaian belajar. 
+   • Output (Informasi): Status verifikasi kelayakan kualifikasi tutor dari admin 
+(Approved/Rejected), notifikasi booking masuk (SLA 24 jam), detail jadwal & catatan 
+titik temu kampus, informasi pencairan token escrow (+1 token), pembaruan skor 
+reputasi (Trust Score). 
+c. Admin (Dosen / Pengelola Sistem): 
+   • Input (Data): Data master kategori keahlian, keputusan verifikasi kualifikasi calon 
+tutor (SKPL-SKW-F16: Approved/Rejected). 
+   • Output (Informasi): Berkas pengajuan portofolio tutor baru menunggu review, 
+laporan statistik aktivitas bimbingan & ledger token. 
+• 3.2.2 Data Flow Diagram (DFD) Level 1 
+• DFD Level 1 merupakan dekomposisi langsung dari Diagram Konteks menjadi empat proses 
+utama bersimbol lingkaran murni (Proses 1.0 s/d 4.0). Arsitektur ini dirancang khusus agar efisien dan 
+jelas dipahami untuk keperluan UTS, berfokus pada alur barter utama (Core Happy Path): dari 
+pendaftaran akun, pemesanan sesi, presensi kehadiran, hingga pencairan token dan pemberian 
+rating. Sistem menyimpan dan mengambil data melalui 4 data store relasional yang digambarkan 
+dengan dua garis horizontal sejajar terbuka (D1 s/d D4), mematuhi prinsip keseimbangan (balancing) 
+dan kaidah baku notasi Yourdon/DeMarco. 
+
+
+=== PAGE 16 ===
+Program Studi Teknik Informatika SKPL Halaman 16/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+Gambar 3.2 DFD Level 1 Sistem SkillSwap (4 Proses Utama & 4 Data Store Relasional) 
+• Deskripsi Empat Proses Utama DFD Level 1: 
+• Proses 1.0: Manajemen Pengguna & Profil Keahlian — Mengelola pendaftaran akun mahasiswa 
+berdomain kampus (@mhs.dinus.ac.id), inisialisasi saldo starter 3 token ke D1 (users), pendaftaran 
+portofolio keahlian barter ke D2 (skills), serta proses verifikasi kelayakan kualifikasi calon tutor oleh 
+Admin (SKPL-SKW-F16). 
+• Proses 2.0: Pemesanan Sesi & Escrow Token — Mengambil katalog skill terverifikasi dari D2, 
+mengelola pengajuan form booking dengan kesepakatan titik temu kampus upfront, menahan 1 
+token escrow dari saldo Learner di D1 secara atomik, menyimpan tiket bimbingan ke D3 (bookings), 
+serta menangani konfirmasi persetujuan oleh Tutor dalam batas SLA 24 jam (SKPL-SKW-F02, F03, 
+F06). 
+• Proses 3.0: Validasi Kehadiran & Capaian Belajar — Memastikan sesi tatap muka telah berlangsung 
+sekurang-kurangnya 30 menit (SKPL-SKW-F11), menerbitkan kode presensi 4-digit OTP masa berlaku 
+3 menit (SKPL-SKW-F04), mencocokkan kode OTP dari input Tutor, menyetujui checklist capaian 
+belajar 1 jam bimbingan (SKPL-SKW-F05), dan memperbarui status sesi menjadi selesai di D3 
+(bookings). 
+• Proses 4.0: Penilaian (Review) & Pencairan Token — Mengelola pemberian rating bintang 1-5 dan 
+catatan ulasan sikap ke D4 (reviews), mencairkan 1 token escrow dari penahanan ke saldo aktif Tutor 
+di D1 (users) atau mengeksekusi Auto-Release 48 jam jika terjadi deadlock review, serta 
+memperbarui skor reputasi Trust Score pengguna (+2 untuk sesi sukses) (SKPL-SKW-F08, F12). 
+• 3.2.3 Data Flow Diagram (DFD) Level 2 (Dekomposisi Berjenjang) 
+Sesuai kaidah pemodelan berjenjang (Yourdon/DeMarco), setiap proses utama yang memuat beberapa fungsi 
+diturunkan ke DFD Level 2. Setiap subproses mewarisi nomor proses induknya secara desimal. Berikut adalah rincian 
+DFD Level 2 untuk keempat proses utama sistem SkillSwap: 
+2. 3.2.3.1 DFD Level 2 - Proses 1.0 (Manajemen Pengguna & Profil Keahlian) 
+•  
+• Gambar 3.3 DFD Level 2 Proses 1.0 (Manajemen Pengguna & Profil Keahlian) 
+• Uraian Dekomposisi Proses 1.0: 
+• 1.1 Registrasi Akun & Starter Token (SKPL-SKW-F01): Memvalidasi email kampus Udinus, 
+menyimpan identitas mahasiswa ke D1 (users) dengan Trust Score awal 100, serta menginisialisasi 
+saldo starter 3 token. 
+• 1.2 Kelola Profil Keahlian Barter (SKPL-SKW-F14): Calon tutor mengunggah bidang keahlian, tingkat 
+kemahiran, dan link bukti portofolio/KHS ke D2 (skills) dengan status awal PENDING. 
+• 1.3 Verifikasi Kualifikasi Tutor oleh Admin (SKPL-SKW-F16): Admin menelaah berkas portofolio; jika 
+disetujui, status keahlian diubah menjadi VERIFIED_ACTIVE sehingga langsung tayang di katalog 
+
+
+=== PAGE 17 ===
+Program Studi Teknik Informatika SKPL Halaman 17/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+publik. 
+• 3.2.3.2 DFD Level 2 - Proses 2.0 (Pemesanan Sesi & Escrow Token) 
+ 
+Gambar 3.4 DFD Level 2 Proses 2.0 (Pemesanan Sesi & Escrow Token) 
+Uraian Dekomposisi Proses 2.0: 
+• 2.1 Katalog Keahlian & Form Booking (SKPL-SKW-F02): Learner memilih tutor terverifikasi dari D2 (skills), 
+menentukan jadwal dan memilih titik temu kampus upfront (misal: Perpustakaan Lt. 2). 
+• 2.2 Validasi Saldo & Hold Escrow Token (SKPL-SKW-F02): Mengunci 1 token dari saldo aktif Learner di D1 (users) 
+secara aman, lalu mencatat tiket pemesanan ke D3 (bookings) dengan status REQUESTED. 
+• 2.3 Konfirmasi Tutor & Multi-Session Tracking (SKPL-SKW-F03, F06): Tutor merespons booking (Accept/Decline) 
+dalam batas SLA 24 jam. Jika disetujui, status sesi berubah menjadi CONFIRMED dan pelacak multi-session diaktifkan. 
+3.2.2 3.2.3.3 DFD Level 2 - Proses 3.0 (Validasi Kehadiran & Capaian Belajar) 
+ 
+Gambar 3.5 DFD Level 2 Proses 3.0 (Validasi Kehadiran Sesi & Capaian Belajar) 
+Uraian Dekomposisi Proses 3.0: 
+• 3.1 Pengecekan Durasi Sesi Minimal 30 Menit (SKPL-SKW-F11): Tombol presensi kehadiran hanya dapat diakses 
+setelah waktu tatap muka berjalan minimal 30 menit dari jadwal di D3 (bookings) untuk mencegah kecurangan token 
+farming. 
+• 3.2 Penerbitan Dynamic QR & OTP 4-Digit (SKPL-SKW-F04): Learner menampilkan kode presensi 4-digit OTP CSPRNG 
+masa berlaku 3 menit (180 detik) serta Dynamic QR TOTP 60 detik. 
+• 3.3 Pencocokan Presensi & Checklist Capaian Belajar (SKPL-SKW-F05): Tutor menginput kode OTP (maks 3x salah). 
+Begitu cocok dan checklist materi 1 jam disetujui bersama, status sesi dinaikkan menjadi AWAITING_REVIEW di D3.
+
+
+=== PAGE 18 ===
+Program Studi Teknik Informatika SKPL Halaman 18/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+3.2.3.4 DFD Level 2 - Proses 4.0 (Penilaian / Review & Pencairan Token) 
+ 
+Gambar 3.6 DFD Level 2 Proses 4.0 (Penilaian Review & Pencairan Token) 
+Uraian Dekomposisi Proses 4.0: 
+• 4.1 Input Review & Rating Bintang 1-5 (SKPL-SKW-F08): Learner mengisi evaluasi bintang 1-5 dan catatan sikap tutor 
+yang tersimpan permanen di D4 (reviews). 
+• 4.2 Pencairan Token Escrow ke Dompet Tutor (SKPL-SKW-F08): Sistem mencairkan 1 token escrow ke saldo aktif 
+Tutor di D1 (users), baik melalui submit ulasan Learner maupun mekanisme Auto-Release 48 jam jika Learner tidak 
+merespons, serta memperbarui status booking di D3 menjadi COMPLETED. 
+• 4.3 Pembaruan Skor Reputasi Trust Score (SKPL-SKW-F12): Menambahkan poin reputasi (+2 poin) pada profil 
+pengguna di D1 (users) untuk menjaga integritas ekosistem barter akademik. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1.1.1 Data Store 
+ 
+ D1: Users (Data identitas mahasiswa, email kampus, NIM, fakultas, saldo token aktif, 
+dan trust score). D2: Skills (Katalog taksonomi keahlian, judul materi, level 
+kemahiran, deskripsi ajar, link portofolio, dan status verifikasi admin). D3: Bookings 
+(Kode pemesanan, jadwal sesi bimbingan, titik temu kampus upfront, kode OTP 
+presensi, status alur, status penahanan escrow, target capaian belajar, dan counter 
+multi-session). D4: Reviews (Nilai bintang 1 –5, komentar evaluasi sikap/kedisiplinan, 
+serta timestamp ulasan). 
+ 
+
+
+
+=== PAGE 19 ===
+Program Studi Teknik Informatika SKPL Halaman 19/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+
+
+
+
+
+1.2 3.3 Kebutuhan Data 
+ Struktur data relasional SkillSwap dirancang mengacu pada 4 entitas utama MySQL dengan 
+integritas referensial dan transaksi ACID ketat:  
+ 
+1. Entitas Users (D1): Menyimpan data akun mahasiswa (id, name, email, nim, faculty, 
+major, balance, trust_score, is_suspended). Berelasi 1 -to-many dengan Skills, Bookings 
+(sebagai learner maupun tutor), dan Reviews.  
+2. Entitas Skills (D2): Menyimpan katal og keahlian barter (id, user_id, category_id, title, 
+proficiency_level [BEGINNER, INTERMEDIATE, ADVANCED], description, portfolio_url, 
+verification_status [PENDING, APPROVED, REJECTED]).  
+3. Entitas Bookings (D3): Entitas pusat transaksi sesi barter (id, bo oking_code, learner_id, 
+tutor_id, skill_id, scheduled_start, scheduled_end, meeting_spot, location_notes, 
+otp_code, otp_expires_at, current_session_number, total_planned_sessions, status 
+[REQUESTED, CONFIRMED, COMPLETED, CANCELLED], escrow_status [HELD, RE LEASED, 
+REFUNDED], learning_objectives).  
+4. Entitas Reviews (D4): Menyimpan evaluasi pasca -sesi (id, booking_id, reviewer_id, 
+reviewee_id, rating, comment, proof_of_learning_verified, created_at). 
+1.  
+2.  
+ 
+3.  
+4.  
+5.  
+6.  
+7.  
+8.  
+
+
+
+
+1.2.1 E-R diagram 
+ 
+1.3 Kebutuhan Non Fungsional 
+Uraikan dengan ringkas kebutuhan non fungsional dalam tabel sebagai berikut. Isilah Kolom 
+Kebutuhan dengan kalimat yang jelas dan kelak dapat ditest untuk dipenuhi.ID adalah nomor 
+kebutuhan yang harus ditelusuri pada saat test. Tuliskan N/A bila Not Applicable.. 
+
+=== PAGE 20 ===
+Program Studi Teknik Informatika SKPL Halaman 20/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+ 
+ID Parameter Kebutuhan 
+ID Parameter Kebutuhan 
+SKPL-SKW-NF01 Availability Sistem backend dan API harus menjamin 
+tingkat ketersediaan (uptime) layanan minimal 
+98% selama jam aktif perkuliahan mahasiswa. 
+SKPL-SKW-NF02 Reliability & Fault 
+Tolerance 
+Kode OTP 4-digit numerik digenerate via 
+CSPRNG dengan masa berlaku ketat 3 menit 
+(180 detik) dan proteksi brute-force (terkunci 
+pasca 3x kesalahan input berturut-turut). QR 
+Code TOTP berganti setiap 60 detik. 
+Mekanisme internal proses sistem secara 
+handal mengeksekusi Auto-Release 48 jam dan 
+Booking Acceptance Timeout 24 jam. 
+SKPL-SKW-NF03 Usability & 
+Ergonomy 
+Antarmuka mobile dirancang responsif 
+berbasis Material 3 dengan status visual 
+penahanan escrow yang transparan dan alur 
+pemesanan tuntas dalam maksimal 3 langkah 
+interaksi. 
+SKPL-SKW-NF04 Security & Data 
+Integrity 
+Seluruh mutasi token dompet wajib dibungkus 
+dalam transaksi database ACID dengan 
+mekanisme row-level locking 
+(DB::transaction() dan lockForUpdate()) guna 
+menjamin pencegahan race condition atau 
+duplikasi saldo (double-spending). 
+SKPL-SKW-NF05 Performance & 
+Response Time 
+Waktu respon API verifikasi presensi kehadiran 
+OTP maksimal 500 ms pada koneksi jaringan 
+mobile kampus. Kolom pencarian penting 
+(user_id, booking_code, status, 
+scheduled_start) wajib memiliki indeks 
+database. 
+SKPL-SKW-NF06 Offline & Network 
+Resilience 
+Aplikasi mobile mampu menampilkan QR Code 
+dinamis dan kode OTP cadangan secara lokal di 
+perangkat Learner sekalipun koneksi internet 
+melambat, dengan verifikasi akhir dilakukan 
+oleh perangkat Tutor ke server. 
+ 
+Catatan : 
+
+=== PAGE 21 ===
+Program Studi Teknik Informatika SKPL Halaman 21/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+1.4 2.4 Batasan Perancangan & Ruang Lingkup Solo Developer 
+Untuk menjamin kelayakan implementasi, kualitas teknis, dan ketepatan waktu penyelesaian 
+proyek Tugas Akhir oleh pengembang tunggal (solo developer), perancangan sistem SkillSwap 
+menetapkan batasan ars itektur serta pemilahan fitur yang jelas antara MVP Tahap 1 (Fokus 
+Sidang & UTS) dan Rencana Pengembangan Lanjutan (Phase 2):  
+ 
+2.4.1 Batasan Arsitektur & Teknologi MVP (Tahap 1 - Core Happy Path):  
+a. Platform Klien (Front -End): Dibangun menggunakan framewo rk Flutter untuk kompilasi 
+langsung ke format instalasi Android (.apk). Tidak menargetkan platform iOS untuk 
+menghindari kompleksitas sertifikat berbayar.  
+b. Platform Server (Back -End): Menggunakan Laravel 11 REST API yang berkomunikasi via 
+format pertukar an data JSON murni dengan arsitektur stateless (Laravel Sanctum token 
+authentication). 
+c. Database & ACID Transaksi: MySQL dengan engine InnoDB, menerapkan isolation level strict 
+dan pessimistic locking (DB::transaction & lockForUpdate) pada mutasi saldo t oken escrow.  
+d. Penentuan Titik Temu Upfront: Lokasi pertemuan ditentukan secara terstruktur melalui 
+dropdown preset spot resmi kampus (Perpustakaan Lt. 2, Gedung H, Kantin Kampus) ditambah 
+catatan meja spesifik di form booking. Navigasi arah menggunakan U RL launcher eksternal ke 
+Google Maps Web (https://maps.google.com/?q=...) tanpa memasang Google Maps Native 
+SDK berbayar.  
+e. Validasi Presensi Dua Arah & OTP 3 Menit: Penggunaan Dynamic QR Code TOTP 60 detik dan 
+kode cadangan 4 -digit OTP CSPRNG 3 menit yan g dievaluasi secara presisi oleh backend.  
+ 
+2.4.2 Fitur yang Dialihkan ke Pengembangan Masa Depan (Deferred to Phase 2 / Future Work): 
+Fitur-fitur berikut secara sengaja dialihkan ke Phase 2 guna menjaga kesederhanaan, 
+keandalan, dan fokus penuh pada Core H appy Path barter keahlian:  
+1. Papan Permintaan Keahlian Terbuka (Request Board / Reverse Marketplace): Dialihkan ke 
+Phase 2; pencarian tutor pada MVP berfokus pada penelusuran katalog terverifikasi.  
+2. In-App Chat Terintegrasi: Koordinasi titik temu telah disepakati langsung secara pasti di form 
+pemesanan; fitur percakapan chat real -time dialihkan ke Phase 2.  
+3. Modul Arbitrase Sengketa Kompleks: Sengketa digantikan dengan mekanisme pencegahan 
+preventif (proteksi durasi minimal 30 menit, pembatalan otomatis 24 jam, dan auto-release 48 
+jam). 
+4. AI / OCR Otomatis Pembaca Transkrip Nilai: Verifikasi portofolio calon tutor dilakukan secara 
+administratif oleh Admin melalui peninjauan berkas tautan KHS/portofolio. 
+ 
+ 
+1.5 Kerunutan (traceability) 
+ Matriks kerunutan (traceability) memastikan seluruh 11 kebutuhan fungsional 
+terpetakan secara utuh ke dalam 4 proses DFD: 
+• • SKPL-SKW-F01, F02, F03 ──> Proses 1.0 (Manajemen Pengguna & Profil Keahlian) 
+• • SKPL-SKW-F04, F05, F06 ──> Proses 2.0 (Pemesanan Sesi & Escrow Token) 
+• • SKPL-SKW-F07, F08, F09 ──> Proses 3.0 (Validasi Kehadiran Sesi & Capaian Belajar) 
+
+=== PAGE 22 ===
+Program Studi Teknik Informatika SKPL Halaman 22/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+• • SKPL-SKW-F10, F11      ──> Proses 4.0 (Penilaian / Review & Pencairan Token) 
+•  
+•  
+
+
+
+
+
+
+
+
+1.5.1 Kebutuhan Fungsional vs Proses 
+Mapping kebutuhan fungsional dengan proses pada DFD 
+ 
+ 
+ID Kebutuhan Fungsional Nomor Proses pada DFD 
+SKPL-SKW-F01, SKPL-SKW-F02, 
+SKPL-SKW-F03 
+Proses 1.0 (Manajemen Pengguna & 
+Profil Keahlian) 
+└─ 1.1 Registrasi Akun Mahasiswa & 
+Starter 3 Token (F01) 
+└─ 1.2 Kelola Profil Keahlian Barter & 
+Link Portofolio (F02) 
+└─ 1.3 Verifikasi Kualifikasi Calon 
+Tutor oleh Admin (F03) 
+SKPL-SKW-F04, SKPL-SKW-F05, 
+SKPL-SKW-F06 
+Proses 2.0 (Pemesanan Sesi & Escrow 
+Token) 
+└─ 2.1 Penelusuran Katalog Skill & 
+Form Booking Titik Temu (F04) 
+└─ 2.2 Penahanan 1 Token Escrow 
+(Hold) Atomik (F05) 
+└─ 2.3 Konfirmasi Tutor SLA 24 Jam & 
+Multi-Session Tracking (F06) 
+SKPL-SKW-F07, SKPL-SKW-F08, 
+SKPL-SKW-F09 
+Proses 3.0 (Validasi Kehadiran Sesi & 
+Capaian Belajar) 
+└─ 3.1 Proteksi Durasi Sesi Tatap 
+Muka Minimal 30 Menit (F07) 
+└─ 3.2 Penerbitan Dynamic QR & 
+Kode Presensi OTP 4-Digit 3 Menit 
+(F08) 
+└─ 3.3 Pencocokan Presensi OTP & 
+Checklist Capaian Belajar 1 Jam (F09) 
+SKPL-SKW-F10, SKPL-SKW-F11 Proses 4.0 (Penilaian / Review & 
+Pencairan Token) 
+└─ 4.1 Pengisian Rating Bintang 1–5 & 
+Ulasan Kinerja Tutor (F10) 
+└─ 4.2 Pencairan 1 Token Escrow ke 
+Dompet Tutor / Auto-Release 48h 
+(F11) 
+
+=== PAGE 23 ===
+Program Studi Teknik Informatika SKPL Halaman 23/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+└─ 4.3 Pembaruan Skor Reputasi 
+Pengguna (Trust Score +2 Sukses) 
+(F11) 
+
+=== PAGE 24 ===
+Program Studi Teknik Informatika SKPL Halaman 24/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+1.5.2 Data Store vs E-R 
+Mapping data store pada DFD dengan Entity - Relasi 
+ 
+ 
+Data Store Entity Relasi 
+D1: Akun Mahasiswa, 
+Saldo & Trust Score 
+users Menyimpan identitas 
+mahasiswa (NIM, email 
+kampus, fakultas), 
+saldo dompet token 
+aktif, dan skor reputasi 
+(Trust Score). Berelasi 
+1-to-many ke skills, 
+bookings (sebagai 
+learner maupun tutor), 
+dan reviews. 
+D2: Katalog Keahlian 
+Barter & Portofolio 
+skills Menyimpan taksonomi 
+kategori materi 
+keahlian, tingkat 
+kemahiran 
+(Beginner/Intermediate
+/Advanced), deskripsi 
+ajar, link portofolio, dan 
+status verifikasi admin 
+(Approved). Many-to-
+one ke users. 
+D3: Pemesanan Sesi, 
+Escrow & Presensi 
+OTP 
+bookings Menyimpan kode 
+transaksi pemesanan, 
+jadwal tatap muka, titik 
+temu kampus upfront, 
+kode OTP 4-digit 3 
+menit & hash Dynamic 
+QR, status alur 
+(Requested/Confirmed/
+Completed/Cancelled), 
+status escrow 
+(Held/Released/Refund
+ed), counter multi-
+session, dan 1–3 target 
+capaian belajar. Many-
+to-one ke users dan 
+skills. 
+D4: Evaluasi Ulasan, 
+Rating & Bukti 
+Capaian Belajar 
+reviews Menyimpan evaluasi 
+pasca-sesi (rating 
+bintang 1–5, komentar 
+sikap/kedisiplinan), 
+konfirmasi checklist 
+capaian belajar, serta 
+timestamp ulasan. 
+Many-to-one ke 
+bookings dan users 
+
+=== PAGE 25 ===
+Program Studi Teknik Informatika SKPL Halaman 25/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+(reviewer_id & 
+reviewee_id). 
+1.6 Ringkasan Kebutuhan 
+Bab ini berisi ringkasan semua kebutuhan. Kebutuhan ini mencerminkan semua hal yang 
+harus dipenuhi, dan nantinya akan menjadi arahan untuk tahapan testing, karena pada 
+dasarnya, semu a kebutuhan harus dapat ditest supaya dapat dibuktikan dipenuhi. Dibagi 
+menjadi dua bagian: fungsional dan non fungsional. 
+
+=== PAGE 26 ===
+Program Studi Teknik Informatika SKPL Halaman 26/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+1.6.1 Kebutuhan Fungsional 
+ 
+ 
+ID Deskripsi 
+SKPL-SKW-F01 Registrasi Akun Mahasiswa & Starter 3 Token — Pengguna 
+mendaftar menggunakan email resmi kampus 
+(@mhs.dinus.ac.id) terverifikasi, otomatis memperoleh 
+saldo awal 3 Tok... 
+SKPL-SKW-F02 Manajemen Profil & Portofolio Keahlian Barter — 
+Mahasiswa dapat mendaftarkan keahlian barter lengkap 
+dengan taksonomi kategori, tingkat kemahiran (Beginner, 
+Intermediat... 
+SKPL-SKW-F03 Verifikasi Kualifikasi Calon Tutor oleh Admin — 
+Admin/Dosen Pengelola memeriksa berkas portofolio 
+calon Tutor. Keahlian memiliki status verifikasi (Pending, 
+Approved, R... 
+SKPL-SKW-F04 Pencarian Katalog & Pemesanan Sesi (Booking) — Learner 
+dapat menelusuri katalog tutor terverifikasi, memilih 
+jadwal tatap muka, dan menentukan titik temu kampus 
+resmi ... 
+SKPL-SKW-F05 Penjaminan Saldo Escrow (Lock 1 Token per Jam) — Sistem 
+otomatis mengunci (hold) 1 Token milik Learner ke dalam 
+status penjaminan (ESCROW_HOLD) secara atomik saat 
+bookin... 
+SKPL-SKW-F06 Konfirmasi Tutor SLA 24 Jam & Multi-Session Tracking — 
+Tutor wajib merespons pemesanan maksimal 24 jam 
+(Accept/Decline). Jika batas waktu terlampaui, sistem 
+otomatis me-refund... 
+SKPL-SKW-F07 Proteksi Durasi Sesi Minimal 30 Menit (Anti-Collusion) — 
+Tombol validasi kehadiran hanya aktif minimal 30 menit 
+setelah jadwal sesi dimulai. Sistem membatasi interaksi 
+barter an... 
+SKPL-SKW-F08 Validasi Kehadiran Dua Arah (OTP 4-Digit & Dynamic QR) 
+— Learner menampilkan Dynamic QR Code (TOTP 60s) dan 
+kode fallback 4-digit OTP CSPRNG masa berlaku ketat 3 
+menit (180 deti... 
+SKPL-SKW-F09 Checklist Bukti Capaian Belajar (Proof of Learning) — 
+Learner dan Tutor menyepakati 1–3 target capaian belajar 
+saat booking yang wajib dicentang dan diverifikasi saat sesi 
+se... 
+SKPL-SKW-F10 Penilaian (Review) & Rating Bintang 1–5 — Pasca verifikasi 
+kehadiran, Learner mengisi evaluasi bintang 1–5 serta 
+komentar ulasan sikap dan kedisiplinan Tutor yang... 
+SKPL-SKW-F11 Pencairan Token Escrow (+1 Token) & Pembaruan Trust 
+Score — Sistem mencairkan 1 Token escrow ke saldo aktif 
+dompet Tutor pasca pengisian review (atau via Auto-
+Release SLA 48 Jam ji... 
+ 
+ 
+
+=== PAGE 27 ===
+Program Studi Teknik Informatika SKPL Halaman 27/ dari 27 halaman 
+Template dokumen ini dan informasi yang dimilikinya adalah milik Program Studi Teknik Informatika-FIK-UDINUS dan bersifat 
+rahasia. Dilarang me-reproduksi dokumen ini tanpa diketahui oleh Program Studi Teknik Informatika -FIK-UDINUS. 
+ 
+ 
+1.6.2 Kebutuhan Non Fungsional 
+ 
+ID Deskripsi 
+SKPL-SKW-NF01 Availability: Sistem backend dan API harus menjamin 
+tingkat ketersediaan (uptime) layanan minimal 98% selama 
+jam aktif perkuliahan mahasiswa. 
+SKPL-SKW-NF02 Reliability & Fault Tolerance: Kode OTP 4-digit numerik 
+digenerate via CSPRNG dengan masa berlaku ketat 3 menit 
+(180 detik) dan proteksi brute-force (terkunci pasca 3x 
+kesalahan input berturut-turut). QR Code TOTP berganti 
+setiap 60 detik. Mekanisme internal proses sistem secara 
+handal mengeksekusi Auto-Release 48 jam dan Booking 
+Acceptance Timeout 24 jam. 
+SKPL-SKW-NF03 Usability & Ergonomy: Antarmuka mobile dirancang 
+responsif berbasis Material 3 dengan status visual 
+penahanan escrow yang transparan dan alur pemesanan 
+tuntas dalam maksimal 3 langkah interaksi. 
+SKPL-SKW-NF04 Security & Data Integrity: Seluruh mutasi token dompet 
+wajib dibungkus dalam transaksi database ACID dengan 
+mekanisme row-level locking (DB::transaction() dan 
+lockForUpdate()) guna menjamin pencegahan race 
+condition atau duplikasi saldo (double-spending). 
+SKPL-SKW-NF05 Performance & Response Time: Waktu respon API 
+verifikasi presensi kehadiran OTP maksimal 500 ms pada 
+koneksi jaringan mobile kampus. Kolom pencarian penting 
+(user_id, booking_code, status, scheduled_start) wajib 
+memiliki indeks database. 
+SKPL-SKW-NF06 Offline & Network Resilience: Aplikasi mobile mampu 
+menampilkan QR Code dinamis dan kode OTP cadangan 
+secara lokal di perangkat Learner sekalipun koneksi 
+internet melambat, dengan verifikasi akhir dilakukan oleh 
+perangkat Tutor ke server. 
+ID Deskripsi 
+ 
+

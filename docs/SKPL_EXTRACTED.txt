@@ -1,0 +1,505 @@
+SKPLSKPL
+SKPL
+SKPL
+SPESIFIKASI KEBUTUHAN PERANGKAT LUNAK
+SkillSwap (Peer-to-Peer Skill Sharing Platform)
+untuk: Mahasiswa Udinus
+Dipersiapkan oleh:
+A11.2025 16177 - Altan Assyfa Naura Putra A11.2025.16 – Zoyanito Tsaqif
+Program Studi Teknik Informatika FIK - UDINUS
+Jl. Imam Bonjol no. 207, Semarang
+ |  | Nomor Dokumen | Halaman
+Nomor Dokumen
+Halaman
+ |  | SKPL-SKW-2026-001 | <#>/<jml #
+SKPL-SKW-2026-001
+<#>/<jml #
+ | Program Studi | Revisi | Revisi: 2.0 | Tgl: 28/10/2026
+Program Studi
+Revisi
+Revisi: 2.0
+Tgl: 28/10/2026
+DAFTAR PERUBAHAN
+Revisi | Deskripsi
+Revisi
+Deskripsi
+A | Versi 1.0 - Draft awal SKPL: Konsep barter keahlian dasar, 1 token starter, validasi sesi kode OTP, opt-in lanjut sesi, dan review mutual.
+A
+Versi 1.0 - Draft awal SKPL: Konsep barter keahlian dasar, 1 token starter, validasi sesi kode OTP, opt-in lanjut sesi, dan review mutual.
+B | Versi 2.0 - Pemutakhiran menyeluruh berdasarkan PRD v2.0 (Approved for Development): Penerapan Ekonomi Token Tertutup (Zero Cash) bergaransi Escrow (1 jam = 1 token, starter 3 token). Validasi Kehadiran Dua Arah: Dynamic Salted QR Code (TOTP refresh 60 detik) + 4-digit OTP fallback. Review Deadlock Resolver via Auto-Release SLA (48 Jam) & Smart Booking Timeout (24 Jam). Skill Request Board (Reverse Marketplace) & In-App Coordination Chat dengan quick action chips titik temu kampus. Anti-Collusion Lock (durasi sesi min 30 menit & pembatasan mutual transfer max 2x per 7 hari). Dispute Resolution System lengkap dengan audit trail bukti dan hak sanggah (rebuttal 24 jam). Trust Score & Academic Portfolio Badges (basis 100 poin, sanksi no-show/late cancel). Emergency Faucet (pemulihan saldo darurat 1 token) & Learning Objectives Checklist. Role Switcher & Sidang Demo Mode untuk simulasi 2 peran pada 1 perangkat.
+B
+Versi 2.0 - Pemutakhiran menyeluruh berdasarkan PRD v2.0 (Approved for Development):
+Penerapan Ekonomi Token Tertutup (Zero Cash) bergaransi Escrow (1 jam = 1 token, starter 3 token).
+Validasi Kehadiran Dua Arah: Dynamic Salted QR Code (TOTP refresh 60 detik) + 4-digit OTP fallback.
+Review Deadlock Resolver via Auto-Release SLA (48 Jam) & Smart Booking Timeout (24 Jam).
+Skill Request Board (Reverse Marketplace) & In-App Coordination Chat dengan quick action chips titik temu kampus.
+Anti-Collusion Lock (durasi sesi min 30 menit & pembatasan mutual transfer max 2x per 7 hari).
+Dispute Resolution System lengkap dengan audit trail bukti dan hak sanggah (rebuttal 24 jam).
+Trust Score & Academic Portfolio Badges (basis 100 poin, sanksi no-show/late cancel).
+Emergency Faucet (pemulihan saldo darurat 1 token) & Learning Objectives Checklist.
+Role Switcher & Sidang Demo Mode untuk simulasi 2 peran pada 1 perangkat.
+C | Versi 2.1 - Perbaikan Hasil Review Dosen Pembimbing / Sidang Review:1. Harmonisasi Kebutuhan Fungsional dengan DFD dan perincian DFD Level 2 berjenjang (1.1-1.4, 2.1-2.4, 4.1-4.4, 6.1-6.4).2. Penyesuaian standar notasi DFD baku Yourdon/DeMarco (simbol proses lingkaran bernomor jelas, data store 2 garis sejajar horizontal SIDES='TB', entitas persegi panjang, aliran data berupa data bukan informasi).3. Pembaruan batas waktu OTP Kehadiran: dikurangi dari 10 menit menjadi 3 menit (180 detik) guna menutup celah fraud jarak jauh.4. Penambahan Kebutuhan Fungsional SKPL-SKW-F16 (Verifikasi & Validasi Kualifikasi Calon Tutor oleh Admin) dengan parameter akademik yang terukur.
+C
+Versi 2.1 - Perbaikan Hasil Review Dosen Pembimbing / Sidang Review:1. Harmonisasi Kebutuhan Fungsional dengan DFD dan perincian DFD Level 2 berjenjang (1.1-1.4, 2.1-2.4, 4.1-4.4, 6.1-6.4).2. Penyesuaian standar notasi DFD baku Yourdon/DeMarco (simbol proses lingkaran bernomor jelas, data store 2 garis sejajar horizontal SIDES='TB', entitas persegi panjang, aliran data berupa data bukan informasi).3. Pembaruan batas waktu OTP Kehadiran: dikurangi dari 10 menit menjadi 3 menit (180 detik) guna menutup celah fraud jarak jauh.4. Penambahan Kebutuhan Fungsional SKPL-SKW-F16 (Verifikasi & Validasi Kualifikasi Calon Tutor oleh Admin) dengan parameter akademik yang terukur.
+INDEX / TGL | - | A (15/10/20 26) | B (28/10/20 26) | C (28/10/2026) | D | E | F | G
+INDEX / TGL
+-
+A (15/10/20 26)
+B (28/10/20 26)
+C (28/10/2026)
+D
+E
+F
+G
+Ditulis oleh |  |  | Altan A.N.P & Zoyanito T. | Altan A.N.P & Zoyanito T. |  |  |  | 
+Ditulis oleh
+Altan
+A.N.P &
+Zoyanito T.
+Altan A.N.P & Zoyanito T.
+Diperiksa oleh |  |  | Dosen Pembimbi ng / Reviewer | Dosen Pembimbing / Reviewer |  |  |  | 
+Diperiksa oleh
+Dosen Pembimbi ng / Reviewer
+Dosen Pembimbing / Reviewer
+Disetujui oleh |  |  | Koordinat or TA / Dosen Pengampu | Koordinator TA / Dosen Pengampu |  |  |  | 
+Disetujui oleh
+Koordinat or TA / Dosen Pengampu
+Koordinator TA / Dosen Pengampu
+Daftar Isi
+Pendahuluan6
+Tujuan Penulisan Dokumen6
+Lingkup Masalah6
+Definisi, Istilah dan Singkatan6
+Aturan Penomoran7
+Referensi7
+Deskripsi umum Dokumen (Ikhtisar)7
+Deskripsi Umum Perangkat Lunak8
+Deskripsi Umum Sistem8
+Karakteristik Pengguna8
+Batasan9
+Lingkungan Operasi9
+Deskripsi Kebutuhan10
+Kebutuhan Antarmuka Eksternal10
+Antarmuka pemakai10
+Antarmuka Perangkat Keras10
+Antarmuka Perangkat Lunak10
+Antarmuka Komunikasi10
+Kebutuhan Fungsional10
+Diagram Konteks12
+DFD Level 1Error! Bookmark not defined.
+DFD Level 2 <???>Error! Bookmark not defined.
+DFD Level 2 <???>Error! Bookmark not defined.
+Data Store14
+Kebutuhan Data15
+E-R diagram15
+Kebutuhan Non Fungsional15
+Batasan Perancangan17
+Kerunutan (traceability)17
+Kebutuhan Fungsional vs Proses17
+Data Store vs E-R18
+Ringkasan Kebutuhan18
+Kebutuhan Fungsional19
+Kebutuhan Non Fungsional19
+Setelah Daftar Isi Boleh ada Daftar Tabel dan Daftar Gambar
+Pendahuluan
+Tujuan Penulisan Dokumen
+Dokumen SKPL ini dibuat untuk mendefinisikan seluruh kebutuhan fungsional dan non-fungsional dari perangkat lunak SkillSwap. Dokumen ini ditujukan sebagai acuan bagi tim pengembang (developer), penguji (tester), serta dosen pengampu dalam mengevaluasi batasan, fitur, dan arsitektur sistem yang akan dibangun.
+Lingkup Masalah
+SkillSwap adalah platform aplikasi mobile (Flutter) dan backend (Laravel REST API + MySQL) yang memfasilitasi mahasiswa perguruan tinggi untuk saling bertukar keahlian secara peer-to-peer tanpa transaksi uang tunai. Aplikasi ini mengimplementasikan Ekonomi Token Tertutup (Zero Cash) di mana 1 Jam Belajar bernilai 1 Token, dan setiap mahasiswa baru memperoleh saldo awal 3 Token. Sistemmengatasi4permasalahanutama:
+Mentoring Satu Arah (Freeloader): Pengguna hanya ingin menerima bimbingan gratis tanpa bersediaberbagikeahlianmereka.
+Ghosting & Ketidakhadiran: Janji temu bimbingan dibatalkan sepihak tanpa sanksi yang adil.
+Review Deadlock: Sesi telah selesai namun salah satu pihak enggan mengisi ulasan sehingga tokenmenggantungselamanya.
+Supply-Demand Mismatch: Mahasiswa yang membutuhkan keahlian spesifik kesulitan menemukantutoryangrelevan.
+Solusi utama mencakup penjaminan transaksi via Smart Escrow, validasi kehadiran dua arah (Dynamic Salted QR Code TOTP 60 detik dengan fallback kode 4-digit OTP), penyelesaian review otomatis (Auto-Release SLA 48 Jam), papan permintaan keahlian (Reverse Marketplace), koordinasi aman via in-app chat titik temu kampus, proteksi anti-kolusi, sistem penanganan sengketa (dispute) berbukti otentik, reputasi berbasis Trust Score & lencana portofolio akademik, serta fasilitas pemulihan saldo darurat (Emergency Faucet).
+Definisi, Istilah dan Singkatan
+SKPL: Spesifikasi Kebutuhan Perangkat Lunak.
+Learner: Pengguna yang mengajukan permintaan untuk mempelajari suatu
+skill.
+Tutor: Pengguna yang mengajari skill yang dikuasainya.
+Token: Nilai barter virtual dalam aplikasi (Zero Cash). 1 Token bernilai setara dengan 1 Jam Belajar.
+OTP (One-Time Password) Sesi: 4 digit kode numerik berbasis CSPRNG dengan batas kadaluarsa ketat 3 menit (180 detik) yang muncul di layar Learner sebagai metode fallback jika pemindaian QR Code mengalami kendala teknis kamera.
+Escrow: Rekening penampungan token sementara oleh sistem yang menahan 1 token Learner sejak booking dikonfirmasi hingga kehadiran dan review tervalidasi atau diputus via sengketa.
+Aturan Penomoran
+Kebutuhan fungsional diberi kode SKPL-SKW-F[Nomor] dan kebutuhan non-fungsional diberi kode SKPL-SKW-NF[Nomor].
+Referensi
+Template SKPL Program Studi Teknik Informatika, FIK - UDINUS.
+DokumentasiFrameworkFlutterdanLaravelRESTAPI. Product Requirements Document (PRD) SkillSwap Versi 2.0 (Enhanced & Architectural Ready).
+Deskripsi umum Dokumen (Ikhtisar)
+Dokumen ini terbagi menjadi 3 bab. Bab 1 berisi pendahuluan. Bab 2 menjelaskan deskripsi umum perangkat lunak termasuk pengguna dan batasan sistem. Bab 3 menjabarkan deskripsi kebutuhan sistem secara spesifik, pemodelan data (DFD & ERD), serta kebutuhan non-fungsional.
+Deskripsi Umum Perangkat Lunak
+Deskripsi Umum Sistem
+Sistem SkillSwap bertindak sebagai perantara terintegrasi (Smart Broker) untuk penjadwalan, penahanan saldo escrow, dan validasi kelas bimbingan antar mahasiswa. Sistem menjamin komitmenkeduabelahpihakmelaluialuryangterukur:
+Pengajuan Jadwal & Escrow Lock: Learner memilih tutor atau tutor merespons kebutuhan dari SkillRequestBoard;1tokenotomatisdikuncidiescrow.
+Smart Booking SLA: Tutor memiliki batas waktu 24 jam untuk konfirmasi. Keterlambatan respons memicuauto-canceldanrefund100%.
+Koordinasi Sesi: Kedua pihak berkoordinasi menggunakan in-app chat dengan template titik temukampusyangtersimpandiserver.
+Validasi Kehadiran Dua Arah: Sesi tatap muka/online divalidasi menggunakan Dynamic Salted QR Code (refresh 60 detik) yang dipindai Tutor atau input 4-digit OTP fallback setelah durasi minimal
+30menitterpenuhi.
+Proof of Learning: Checklist capaian belajar (1-3 target) diverifikasi sebelum sesi ditandai selesai.
+Review Deadlock Resolver: Setelah verifikasi kehadiran, jika dalam 48 jam tidak ada sengketa, tokenotomatisdicairkankedompetTutor.
+Arbitrase Sengketa & Trust Score: Penyelesaian komplain terfasilitasi via audit trail bukti, didukung kalkulasi poin reputasi Trust Score serta lencana akademik.
+Karakteristik Pengguna
+Kategori Pengguna | Tugas | Hak Akses ke aplikasi
+Kategori Pengguna
+Tugas
+Hak Akses ke aplikasi
+Mahasiswa (Learner & Tutor) | Mencari keahlian, mem-posting kebutuhan belajar (Skill Request), mem-booking sesi bimbingan (1 jam = 1 token), berkoordinasi via in-app chat titik temu kampus, berganti peran instan (Role Switcher), menampilkan Dynamic QR / memasukkan kode OTP 4-digit, memvalidasi checklist capaian belajar, mengisi ulasan, mengajukan sanggahan (dispute), serta mengklaim Emergency Faucet jika saldo 0. | Modul Mobile User (Profil, Explore/Marketplace, Request Board, Sesi Aktif, Escrow Wallet, Chat, Validasi QR/OTP, Review, Dispute Form, Role Switcher).
+Mahasiswa (Learner & Tutor)
+Mencari keahlian, mem-posting kebutuhan belajar (Skill Request), mem-booking sesi bimbingan (1 jam
+= 1 token), berkoordinasi via in-app chat titik temu kampus, berganti peran instan (Role Switcher), menampilkan Dynamic QR / memasukkan kode OTP 4-digit, memvalidasi checklist capaian belajar, mengisi ulasan, mengajukan sanggahan (dispute), serta mengklaim Emergency Faucet jika saldo 0.
+Modul Mobile User (Profil, Explore/Marketplace, Request Board, Sesi Aktif, Escrow Wallet, Chat, Validasi QR/OTP, Review, Dispute Form, Role Switcher).
+Admin (Dosen / Tim Pengelola) | Mengelola master data kategori, memeriksa dan memvalidasi berkas kualifikasi calon tutor (KHS/Transkrip, Portofolio, Sertifikat) sebelum status tutor aktif, memantau integritas transaksi token escrow, memeriksa log sengketa (Dispute Resolution Dashboard) beserta berkas bukti dan rekam chat, menetapkan putusan sengketa (Refund Learner / Release Tutor / Dismissed), serta menegakkan sanksi/suspensi akun yang melanggar kode etik. | Modul Web Admin Dashboard (Master Kategori, Ledger Audit Escrow, Manajemen Pengguna & Trust Score, Dispute Reviewer & Arbitrase).
+Admin (Dosen / Tim Pengelola)
+Mengelola master data kategori, memeriksa dan memvalidasi berkas kualifikasi calon tutor (KHS/Transkrip, Portofolio, Sertifikat) sebelum status tutor aktif, memantau integritas transaksi token escrow, memeriksa log sengketa (Dispute Resolution Dashboard) beserta berkas bukti dan rekam chat, menetapkan putusan sengketa (Refund Learner / Release Tutor / Dismissed), serta menegakkan sanksi/suspensi akun yang melanggar kode etik.
+Modul Web Admin Dashboard (Master Kategori, Ledger Audit Escrow, Manajemen Pengguna & Trust Score, Dispute Reviewer & Arbitrase).
+Kategori Pengguna | Tugas | Hak Akses ke aplikasi
+Kategori Pengguna
+Tugas
+Hak Akses ke aplikasi
+ | Dismissed), dan menegakkan penalti/suspensi Trust Score bagi akun yang terbukti melanggar. | 
+Dismissed), dan menegakkan penalti/suspensi Trust Score bagi akun yang terbukti melanggar.
+Batasan
+Aplikasi tidak menyediakan fitur video call internal terintegrasi; pelaksanaan sesi daring memanfaatkan tautan platform pihak ketiga (seperti Google Meet atau Zoom) yang dibagikan via in-app chat koordinasi.
+Pendaftaran diwajibkan menggunakan akun email resmi institusi/kampus terverifikasi. Tombol pemindaian QR Code kehadiran hanya aktif minimal 30 menit pasca jadwal sesi dimulaigunamencegahkolusitransfertokeninstan. Sistem membatasi transaksi barter antara dua akun yang sama maksimal 2 kali dalam rentangwaktu7hariberturut-turut. Klaim Emergency Faucet (+1 token) hanya dapat dilakukan sekali saat saldo bernilai 0 dan pengguna memiliki minimal 1 keahlian aktif yang ditawarkan.
+Lingkungan Operasi
+Server Back-End: PHP 8.2+, Framework Laravel 11 (REST API Architecture), Web Server Nginx/Apache, DBMS MySQL 8.0 dengan isolasi transaksi ACID (InnoDB, lockForUpdate).
+Client (Front-End Mobile): Mobile App multiplatform dikembangkan menggunakan Flutter SDK, mendukung kamera perangkat untuk pemindaian QR Code dan local secure storage untuk autentikasi JWT.
+Sistem Operasi Client: Android versi 8.0 (Oreo) ke atas dan iOS 13+.
+Deskripsi Kebutuhan
+Kebutuhan Antarmuka Eksternal
+Hanya diisi jika P/L memerlukan fasilitas khusus .
+Antarmuka pemakai
+Antarmuka pengguna smartphone berbasis Material 3 (Flutter) yang responsif dan intuitif. Dilengkapi fitur navigasi cepat Role Switcher (Learner ↔ Tutor) pada bagian atas antarmuka, tampilan Dynamic QR Code dengan indikator countdown waktu (60 detik), modal dialog input 4-digit OTP, kartu interaktif Skill Request Board, Quick Action Chips titik temu kampus pada layar chat koordinasi, serta checklist interaktif Learning Objectives saat validasi sesi.
+Antarmuka Perangkat Keras
+Kamera Smartphone: Berfungsi untuk pemindaian Dynamic QR Code oleh Tutor guna validasi kehadiransesi.
+Layar Sentuh Smartphone: Berfungsi untuk navigasi, menampilkan QR Code beresolusi tinggi bagiLearner,sertainputnumerikkodeOTPcadangan.
+Modul Jaringan Nirkabel (Wi-Fi / 4G / LTE): Untuk transmisi data transaksi API terenkripsi ke server backend.
+Antarmuka Perangkat Lunak
+MobileBarcode/QRScannerEngine(Librarymobile_scannerpadaFlutter).
+Secure Storage Engine (Flutter Secure Storage / Keychain / Keystore) untuk penyimpanan aman token otentikasiJWT.
+REST  API  Client  (Dio  /  HTTP  Client)  untuk  serialisasi  payload  JSON  terenkripsi  SSL/TLS.
+Task Scheduler (Laravel Task Scheduling / Cron Job) pada server backend untuk eksekusi otomatis Auto-Release SLA 48 Jam dan Booking Timeout 24 Jam.
+Antarmuka Komunikasi
+Protokol Komunikasi: HTTPS (Hypertext Transfer Protocol Secure) dengan enkripsi TLS 1.3 untuk seluruh komunikasidataclient-server.
+Format Pertukaran Data: JSON (JavaScript Object Notation) murni pada seluruh endpoint REST API.
+Enkripsi Payload: TOTP Salted Hash berbasis waktu dan booking_code untuk payload Dynamic QR Code.
+Kebutuhan Fungsional
+Diawali dengan membuat daftar kebutuhan fungsional P/L, lengkap dengan ID dan penjelasan jika perlu. Bisa dibuat dalam bentuk tabel.
+ID | Kebutuhan | Penjelasan
+ID
+Kebutuhan
+Penjelasan
+SKPL-SKW-F01 | Registrasi Akun & Starter Token | Pengguna mendaftar menggunakan email resmi kampus terverifikasi dan otomatis mendapatkan saldo hibah awal 3 Token serta
+SKPL-SKW-F01
+Registrasi Akun & Starter Token
+Pengguna mendaftar menggunakan email resmi kampus terverifikasi dan otomatis mendapatkan saldo hibah awal 3 Token serta
+ID | Kebutuhan | Penjelasan
+ID
+Kebutuhan
+Penjelasan
+ |  | inisialisasi dompet escrow.
+inisialisasi dompet escrow.
+SKPL-SKW-F02 | Pengajuan Booking & Penahanan Escrow | Learner mengajukan booking jadwal bimbingan Tutor (1 jam bernilai 1 token). Sistem otomatis menahan 1 Token milik Learner ke status ESCROW_HOLD (locked_balance).
+SKPL-SKW-F02
+Pengajuan Booking & Penahanan Escrow
+Learner mengajukan booking jadwal bimbingan Tutor (1 jam bernilai 1 token). Sistem otomatis menahan 1 Token milik Learner ke status ESCROW_HOLD (locked_balance).
+SKPL-SKW-F03 | Smart Booking SLA & Cancellation Matrix | Tutor wajib merespons booking maksimal 24 jam (atau H-2 jam sebelum sesi); jika lewat waktu, sistem membatalkan booking (EXPIRED) dan me-refund 100% token ke Learner. Pembatalan <2 jam oleh Learner dikenakan penalti Trust Score (-5 poin).
+SKPL-SKW-F03
+Smart Booking SLA & Cancellation Matrix
+Tutor wajib merespons booking maksimal 24 jam (atau H-2 jam sebelum sesi); jika lewat waktu, sistem membatalkan booking (EXPIRED) dan me-refund 100% token ke Learner. Pembatalan <2 jam oleh Learner dikenakan penalti Trust Score (-5 poin).
+SKPL-SKW-F04 | Validasi Kehadiran Dua Arah (QR & OTP) | Sistem menyediakan mekanisme verifikasi dua arah: Learner menampilkan Dynamic Salted QR Code (TOTP refresh 60 detik) untuk dipindai Tutor, dengan fallback kode 4-digit OTP berbasis CSPRNG dengan batas kadaluarsa ketat 3 menit (180 detik) guna mencegah kebocoran kode jarak jauh.
+SKPL-SKW-F04
+Validasi Kehadiran Dua Arah (QR & OTP)
+Sistem menyediakan mekanisme verifikasi dua arah: Learner menampilkan Dynamic Salted QR Code (TOTP refresh 60 detik) untuk dipindai Tutor, dengan fallback kode 4-digit OTP berbasis CSPRNG dengan batas kadaluarsa ketat 3 menit (180 detik) guna mencegah kebocoran kode jarak jauh.
+SKPL-SKW-F05 | Checklist Capaian Belajar (Learning Objectives) | Learner mencantumkan 1–3 target capaian belajar saat booking. Target ini tampil sebagai checklist interaktif yang diverifikasi sebelum pencairan token sebagai bukti pertanggungjawaban akademik (Proof of Learning).
+SKPL-SKW-F05
+Checklist Capaian Belajar (Learning Objectives)
+Learner mencantumkan 1–3 target capaian belajar saat booking. Target ini tampil sebagai checklist interaktif yang diverifikasi sebelum pencairan token sebagai bukti pertanggungjawaban akademik (Proof of Learning).
+SKPL-SKW-F06 | Pengelolaan Sesi Berkelanjutan (Multi-Session) | Sistem melacak nomor sesi berjalan dan total jam bimbingan yang direncanakan, serta memperbarui progress tracking pembelajaran secara transparan.
+SKPL-SKW-F06
+Pengelolaan Sesi Berkelanjutan (Multi-Session)
+Sistem melacak nomor sesi berjalan dan total jam bimbingan yang direncanakan, serta memperbarui progress tracking pembelajaran secara transparan.
+SKPL-SKW-F07 | Dispute Resolution System with Audit Trail | Pengguna dapat menekan tombol Laporkan Sengketa jika terjadi ketidakhadiran (no-show), materi melenceng, atau pelanggaran etika. Token escrow dibekukan (ESCROW_FROZEN), pelapor mengunggah bukti, dan terlapor memiliki hak sanggah (rebuttal) 24 jam sebelum diputus Admin.
+SKPL-SKW-F07
+Dispute Resolution System with Audit Trail
+Pengguna dapat menekan tombol Laporkan Sengketa jika terjadi ketidakhadiran (no-show), materi melenceng, atau pelanggaran etika. Token escrow dibekukan (ESCROW_FROZEN), pelapor mengunggah bukti, dan terlapor memiliki hak sanggah (rebuttal) 24 jam sebelum diputus Admin.
+SKPL-SKW-F08 | Review Deadlock Resolver (Auto-Release SLA 48 Jam) | Pasca verifikasi kehadiran, sesi masuk status AWAITING_REVIEW. Jika Tutor telah memberi review dan Learner tidak merespons dalam 48 jam, sistem otomatis mencairkan 1 Token escrow ke Tutor dengan rating default bintang 5 guna mencegah token menggantung.
+SKPL-SKW-F08
+Review Deadlock Resolver (Auto-Release SLA 48 Jam)
+Pasca verifikasi kehadiran, sesi masuk status AWAITING_REVIEW. Jika Tutor telah memberi review dan Learner tidak merespons dalam 48 jam, sistem otomatis mencairkan 1 Token escrow ke Tutor dengan rating default bintang 5 guna mencegah token menggantung.
+SKPL-SKW-F09 | Skill Request Board (Reverse Marketplace) | Mahasiswa dapat mempublikasikan kartu kebutuhan belajar spesifik (topik, preferensi offline/online, jadwal). Tutor yang kompeten dapat mengajukan tawaran bimbingan langsung pada postingan tersebut.
+SKPL-SKW-F09
+Skill Request Board (Reverse Marketplace)
+Mahasiswa dapat mempublikasikan kartu kebutuhan belajar spesifik (topik, preferensi offline/online, jadwal). Tutor yang kompeten dapat mengajukan tawaran bimbingan langsung pada postingan tersebut.
+SKPL-SKW-F10 | In-App Coordination Chat & Titik Temu Kampus | Menyediakan fitur pesan privat yang aktif saat status CONFIRMED dengan Quick Action Chips titik temu aman di lingkungan kampus (misal: Perpustakaan Lantai 2) dan
+SKPL-SKW-F10
+In-App Coordination Chat & Titik Temu Kampus
+Menyediakan fitur pesan privat yang aktif saat status CONFIRMED dengan Quick Action Chips titik temu aman di lingkungan kampus
+(misal: Perpustakaan Lantai 2) dan
+ID | Kebutuhan | Penjelasan
+ID
+Kebutuhan
+Penjelasan
+ |  | menyimpan log pesan sebagai rekam jejak audit sengketa.
+menyimpan log pesan sebagai rekam jejak audit sengketa.
+SKPL-SKW-F11 | Anti-Collusion & Token Farming Protection | Tombol generate QR Code hanya aktif minimal 30 menit setelah jadwal sesi dimulai. Sistem membatasi interaksi barter antar dua akun yang sama maksimal 2 kali per 7 hari guna mencegah rotasi token fiktif.
+SKPL-SKW-F11
+Anti-Collusion & Token Farming Protection
+Tombol generate QR Code hanya aktif minimal 30 menit setelah jadwal sesi dimulai. Sistem membatasi interaksi barter antar dua akun yang sama maksimal 2 kali per 7 hari guna mencegah rotasi token fiktif.
+SKPL-SKW-F12 | Trust Score & Academic Portfolio Badges | Sistem mengelola reputasi pengguna berbasis skor awal 100 poin (reward sesi sukses +2, penalti late cancel -5, no-show - 25, dispute -50). Akun dengan skor <60 dibekukan sementara, serta menyematkan lencana Verified Scholar, Master Tutor, dan Reliable Peer.
+SKPL-SKW-F12
+Trust Score & Academic Portfolio Badges
+Sistem mengelola reputasi pengguna berbasis skor awal 100 poin (reward sesi sukses +2, penalti late cancel -5, no-show - 25, dispute -50). Akun dengan skor <60 dibekukan sementara, serta menyematkan lencana Verified Scholar, Master Tutor, dan Reliable Peer.
+SKPL-SKW-F13 | Emergency Faucet (Pemulihan Saldo 0) | Menyediakan fasilitas klaim darurat +1 Token bagi mahasiswa yang kehabisan saldo (saldo 0) dan tidak memiliki sesi aktif, dengan syarat telah mencantumkan minimal 1 keahlian aktif di profilnya.
+SKPL-SKW-F13
+Emergency Faucet (Pemulihan Saldo 0)
+Menyediakan fasilitas klaim darurat +1 Token bagi mahasiswa yang kehabisan saldo (saldo 0) dan tidak memiliki sesi aktif, dengan syarat telah mencantumkan minimal 1 keahlian aktif di profilnya.
+SKPL-SKW-F14 | Manajemen Profil Keahlian Barter | Pengguna dapat mengelola profil keahlian yang ditawarkan lengkap dengan kategori, tingkat kemahiran (Beginner/Intermediate/Advanced), serta deskripsi portofolio.
+SKPL-SKW-F14
+Manajemen Profil Keahlian Barter
+Pengguna dapat mengelola profil keahlian yang ditawarkan lengkap dengan kategori, tingkat kemahiran (Beginner/Intermediate/Advanced), serta deskripsi portofolio.
+SKPL-SKW-F15 | Role Switcher & Sidang Demo Mode | Menyediakan tombol peralihan peran instan (Learner ↔ Tutor) dalam 1 perangkat aplikasi mobile untuk memudahkan simulasi skenario end-to-end tanpa membutuhkan dua smartphone saat presentasi sidang tugas akhir.
+SKPL-SKW-F15
+Role Switcher & Sidang Demo Mode
+Menyediakan tombol peralihan peran instan (Learner ↔ Tutor) dalam 1 perangkat aplikasi mobile untuk memudahkan simulasi skenario end-to-end tanpa membutuhkan dua smartphone saat presentasi sidang tugas akhir.
+SKPL-SKW-F16 | Verifikasi & Validasi Kualifikasi Calon Tutor oleh Admin | Admin melakukan peninjauan dan validasi administratif terhadap kelayakan calon Tutor berdasarkan parameter kualifikasi terukur (transkrip nilai mata kuliah relevan min. B/IPK min. 3.00, lampiran link portofolio project/sertifikat, serta komitmen etika). Keahlian yang ditawarkan hanya akan berstatus aktif di katalog pencarian publik setelah disetujui oleh Admin.
+SKPL-SKW-F16
+Verifikasi & Validasi Kualifikasi Calon Tutor oleh Admin
+Admin melakukan peninjauan dan validasi administratif terhadap kelayakan calon Tutor berdasarkan parameter kualifikasi terukur (transkrip nilai mata kuliah relevan min. B/IPK min. 3.00, lampiran link portofolio project/sertifikat, serta komitmen etika). Keahlian yang ditawarkan hanya akan berstatus aktif di katalog pencarian publik setelah disetujui oleh Admin.
+Pada subbab berikutnya, buatlah diagram konteks dan DFD level berikutnya.
+3.2.1 Diagram Konteks (DFD Level 0)
+Diagram Konteks memodelkan seluruh batasan sistem informasi SkillSwap sebagai satu lingkaran proses tunggal (0 SISTEM INFORMASI SKILLSWAP) yang berinteraksi dengan empat entitas eksternal: Mahasiswa (Learner), Mahasiswa (Tutor), Admin (Dosen/Pengelola), dan Scheduler (Cron Engine). Sesuai kaidah pemodelan Yourdon/DeMarco pada diktat perkuliahan, diagram konteks tidak memuat data store internal, dan seluruh garis aliran mengikuti prinsip: masukan dari entitas ke proses berupa DATA mentah, sedangkan keluaran dari proses ke entitas berupa INFORMASI atau STATUS.
+Gambar 3.1 Diagram Konteks Sistem SkillSwap (Notasi Yourdon/DeMarco)
+Rincian Aliran Data Masuk (Input) dan Aliran Informasi Keluar (Output) pada Diagram Konteks:a. Mahasiswa (Learner):   • Input (Data): Data registrasi akun, data pencarian/request skill, data booking bimbingan, data chat & titik temu, data dynamic QR/OTP, data checklist belajar, rating & review, laporan sengketa & bukti, klaim faucet saldo 0.   • Output (Informasi): Info profil & saldo token, katalog skill & info tutor terverifikasi, konfirmasi booking & pengingat jadwal, chat koordinasi, hasil validasi kehadiran, status escrow, info putusan dispute & refund token.b. Mahasiswa (Tutor):   • Input (Data): Data registrasi & portofolio keahlian, berkas kualifikasi (transkrip/sertifikat), tawaran bimbingan, konfirmasi booking (accept/decline), data chat & titik temu, hasil scan QR/input OTP fallback, verifikasi checklist belajar, rating learner, tanggapan sanggahan (rebuttal 24 jam).   • Output (Informasi): Status verifikasi kelayakan tutor dari admin, notifikasi booking masuk (SLA 24 jam), pesan koordinasi belajar, hasil validasi kehadiran, info pencairan token escrow (+1 token), pembaruan trust score, notifikasi komplain sengketa.c. Admin (Dosen / Pengelola Sistem):   • Input (Data): Data kategori keahlian, keputusan verifikasi calon tutor (terima/tolak), keputusan arbitrase sengketa (refund/release/dismissed), penyesuaian skor/suspensi akun.   • Output (Informasi): Berkas pengajuan kualifikasi tutor untuk ditinjau, berkas tiket sengketa & bukti rekam chat, laporan ledger transaksi & escrow audit trail.d. Scheduler / Cron Engine:   • Input (Data): Sinyal waktu pemicu pengecekan batas waktu berkala (per menit/jam).   • Output (Informasi): Eksekusi pembatalan otomatis booking (SLA 24 jam) dan pencairan otomatis dana review (SLA 48 jam).
+3.2.2 Data Flow Diagram (DFD) Level 1
+DFD Level 1 merupakan dekomposisi langsung dari Diagram Konteks menjadi enam proses utama bersimbol lingkaran (Proses 1 s/d 6). Sistem menyimpan dan mengambil data melalui 8 data store yang digambarkan dengan dua garis horizontal sejajar terbuka (D1 s/d D8). Hubungan antara proses dan entitas/data store mematuhi prinsip keseimbangan (balancing) dan kaidah murni Yourdon/DeMarco.
+Gambar 3.2 DFD Level 1 Sistem SkillSwap (Proses 1 s/d 6)
+Deskripsi Enam Proses Utama DFD Level 1:• Proses 1: Manajemen Akun, Profil, & Verifikasi Tutor — Mengelola pendaftaran akun mahasiswa berdomain kampus, grant starter saldo 3 token, penyimpanan profil keahlian, proses verifikasi kualifikasi calon tutor oleh Admin (SKPL-SKW-F16), serta klaim Emergency Faucet bagi mahasiswa bersaldo 0 (SKPL-SKW-F13).• Proses 2: Marketplace, Booking, & Escrow Token — Mengelola penelusuran katalog skill, publikasi kebutuhan belajar pada Request Board (SKPL-SKW-F09), reservasi jadwal belajar dan penahanan saldo escrow 1 token (SKPL-SKW-F02), pemantauan batas waktu persetujuan tutor 24 jam (SKPL-SKW-F03), serta kebijakan pembatalan sesi (SKPL-SKW-F06).• Proses 3: Koordinasi Sesi & In-App Chat Kampus — Memfasilitasi komunikasi privat terenkripsi antarpengguna untuk menyepakati lokasi pertemuan fisik di kampus (menggunakan quick action chips titik temu aman) atau tautan ruang temu daring (SKPL-SKW-F10).• Proses 4: Validasi Kehadiran & Capaian Belajar — Menerapkan kunci durasi minimal 30 menit (SKPL-SKW-F11), menerbitkan Dynamic Salted QR Code (TOTP refresh 60 detik) dan fallback 4-digit OTP CSPRNG masa berlaku 3 menit (SKPL-SKW-F04), pemindaian kehadiran, serta konfirmasi checklist capaian belajar (SKPL-SKW-F05).• Proses 5: Review, Rating, & Trust Score Engine — Mengelola evaluasi mutual pasca-sesi (bintang 1-5 dan catatan sikap), mencairkan 1 token escrow ke dompet tutor, mengeksekusi Auto-Release 48 jam jika review learner deadlock, serta memperbarui kalkulasi reputasi Trust Score pengguna (SKPL-SKW-F08, F12).• Proses 6: Manajemen Sengketa & Arbitrase Admin — Memfasilitasi pelaporan pelanggaran etika/ketidakhadiran, membekukan saldo escrow, memberi hak sanggah 24 jam bagi terlapor, menyajikan audit trail bukti percakapan kepada Admin, dan mengeksekusi putusan arbitrase (SKPL-SKW-F07).
+3.2.3 Data Flow Diagram (DFD) Level 2 (Dekomposisi Berjenjang)
+Sesuai kaidah pemodelan berjenjang (slide materi 31-37), proses yang memuat lebih dari satu kebutuhan fungsional diturunkan ke DFD Level 2. Setiap subproses diberi penomoran desimal yang mewarisi nomor induknya (contoh: Proses 1 diturunkan menjadi 1.1, 1.2, 1.3, 1.4). Berikut adalah rincian DFD Level 2 untuk empat proses inti sistem:
+3.2.3.1 DFD Level 2 - Proses 1.0 (Manajemen Akun, Profil, & Verifikasi Tutor)
+Gambar 3.3 DFD Level 2 Proses 1.0 (Manajemen Akun & Kualifikasi Tutor)
+Uraian Dekomposisi Proses 1.0:• 1.1 Registrasi & Inisialisasi Dompet (SKPL-SKW-F01): Memvalidasi email kampus Udinus, menyimpan identitas mahasiswa ke D1 (users) dengan Trust Score awal 100, serta menginisialisasi saldo awal 3 token ke D2 (wallets).• 1.2 Pengajuan Portofolio Keahlian Tutor (SKPL-SKW-F14): Tutor mengunggah profil keahlian, taksonomi topik di D3 (categories & user_skills), serta berkas bukti kualifikasi (transkrip nilai/KHS, tautan GitHub/portofolio).• 1.3 Verifikasi Kualifikasi Calon Tutor oleh Admin (SKPL-SKW-F16): Admin memeriksa berkas kualifikasi berdasarkan standar akademik (IPK min 3.00, nilai min B pada mata kuliah terkait). Jika lolos, status keahlian diubah menjadi aktif (VERIFIED_ACTIVE).• 1.4 Klaim Token Darurat / Emergency Faucet (SKPL-SKW-F13): Memvalidasi mahasiswa bersaldo 0 dan tidak memiliki jadwal mengajar aktif untuk mencairkan hibah 1 token darurat dari D2 (maksimal 1x per 30 hari).
+3.2.3.2 DFD Level 2 - Proses 2.0 (Marketplace, Booking, & Escrow Token)
+Gambar 3.4 DFD Level 2 Proses 2.0 (Marketplace, Booking, & Escrow)
+Uraian Dekomposisi Proses 2.0:• 2.1 Publikasi & Penawaran Skill Request (SKPL-SKW-F09): Learner mem-posting kebutuhan bimbingan ke Request Board di D4 (skill_requests), dan tutor dapat mengajukan diri memberikan bimbingan.• 2.2 Booking Sesi & Penahanan Saldo Escrow (SKPL-SKW-F02): Memvalidasi batas transaksi mutual (maksimal 2x per 7 hari), mengunci 1 token dari balance ke locked_balance di D2 secara atomik, dan membuat tiket booking di D4 (status REQUESTED).• 2.3 Persetujuan Tutor & SLA Timeout 24 Jam (SKPL-SKW-F03): Tutor merespons booking (accept/decline). Scheduler memicu timeout jika tutor tidak merespons dalam 24 jam untuk membatalkan booking dan mengembalikan token.• 2.4 Manajemen Pembatalan & Multi-Session Tracking (SKPL-SKW-F06): Menangani pengajuan pembatalan dengan aturan proteksi: pembatalan Learner < 2 jam memotong 5 skor trust, sedangkan pembatalan oleh Tutor memotong 10 skor trust.
+3.2.3.3 DFD Level 2 - Proses 4.0 (Validasi Kehadiran & Capaian Belajar)
+Gambar 3.5 DFD Level 2 Proses 4.0 (Validasi Kehadiran & Proof of Learning)
+Uraian Dekomposisi Proses 4.0:• 4.1 Proteksi Durasi Sesi Minimal 30 Menit (SKPL-SKW-F11): Mencegah pembobolan token secara kolusif/instan dengan menolak tombol validasi jika durasi tatap muka belum berjalan sekurang-kurangnya 30 menit dari jadwal mulai di D4.• 4.2 Penerbitan Dynamic Salted QR (60s) & OTP Fallback 3 Menit (SKPL-SKW-F04): Learner menerbitkan kode QR berbasis hash dinamis berganti tiap 60 detik serta kode 4-digit OTP CSPRNG masa berlaku ketat 3 menit (180 detik) yang disimpan pada D5 (attendance_validations).• 4.3 Pemindaian QR / Input OTP Fallback & Demo Mode (SKPL-SKW-F04, F15): Tutor memindai QR lewat kamera aplikasi atau menginput kode OTP (dilengkapi mode role-switcher otomatis saat demo sidang). Kesalahan input dibatasi maksimal 3 kali untuk mencegah brute-force.• 4.4 Verifikasi Checklist Capaian Belajar / Proof of Learning (SKPL-SKW-F05): Learner dan tutor menyepakati 1-3 target belajar yang telah dicapai sebelum status sesi dinaikkan menjadi AWAITING_REVIEW di D4.
+3.2.3.4 DFD Level 2 - Proses 6.0 (Manajemen Sengketa / Dispute & Arbitrase Admin)
+Gambar 3.6 DFD Level 2 Proses 6.0 (Manajemen Sengketa & Arbitrase)
+Uraian Dekomposisi Proses 6.0:• 6.1 Pengajuan Sengketa & Pembekuan Saldo Escrow (SKPL-SKW-F07): Learner melaporkan indikasi pelanggaran (tutor tidak hadir atau materi tidak sesuai) disertai bukti tangkapan layar. Sistem membekukan status token escrow (ESCROW_FROZEN) dan membuat tiket baru di D7 (disputes).• 6.2 Pengumpulan Berkas Bukti & Hak Sanggah 24 Jam (SKPL-SKW-F07): Tutor terlaporkan diberikan masa tenggang 24 jam untuk mengirimkan tanggapan sanggahan (rebuttal) beserta lampiran bukti tandingan ke D7.• 6.3 Pemeriksaan Audit Trail oleh Admin (SKPL-SKW-F07): Admin menelaah berkas tiket sengketa di D7 dan riwayat pesan koordinasi di D8 (chat_messages) pada Dispute Resolution Dashboard.• 6.4 Eksekusi Putusan Arbitrase & Penyesuaian Trust Score (SKPL-SKW-F07, F12): Admin menjatuhkan putusan resmi: REFUND_LEARNER (token kembali ke learner, tutor dipotong 25-50 trust), RELEASE_TUTOR (token dicairkan ke tutor jika laporan palsu), atau DISMISSED. Saldo dieksekusi di D2 dan skor reputasi diperbarui di D1.
+Data Store
+D1: Users & Trust Profiles (Data identitas mahasiswa, email kampus, NIM, fakultas, trust score,statussuspensi,danlencanaportofolio). D2: Wallets & Token Transactions (Saldo token aktif, saldo terkunci di escrow, dan buku besartransaksitokenimmutable). D3: Categories & User Skills (Daftar taksonomi keahlian, judul materi, level kemahiran, dandeskripsiajar). D4: Bookings & Escrows (Kode pemesanan, jadwal sesi, status alur, status escrow, target capaianbelajar,danriwayatpembatalan). D5: Attendance Validations (Payload dynamic QR, kode 4-digit OTP, masa kadaluarsa, timestampverifikasi,danmetodevalidasi). D6: Reviews & Ratings (Nilai bintang 1-5, komentar evaluasi sikap dan kedisiplinan, serta timestampulasan).
+D7: Disputes & Evidences (Tiket sengketa, alasan komplain, lampiran berkas bukti foto/screenshot,tanggapanrebuttal,danputusanadmin). D8: Chat Messages & Meeting Logs (Riwayat percakapan koordinasi privat, tautan online meet,dankoordinasititiktemukampus). D9: Skill Requests (Daftar postingan kebutuhan belajar pada reverse marketplace beserta tawaran bimbingan dari tutor).
+​
+​
+​
+Kebutuhan Data
+Struktur data relasional SkillSwap dirancang mengacu pada 8 entitas utama MySQL dengan integritasreferensialketat:
+Entitas Users: Menyimpan data pengguna (id, name, email, nim, faculty, major, trust_score). Berelasi 1-to-1 dengan Wallets, 1-to-many dengan UserSkills, Bookings (sebagai learner maupuntutor),Reviews,Disputes,danChatMessages.
+Entitas Wallets & TokenTransactions: Wallets (id, user_id, balance, locked_balance) berelasi 1-to-many dengan TokenTransactions (id, wallet_id, booking_id, type [INITIAL_GRANT, ESCROW_HOLD, ESCROW_RELEASE, ESCROW_REFUND, ADMIN_ADJUSTMENT], amount,
+balance_after)    sebagai    ledger    akuntansi    tertutup    yang    immutable.
+Entitas Categories & UserSkills: Categories berelasi 1-to-many dengan UserSkills (id, user_id, category_id,title,proficiency_level,description).
+Entitas Bookings: Entitas pusat transaksi (id, booking_code, learner_id, tutor_id, skill_id, scheduled_start, scheduled_end, meeting_type, status, escrow_status). Berelasi 1-to-1 dengan AttendanceValidations dan Disputes, serta 1-to-many dengan Reviews dan ChatMessages.
+Entitas AttendanceValidations: Menyimpan data verifikasi (id, booking_id, otp_code, qr_payload,expires_at,is_validated,validation_method,validated_at).
+Entitas Reviews: Menyimpan evaluasi mutual (id, booking_id, reviewer_id, reviewee_id, rating,comment).
+Entitas Disputes: Menangani laporan masalah (id, booking_id, complainant_id, reason, description,evidence_urls,admin_notes,verdict,resolved_at).
+Entitas ChatMessages: Menyimpan riwayat komunikasi (id, booking_id, sender_id, message, is_quick_chip, created_at).
+​
+E-R diagram
+Kebutuhan Non Fungsional
+Uraikan dengan ringkas kebutuhan non fungsional dalam tabel sebagai berikut. Isilah Kolom Kebutuhan dengan kalimat yang jelas dan kelak dapat ditest untuk dipenuhi.ID adalah nomor kebutuhan yang harus ditelusuri pada saat test. Tuliskan N/A bila Not Applicable..
+ID | Parameter | Kebutuhan
+ID
+Parameter
+Kebutuhan
+SKPL-SKW-NF01 | Availability | Sistem backend dan API harus menjamin tingkat ketersediaan (uptime) layanan minimal 98% selama
+SKPL-SKW-NF01
+Availability
+Sistem backend dan API harus menjamin tingkat ketersediaan (uptime) layanan minimal 98% selama
+ID | Parameter | Kebutuhan
+ID
+Parameter
+Kebutuhan
+ |  | jam aktif perkuliahan mahasiswa.
+jam aktif perkuliahan mahasiswa.
+SKPL-SKW-NF02 | Reliability & Fault Tolerance | Kode OTP 4-digit numerik digenerate via CSPRNG dengan masa berlaku ketat 3 menit (180 detik) dan proteksi brute-force (terkunci pasca 3x kesalahan input berturut-turut). QR Code TOTP berganti setiap 60 detik. Scheduled job cron otomatis mengeksekusi Auto-Release SLA 48 jam dan Booking Acceptance Timeout 24 jam.
+SKPL-SKW-NF02
+Reliability & Fault Tolerance
+Kode OTP 4-digit numerik digenerate via CSPRNG dengan masa berlaku ketat 3 menit (180 detik) dan proteksi brute-force (terkunci pasca 3x kesalahan input berturut-turut). QR Code TOTP berganti setiap 60 detik. Scheduled job cron otomatis mengeksekusi Auto-Release SLA 48 jam dan Booking Acceptance Timeout 24 jam.
+SKPL-SKW-NF03 | Usability & Ergonomy | Antarmuka mobile dirancang responsif berbasis Material 3 dengan status visual escrow yang transparan. Dilengkapi tombol Role Switcher 1-klik untuk memudahkan demonstrasi dan navigasi pengguna.
+SKPL-SKW-NF03
+Usability & Ergonomy
+Antarmuka mobile dirancang responsif berbasis Material 3 dengan status visual escrow yang transparan. Dilengkapi tombol Role Switcher 1-klik untuk memudahkan demonstrasi dan navigasi pengguna.
+SKPL-SKW-NF04 | Security & Data Integrity | Seluruh mutasi token dompet wajib dibungkus dalam transaksi database ACID dengan mekanisme row-level locking (DB::transaction() dan lockForUpdate()) guna menjamin pencegahan race condition atau duplikasi saldo (double-spending). File bukti sengketa disanitasi dari potensi file berbahaya.
+SKPL-SKW-NF04
+Security & Data Integrity
+Seluruh mutasi token dompet wajib dibungkus dalam transaksi database ACID dengan mekanisme row-level locking (DB::transaction() dan lockForUpdate()) guna menjamin pencegahan race condition atau duplikasi saldo (double-spending). File bukti sengketa disanitasi dari potensi file berbahaya.
+SKPL-SKW-NF05 | Performance & Response Time | Waktu respon API verifikasi QR Code dan input OTP maksimal 500 ms pada koneksi jaringan mobile 4G/LTE kampus. Kolom pencarian penting (user_id, booking_code, status, scheduled_start) wajib memiliki indeks database.
+SKPL-SKW-NF05
+Performance & Response Time
+Waktu respon API verifikasi QR Code dan input OTP maksimal 500 ms pada koneksi jaringan mobile 4G/LTE kampus. Kolom pencarian penting (user_id, booking_code, status, scheduled_start) wajib memiliki indeks database.
+SKPL-SKW-NF06 | Offline & Network Resilience | Aplikasi mobile mampu menampilkan QR Code dinamis dan kode OTP cadangan secara lokal di perangkat Learner sekalipun koneksi internet melambat, dengan verifikasi akhir dilakukan oleh perangkat Tutor ke server.
+SKPL-SKW-NF06
+Offline & Network Resilience
+Aplikasi mobile mampu menampilkan QR Code dinamis dan kode OTP cadangan secara lokal di perangkat Learner sekalipun koneksi internet melambat, dengan verifikasi akhir dilakukan oleh perangkat Tutor ke server.
+Catatan :
+Batasan Perancangan
+Pengembangan sisi antarmuka (front-end) difokuskan menggunakan framework Flutter untuk menargetkan deployment langsung ke format .apk (Android), sementara back-end wajib merespons dalam format JSON murni.
+Kerunutan (traceability)
+Matriks kerunutan (traceability) memastikan setiap kebutuhan fungsional terpetakan secarautuhkedalamdiagramalirdata(DFD):
+SKPL-SKW-F01, F12, F13, F14  Proses 1.0 (Manajemen Akun, Profil, & Token Wallet)
+SKPL-SKW-F02, F03, F06, F09 Proses 2.0 (Reverse Marketplace & Smart Booking Escrow)
+SKPL-SKW-F10Proses3.0(KoordinasiSesi&In-AppChatTitikTemu)
+SKPL-SKW-F04, F05, F11, F15 Proses 4.0 (Validasi Kehadiran Dua Arah & Capaian Belajar)
+SKPL-SKW-F08,F12Proses5.0(Ulasan,Rating,&TrustScoreEngine)
+SKPL-SKW-F07 Proses 6.0 (Manajemen Sengketa / Dispute & Arbitrase Admin)
+​
+​
+​
+Kebutuhan Fungsional vs Proses
+Mapping kebutuhan fungsional dengan proses pada DFD
+ID Kebutuhan Fungsional | Nomor Proses pada DFD
+ID Kebutuhan Fungsional
+Nomor Proses pada DFD
+SKPL-SKW-F01, SKPL-SKW-F13, SKPL-SKW-F14, SKPL-SKW-F16 | Proses 1.0 (Manajemen Akun, Profil, & Verifikasi Tutor)└─ 1.1 Registrasi & Dompet (F01)└─ 1.2 Pengajuan Portofolio (F14)└─ 1.3 Verifikasi Kualifikasi Admin (F16)└─ 1.4 Klaim Faucet Saldo 0 (F13)
+SKPL-SKW-F01, SKPL-SKW-F13, SKPL-SKW-F14, SKPL-SKW-F16
+Proses 1.0 (Manajemen Akun, Profil, & Verifikasi Tutor)└─ 1.1 Registrasi & Dompet (F01)└─ 1.2 Pengajuan Portofolio (F14)└─ 1.3 Verifikasi Kualifikasi Admin (F16)└─ 1.4 Klaim Faucet Saldo 0 (F13)
+SKPL-SKW-F02, SKPL-SKW-F03, SKPL-SKW-F06, SKPL-SKW-F09 | Proses 2.0 (Marketplace, Booking, & Escrow Token)└─ 2.1 Request Board (F09)└─ 2.2 Booking & Escrow Hold (F02)└─ 2.3 Persetujuan Tutor 24h (F03)└─ 2.4 Pembatalan & Multi-Session (F06)
+SKPL-SKW-F02, SKPL-SKW-F03, SKPL-SKW-F06, SKPL-SKW-F09
+Proses 2.0 (Marketplace, Booking, & Escrow Token)└─ 2.1 Request Board (F09)└─ 2.2 Booking & Escrow Hold (F02)└─ 2.3 Persetujuan Tutor 24h (F03)└─ 2.4 Pembatalan & Multi-Session (F06)
+SKPL-SKW-F10 | Proses 3.0 (Koordinasi Sesi & In-App Chat Titik Temu)
+SKPL-SKW-F10
+Proses 3.0 (Koordinasi Sesi & In-App Chat Titik Temu)
+SKPL-SKW-F04, SKPL-SKW-F05, SKPL-SKW-F11, SKPL-SKW-F15 | Proses 4.0 (Validasi Kehadiran & Capaian Belajar)└─ 4.1 Proteksi Durasi Min 30 Menit (F11)└─ 4.2 Dynamic QR & OTP 3 Menit (F04)└─ 4.3 Scan QR & OTP Fallback Demo (F04, F15)└─ 4.4 Checklist Capaian Belajar (F05)
+SKPL-SKW-F04, SKPL-SKW-F05, SKPL-SKW-F11, SKPL-SKW-F15
+Proses 4.0 (Validasi Kehadiran & Capaian Belajar)└─ 4.1 Proteksi Durasi Min 30 Menit (F11)└─ 4.2 Dynamic QR & OTP 3 Menit (F04)└─ 4.3 Scan QR & OTP Fallback Demo (F04, F15)└─ 4.4 Checklist Capaian Belajar (F05)
+SKPL-SKW-F08, SKPL-SKW-F12 | Proses 5.0 (Review, Rating, & Trust Score Engine)
+SKPL-SKW-F08, SKPL-SKW-F12
+Proses 5.0 (Review, Rating, & Trust Score Engine)
+SKPL-SKW-F07 | Proses 6.0 (Manajemen Sengketa / Dispute & Arbitrase Admin)└─ 6.1 Pengajuan Komplain & Freeze (F07)└─ 6.2 Berkas Bukti & Rebuttal 24h (F07)└─ 6.3 Audit Trail Admin (F07)└─ 6.4 Putusan & Penalti Skor (F07, F12)
+SKPL-SKW-F07
+Proses 6.0 (Manajemen Sengketa / Dispute & Arbitrase Admin)└─ 6.1 Pengajuan Komplain & Freeze (F07)└─ 6.2 Berkas Bukti & Rebuttal 24h (F07)└─ 6.3 Audit Trail Admin (F07)└─ 6.4 Putusan & Penalti Skor (F07, F12)
+Data Store vs E-R
+Mapping data store pada DFD dengan Entity - Relasi
+Data Store | Entity | Relasi
+Data Store
+Entity
+Relasi
+D1: Akun & Profil Pengguna | users | 1-to-1 dengan wallets, 1-to-many dengan user_skills, bookings, reviews, disputes
+D1: Akun & Profil Pengguna
+users
+1-to-1 dengan wallets, 1-to-many dengan user_skills, bookings, reviews, disputes
+D2: Dompet Token & Ledger Transaksi | wallets, token_transactions | 1-to-many dari wallets ke token_transactions (immutable ledger mutasi saldo & escrow)
+D2: Dompet Token & Ledger Transaksi
+wallets, token_transactions
+1-to-many dari wallets ke token_transactions (immutable ledger mutasi saldo & escrow)
+D3: Kategori & Keahlian Barter | categories, user_skills | 1-to-many dari categories ke user_skills, many-to-one ke users
+D3: Kategori & Keahlian Barter
+categories, user_skills
+1-to-many dari categories ke user_skills, many-to-one ke users
+D4: Booking & Escrow | bookings | Many-to-one ke users (learner & tutor) dan user_skills, 1-to-1 ke attendance_validations & disputes
+D4: Booking & Escrow
+bookings
+Many-to-one ke users (learner & tutor) dan user_skills, 1-to-1 ke attendance_validations & disputes
+D5: Validasi Kehadiran QR/OTP | attendance_validations | Many-to-one / 1-to-1 dengan bookings (relasi foreign key booking_id)
+D5: Validasi Kehadiran QR/OTP
+attendance_validations
+Many-to-one / 1-to-1 dengan bookings (relasi foreign key booking_id)
+D6: Ulasan & Reputasi | reviews | Many-to-one dengan bookings serta users (reviewer_id & reviewee_id)
+D6: Ulasan & Reputasi
+reviews
+Many-to-one dengan bookings serta users (reviewer_id & reviewee_id)
+D7: Berkas Sengketa (Dispute) | disputes | 1-to-1 dengan bookings, many-to-one dengan users (complainant_id)
+D7: Berkas Sengketa (Dispute)
+disputes
+1-to-1 dengan bookings, many-to-one dengan users (complainant_id)
+D8: Log Koordinasi Chat | chat_messages | Many-to-one dengan bookings dan users (sender_id)
+D8: Log Koordinasi Chat
+chat_messages
+Many-to-one dengan bookings dan users (sender_id)
+D9: Permintaan Keahlian | skill_requests | Many-to-one dengan users (requester_id) dan categories
+D9: Permintaan Keahlian
+skill_requests
+Many-to-one dengan users (requester_id) dan categories
+Ringkasan Kebutuhan
+Bab ini berisi ringkasan semua kebutuhan. Kebutuhan ini mencerminkan semua hal yang harus dipenuhi, dan nantinya akan menjadi arahan untuk tahapan testing, karena pada dasarnya, semua kebutuhan harus dapat ditest supaya dapat dibuktikan dipenuhi. Dibagi menjadi dua bagian: fungsional dan non fungsional.
+Kebutuhan Fungsional
+ID | Deskripsi
+ID
+Deskripsi
+SKPL-SKW-F01 | Registrasi Akun & Starter Token
+SKPL-SKW-F01
+Registrasi Akun & Starter Token
+SKPL-SKW-F02 | Pengajuan Booking & Penahanan Escrow
+SKPL-SKW-F02
+Pengajuan Booking & Penahanan Escrow
+SKPL-SKW-F03 | Smart Booking SLA & Cancellation Matrix
+SKPL-SKW-F03
+Smart Booking SLA & Cancellation Matrix
+SKPL-SKW-F04 | Validasi Kehadiran Dua Arah (QR & OTP)
+SKPL-SKW-F04
+Validasi Kehadiran Dua Arah (QR & OTP)
+SKPL-SKW-F05 | Checklist Capaian Belajar (Learning Objectives)
+SKPL-SKW-F05
+Checklist Capaian Belajar (Learning Objectives)
+SKPL-SKW-F06 | Pengelolaan Sesi Berkelanjutan (Multi-Session)
+SKPL-SKW-F06
+Pengelolaan Sesi Berkelanjutan (Multi-Session)
+SKPL-SKW-F07 | Dispute Resolution System with Audit Trail
+SKPL-SKW-F07
+Dispute Resolution System with Audit Trail
+SKPL-SKW-F08 | Review Deadlock Resolver (Auto-Release SLA 48 Jam)
+SKPL-SKW-F08
+Review Deadlock Resolver (Auto-Release SLA 48 Jam)
+SKPL-SKW-F09 | Skill Request Board (Reverse Marketplace)
+SKPL-SKW-F09
+Skill Request Board (Reverse Marketplace)
+SKPL-SKW-F10 | In-App Coordination Chat & Titik Temu Kampus
+SKPL-SKW-F10
+In-App Coordination Chat & Titik Temu Kampus
+SKPL-SKW-F11 | Anti-Collusion & Token Farming Protection
+SKPL-SKW-F11
+Anti-Collusion & Token Farming Protection
+SKPL-SKW-F12 | Trust Score & Academic Portfolio Badges
+SKPL-SKW-F12
+Trust Score & Academic Portfolio Badges
+SKPL-SKW-F13 | Emergency Faucet (Pemulihan Saldo 0)
+SKPL-SKW-F13
+Emergency Faucet (Pemulihan Saldo 0)
+SKPL-SKW-F14 | Manajemen Profil Keahlian Barter
+SKPL-SKW-F14
+Manajemen Profil Keahlian Barter
+SKPL-SKW-F15 | Role Switcher & Sidang Demo Mode
+SKPL-SKW-F15
+Role Switcher & Sidang Demo Mode
+SKPL-SKW-F16 | Verifikasi & Validasi Kualifikasi Calon Tutor oleh Admin
+SKPL-SKW-F16
+Verifikasi & Validasi Kualifikasi Calon Tutor oleh Admin
+Kebutuhan Non Fungsional
+ID | Deskripsi
+ID
+Deskripsi
+SKPL-SKW-NF01 | Availability: Sistem backend dan API harus menjamin tingkat ketersediaan (uptime) layanan minimal 98% selama jam aktif perkuliahan mahasiswa.
+SKPL-SKW-NF01
+Availability: Sistem backend dan API harus menjamin tingkat ketersediaan (uptime) layanan minimal 98% selama jam aktif perkuliahan mahasiswa.
+SKPL-SKW-NF02 | Reliability & Fault Tolerance: Kode OTP 4-digit numerik digenerate via CSPRNG dengan masa berlaku 10 menit dan proteksi brute-force (terkunci pasca 3x kesalahan input berturut-turut). QR Code TOTP berganti setiap 60 detik. Scheduled job cron otomatis mengeksekusi Auto-Release SLA 48 jam dan Booking Acceptance Timeout 24 jam.
+SKPL-SKW-NF02
+Reliability & Fault Tolerance: Kode OTP 4-digit numerik digenerate via CSPRNG dengan masa berlaku 10 menit dan proteksi brute-force (terkunci pasca 3x kesalahan input berturut-turut). QR Code TOTP berganti setiap 60 detik. Scheduled job cron otomatis mengeksekusi Auto-Release SLA 48 jam dan Booking Acceptance Timeout 24 jam.
+SKPL-SKW-NF03 | Usability & Ergonomy: Antarmuka mobile dirancang responsif berbasis Material 3 dengan status visual escrow yang transparan. Dilengkapi tombol Role Switcher 1-klik untuk memudahkan demonstrasi dan navigasi pengguna.
+SKPL-SKW-NF03
+Usability & Ergonomy: Antarmuka mobile dirancang responsif berbasis Material 3 dengan status visual escrow yang transparan. Dilengkapi tombol Role Switcher 1-klik untuk memudahkan demonstrasi dan navigasi pengguna.
+SKPL-SKW-NF04 | Security & Data Integrity: Seluruh mutasi token dompet wajib dibungkus dalam transaksi database ACID dengan mekanisme row-level locking (DB::transaction() dan lockForUpdate()) guna menjamin pencegahan race condition atau duplikasi saldo (double-spending). File bukti sengketa disanitasi dari potensi file berbahaya.
+SKPL-SKW-NF04
+Security & Data Integrity: Seluruh mutasi token dompet wajib dibungkus dalam transaksi database ACID dengan mekanisme row-level locking (DB::transaction() dan lockForUpdate()) guna menjamin pencegahan race condition atau duplikasi saldo (double-spending). File bukti sengketa disanitasi dari potensi file berbahaya.
+SKPL-SKW-NF05 | Performance & Response Time: Waktu respon API verifikasi QR Code dan input OTP maksimal 500 ms pada koneksi jaringan mobile 4G/LTE kampus. Kolom pencarian penting (user_id, booking_code, status,
+SKPL-SKW-NF05
+Performance & Response Time: Waktu respon API verifikasi QR Code dan input OTP maksimal 500 ms pada koneksi jaringan mobile 4G/LTE kampus. Kolom pencarian penting (user_id, booking_code, status,
+ID | Deskripsi
+ID
+Deskripsi
+ | scheduled_start) wajib memiliki indeks database.
+scheduled_start) wajib memiliki indeks database.
+SKPL-SKW-NF06 | Offline & Network Resilience: Aplikasi mobile mampu menampilkan QR Code dinamis dan kode OTP cadangan secara lokal di perangkat Learner sekalipun koneksi internet melambat, dengan verifikasi akhir dilakukan oleh perangkat Tutor ke server.
+SKPL-SKW-NF06
+Offline & Network Resilience: Aplikasi mobile mampu menampilkan QR Code dinamis dan kode OTP cadangan secara lokal di perangkat Learner sekalipun koneksi internet melambat, dengan verifikasi akhir dilakukan oleh perangkat Tutor ke server.
