@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'app_colors.dart';
 
 class AppTheme {
   AppTheme._();
+
+  static const ShimmerEffect skeletonEffect = ShimmerEffect(
+    baseColor: AppColors.skeletonBase,
+    highlightColor: AppColors.skeletonHighlight,
+    duration: Duration(milliseconds: 1300),
+  );
+
+  static const SkeletonizerConfigData skeletonConfig = SkeletonizerConfigData(
+    effect: skeletonEffect,
+    containersColor: AppColors.surface,
+  );
 
   static ThemeData get lightTheme {
     final base = ThemeData.light(useMaterial3: true).textTheme;
@@ -57,37 +69,37 @@ class AppTheme {
         filled: true,
         fillColor: AppColors.surfaceVariant,
         hintStyle: GoogleFonts.plusJakartaSans(
-          fontSize: 13.5,
-          color: AppColors.textSecondary.withValues(alpha: 0.65),
+          fontSize: 14,
+          color: AppColors.textSecondary.withValues(alpha: 0.7),
           fontWeight: FontWeight.w400,
         ),
         errorStyle: GoogleFonts.plusJakartaSans(
           fontSize: 12,
-          color: AppColors.danger,
+          color: AppColors.dangerDark,
           fontWeight: FontWeight.w600,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
-          vertical: 15,
+          vertical: 14,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border, width: 1.2),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.border, width: 1.0),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border, width: 1.2),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.border, width: 1.0),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.danger, width: 1.4),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.danger, width: 1.2),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.danger, width: 2),
         ),
       ),
@@ -95,18 +107,23 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.55),
+          disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.45),
           disabledForegroundColor: Colors.white.withValues(alpha: 0.85),
-          minimumSize: const Size(double.infinity, 50),
+          minimumSize: const Size(double.infinity, 48),
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
           textStyle: GoogleFonts.plusJakartaSans(
-            fontSize: 14.5,
-            fontWeight: FontWeight.w700,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
             letterSpacing: 0.1,
           ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.primaryDark,
         ),
       ),
       cardTheme: CardThemeData(

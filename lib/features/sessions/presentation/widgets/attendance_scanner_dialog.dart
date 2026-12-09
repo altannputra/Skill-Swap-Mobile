@@ -4,10 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:pinput/pinput.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/session_entity.dart';
 
 /// Role-adaptive Attendance Sheet:
-/// - Learner: Live scannable QrImageView (60s auto-refresh) + 4-digit OTP + Copy button.
+/// - Learner: Live scannable QrImageView (60s auto-refresh + TOTP progress bar) + 4-digit OTP + Copy button.
 /// - Tutor: Paste-friendly Pinput 4-digit verification + 1-tap Demo Fill pill.
 class AttendanceScannerDialog extends StatefulWidget {
   final SessionEntity session;
@@ -120,416 +121,430 @@ class _AttendanceScannerDialogState extends State<AttendanceScannerDialog> {
           child: Container(
             decoration: const BoxDecoration(
               color: AppColors.surface,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               border: Border(top: BorderSide(color: AppColors.border)),
             ),
             padding: EdgeInsets.fromLTRB(
               20,
-              14,
+              12,
               20,
-              MediaQuery.of(context).viewInsets.bottom + 28,
+              MediaQuery.of(context).viewInsets.bottom + 24,
             ),
             child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Drag handle
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: AppColors.textMuted,
-                      borderRadius: BorderRadius.circular(10),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Drag handle
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: AppColors.textMuted,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
-                // Header
-                Row(
-                  children: [
+                  // Header
+                  Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: isLearner
+                              ? AppColors.primaryFill
+                              : AppColors.dinusGreenBg,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isLearner
+                                ? AppColors.primary.withValues(alpha: 0.25)
+                                : AppColors.dinusGreen.withValues(alpha: 0.28),
+                          ),
+                        ),
+                        child: Icon(
+                          isLearner
+                              ? Icons.qr_code_2_rounded
+                              : Icons.verified_user_outlined,
+                          color: isLearner
+                              ? AppColors.primaryDark
+                              : AppColors.dinusGreenDark,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isLearner
+                                  ? 'Tiket Presensi Belajar'
+                                  : 'Verifikasi Kehadiran Learner',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              isLearner
+                                  ? 'Tutor: ${widget.session.tutorName} · ${widget.session.bookingCode}'
+                                  : 'Learner: ${widget.session.learnerName} · ${widget.session.bookingCode}',
+                              style: AppTypography.mono(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Tutup',
+                        constraints: const BoxConstraints(
+                          minWidth: 44,
+                          minHeight: 44,
+                        ),
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(
+                          Icons.close_rounded,
+                          size: 20,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  if (isLearner) ...[
+                    // Real scannable QR card + TOTP progress bar
                     Container(
-                      width: 42,
-                      height: 42,
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: isLearner
-                            ? AppColors.primaryFill
-                            : AppColors.dinusGreen.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(13),
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppColors.border, width: 1),
+                        boxShadow: AppColors.clayShadow,
                       ),
-                      child: Icon(
-                        isLearner
-                            ? Icons.qr_code_2_rounded
-                            : Icons.verified_user_rounded,
-                        color:
-                            isLearner ? AppColors.primary : AppColors.dinusGreen,
-                        size: 22,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            isLearner
-                                ? 'Tiket Presensi Belajar'
-                                : 'Verifikasi Kehadiran Learner',
-                            style: const TextStyle(
-                              fontSize: 16.5,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textPrimary,
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: QrImageView(
+                              data: _liveQrPayload,
+                              version: QrVersions.auto,
+                              size: 168,
+                              eyeStyle: const QrEyeStyle(
+                                eyeShape: QrEyeShape.square,
+                                color: AppColors.headerNavy,
+                              ),
+                              dataModuleStyle: const QrDataModuleStyle(
+                                dataModuleShape: QrDataModuleShape.square,
+                                color: AppColors.textPrimary,
+                              ),
                             ),
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            isLearner
-                                ? 'Tutor: ${widget.session.tutorName} • ${widget.session.bookingCode}'
-                                : 'Learner: ${widget.session.learnerName} • ${widget.session.bookingCode}',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                              fontWeight: FontWeight.w500,
+                          const SizedBox(height: 16),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              value: _qrSecondsLeft / 60,
+                              minHeight: 4,
+                              backgroundColor: AppColors.surfaceVariant,
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                AppColors.dinusGreen,
+                              ),
                             ),
-                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                Icons.sync_rounded,
+                                size: 16,
+                                color: AppColors.dinusGreenDark,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                'QR aktif · Diperbarui dalam 00:${_qrSecondsLeft.toString().padLeft(2, '0')}',
+                                style: AppTypography.mono(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.dinusGreenDark,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ),
-                    IconButton(
-                      tooltip: 'Tutup',
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(
-                        Icons.close_rounded,
-                        color: AppColors.textSecondary,
+
+                    const SizedBox(height: 16),
+
+                    // 4-Digit Manual Attendance Code + Copy Button
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceVariant,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                'Kode Kehadiran 4-Digit',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.tokenGoldBg,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  'Berlaku ${_formatClock(_otpSecondsLeft)}',
+                                  style: AppTypography.mono(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.tokenGoldDark,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              ...widget.session.otpCode.split('').map((digit) {
+                                return Container(
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                  ),
+                                  width: 48,
+                                  height: 52,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.surface,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: AppColors.border,
+                                      width: 1,
+                                    ),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    digit,
+                                    style: AppTypography.mono(
+                                      fontSize: 22,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primaryDark,
+                                    ),
+                                  ),
+                                );
+                              }),
+                              const SizedBox(width: 8),
+                              IconButton(
+                                tooltip: 'Salin kode kehadiran',
+                                onPressed: _copyOtp,
+                                style: IconButton.styleFrom(
+                                  minimumSize: const Size(44, 44),
+                                  backgroundColor: AppColors.surface,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    side: const BorderSide(
+                                      color: AppColors.border,
+                                    ),
+                                  ),
+                                ),
+                                icon: Icon(
+                                  _copied
+                                      ? Icons.check_rounded
+                                      : Icons.copy_rounded,
+                                  size: 18,
+                                  color: _copied
+                                      ? AppColors.dinusGreenDark
+                                      : AppColors.primaryDark,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          const Text(
+                            'Tunjukkan QR di atas ke Tutor atau sebutkan 4 angka kode kehadiran saat bertemu',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ] else ...[
+                    // Tutor side: Pinput 4-digit paste-friendly verification
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppColors.border),
+                        boxShadow: AppColors.clayShadow,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const Text(
+                            'Masukkan 4-Digit Kode dari Learner',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Minta ${widget.session.learnerName} membuka tiket presensi lalu ketik atau tempel 4 angkanya.',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textSecondary,
+                              height: 1.45,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          Pinput(
+                            length: 4,
+                            controller: _pinController,
+                            autofocus: true,
+                            autofillHints: const [AutofillHints.oneTimeCode],
+                            hapticFeedbackType: HapticFeedbackType.lightImpact,
+                            defaultPinTheme: PinTheme(
+                              width: 52,
+                              height: 56,
+                              textStyle: AppTypography.mono(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textPrimary,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceVariant,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: AppColors.border,
+                                  width: 1,
+                                ),
+                              ),
+                            ),
+                            focusedPinTheme: PinTheme(
+                              width: 52,
+                              height: 56,
+                              textStyle: AppTypography.mono(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primary,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.surface,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: AppColors.primary,
+                                  width: 2,
+                                ),
+                              ),
+                            ),
+                            onChanged: (_) => setState(() {}),
+                            onCompleted: _submitOtp,
+                          ),
+                          const SizedBox(height: 12),
+                          InkWell(
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              _pinController.setText(widget.session.otpCode);
+                            },
+                            borderRadius: BorderRadius.circular(8),
+                            child: Container(
+                              width: double.infinity,
+                              constraints: const BoxConstraints(minHeight: 44),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primaryFill,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                  color:
+                                      AppColors.primary.withValues(alpha: 0.25),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(
+                                    Icons.bolt_rounded,
+                                    size: 16,
+                                    color: AppColors.primaryDark,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    'Isi Kode Demo: ${widget.session.otpCode}',
+                                    style: AppTypography.mono(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primaryDark,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton.icon(
+                            onPressed: _pinController.text.trim().length == 4
+                                ? () => _submitOtp()
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                            ),
+                            icon: const Icon(Icons.verified_outlined, size: 18),
+                            label: const Text('Verifikasi Kehadiran Learner'),
+                          ),
+                        ],
                       ),
                     ),
                   ],
-                ),
-
-                const SizedBox(height: 18),
-
-                if (isLearner) ...[
-                  // Real scannable QR card
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.25),
-                        width: 1.5,
-                      ),
-                      boxShadow: AppColors.clayShadow,
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: AppColors.border),
-                          ),
-                          child: QrImageView(
-                            data: _liveQrPayload,
-                            version: QrVersions.auto,
-                            size: 172,
-                            eyeStyle: const QrEyeStyle(
-                              eyeShape: QrEyeShape.square,
-                              color: AppColors.headerNavy,
-                            ),
-                            dataModuleStyle: const QrDataModuleStyle(
-                              dataModuleShape: QrDataModuleShape.square,
-                              color: AppColors.headerNavy,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(
-                              Icons.sync_rounded,
-                              size: 15,
-                              color: AppColors.dinusGreen,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              'QR aktif • Diperbarui dalam 00:${_qrSecondsLeft.toString().padLeft(2, '0')}',
-                              style: const TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.dinusGreen,
-                                fontFeatures: [FontFeature.tabularFigures()],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-
-                  // 4-Digit Manual Attendance Code + Copy Button
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceVariant,
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: AppColors.border),
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              'Kode Kehadiran 4-Digit',
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 9,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color:
-                                    AppColors.tokenGold.withValues(alpha: 0.16),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                'Berlaku ${_formatClock(_otpSecondsLeft)}',
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.tokenGoldDark,
-                                  fontFeatures: [FontFeature.tabularFigures()],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            ...widget.session.otpCode.split('').map((digit) {
-                              return Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 5),
-                                width: 46,
-                                height: 52,
-                                decoration: BoxDecoration(
-                                  color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(13),
-                                  border: Border.all(
-                                    color:
-                                        AppColors.primary.withValues(alpha: 0.4),
-                                    width: 1.5,
-                                  ),
-                                ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  digit,
-                                  style: const TextStyle(
-                                    fontSize: 22,
-                                    fontWeight: FontWeight.w800,
-                                    color: AppColors.primary,
-                                    fontFeatures: [
-                                      FontFeature.tabularFigures(),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            }),
-                            const SizedBox(width: 6),
-                            IconButton(
-                              tooltip: 'Salin kode kehadiran',
-                              onPressed: _copyOtp,
-                              style: IconButton.styleFrom(
-                                minimumSize: const Size(44, 44),
-                                backgroundColor: AppColors.surface,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                  side:
-                                      const BorderSide(color: AppColors.border),
-                                ),
-                              ),
-                              icon: Icon(
-                                _copied
-                                    ? Icons.check_rounded
-                                    : Icons.copy_rounded,
-                                size: 18,
-                                color: _copied
-                                    ? AppColors.dinusGreen
-                                    : AppColors.primary,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'Tunjukkan QR di atas ke Tutor atau sebutkan 4 angka kode kehadiran saat bertemu.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            color: AppColors.textSecondary,
-                            height: 1.35,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ] else ...[
-                  // Tutor side: Pinput 4-digit paste-friendly verification
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppColors.border),
-                      boxShadow: AppColors.clayShadow,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const Text(
-                          'Masukkan 4-Digit Kode dari Learner',
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Minta ${widget.session.learnerName} membuka tiket presensi lalu ketik atau tempel 4 angkanya.',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            color: AppColors.textSecondary,
-                            height: 1.4,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Pinput(
-                          length: 4,
-                          controller: _pinController,
-                          autofocus: true,
-                          autofillHints: const [AutofillHints.oneTimeCode],
-                          hapticFeedbackType: HapticFeedbackType.lightImpact,
-                          defaultPinTheme: PinTheme(
-                            width: 54,
-                            height: 60,
-                            textStyle: const TextStyle(
-                              fontSize: 23,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textPrimary,
-                              fontFeatures: [FontFeature.tabularFigures()],
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceVariant,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: AppColors.border,
-                                width: 1.4,
-                              ),
-                            ),
-                          ),
-                          focusedPinTheme: PinTheme(
-                            width: 54,
-                            height: 60,
-                            textStyle: const TextStyle(
-                              fontSize: 23,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primary,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                          onChanged: (_) => setState(() {}),
-                          onCompleted: _submitOtp,
-                        ),
-                        const SizedBox(height: 14),
-                        InkWell(
-                          onTap: () {
-                            HapticFeedback.selectionClick();
-                            _pinController.setText(widget.session.otpCode);
-                          },
-                          borderRadius: BorderRadius.circular(10),
-                          child: Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 9,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryFill,
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: AppColors.primaryLight
-                                    .withValues(alpha: 0.4),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(
-                                  Icons.bolt_rounded,
-                                  size: 15,
-                                  color: AppColors.primary,
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  'Isi Kode Demo: ${widget.session.otpCode}',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.primaryDark,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 18),
-                        ElevatedButton.icon(
-                          onPressed: _pinController.text.trim().length == 4
-                              ? () => _submitOtp()
-                              : null,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.dinusGreen,
-                          ),
-                          icon: const Icon(Icons.verified_rounded, size: 19),
-                          label: const Text('Verifikasi Kehadiran Learner'),
-                        ),
-                      ],
-                    ),
-                  ),
                 ],
-              ],
+              ),
             ),
           ),
         ),
       ),
-    ),
     );
   }
 }

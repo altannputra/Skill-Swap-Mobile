@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/udinus_logo_badge.dart';
 import '../../domain/entities/user_profile.dart';
 
-/// Claymorphism-lite × Dinus Navy Header.
-/// Features: full-width navy gradient, width-constrained inner layout for web/tablet,
-/// 48dp accessible notification button, clickable student ID card, and 44dp role switcher.
+/// Dinus Navy Campus Header & Student Identity Card.
+/// Follows 4px spacing grid, quiet chrome, tabular mono NIM, and >=44dp touch targets.
 class HomeHeader extends StatelessWidget {
   final UserProfile profile;
   final UserRole currentRole;
@@ -32,7 +32,6 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLearner = currentRole == UserRole.learner;
-    final firstName = profile.name.split(' ').first;
     final topPadding = MediaQuery.of(context).padding.top;
 
     return Container(
@@ -40,8 +39,8 @@ class HomeHeader extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: AppColors.dinusHeaderGradient,
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(32),
-          bottomRight: Radius.circular(32),
+          bottomLeft: Radius.circular(28),
+          bottomRight: Radius.circular(28),
         ),
         boxShadow: AppColors.headerShadow,
       ),
@@ -49,15 +48,15 @@ class HomeHeader extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 960),
           child: Padding(
-            padding: EdgeInsets.fromLTRB(20, topPadding + 14, 20, 24),
+            padding: EdgeInsets.fromLTRB(20, topPadding + 16, 20, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top Brand Row: UDINUS Emblem + SkillSwap + Pure University Text + Notification Bell
+                // Top Brand Row: UDINUS Emblem + Wordmark + Notification Bell
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const UdinusLogoBadge(size: 48),
+                    const UdinusLogoBadge(size: 44),
                     const SizedBox(width: 12),
                     const Expanded(
                       child: Column(
@@ -66,21 +65,19 @@ class HomeHeader extends StatelessWidget {
                           Text(
                             'SkillSwap',
                             style: TextStyle(
-                              fontSize: 23,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.textOnNavy,
-                              letterSpacing: -0.5,
-                              height: 1.1,
+                              height: 1.15,
                             ),
                           ),
-                          SizedBox(height: 3),
+                          SizedBox(height: 4),
                           Text(
                             'Universitas Dian Nuswantoro',
                             style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
                               color: AppColors.textOnNavySecondary,
-                              letterSpacing: 0.15,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -88,7 +85,7 @@ class HomeHeader extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 12),
                     Semantics(
                       button: true,
                       label: hasUnreadNotifications
@@ -105,11 +102,11 @@ class HomeHeader extends StatelessWidget {
                           minHeight: 48,
                         ),
                         style: IconButton.styleFrom(
-                          backgroundColor: Colors.white.withValues(alpha: 0.12),
+                          backgroundColor: Colors.white.withValues(alpha: 0.10),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                             side: BorderSide(
-                              color: Colors.white.withValues(alpha: 0.22),
+                              color: Colors.white.withValues(alpha: 0.18),
                             ),
                           ),
                         ),
@@ -119,15 +116,15 @@ class HomeHeader extends StatelessWidget {
                             const Icon(
                               Icons.notifications_outlined,
                               color: Colors.white,
-                              size: 21,
+                              size: 20,
                             ),
                             if (hasUnreadNotifications)
                               Positioned(
                                 top: -2,
                                 right: -2,
                                 child: Container(
-                                  width: 9,
-                                  height: 9,
+                                  width: 8,
+                                  height: 8,
                                   decoration: BoxDecoration(
                                     color: AppColors.dinusCoral,
                                     shape: BoxShape.circle,
@@ -145,81 +142,45 @@ class HomeHeader extends StatelessWidget {
                   ],
                 ),
 
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
 
-                // Greeting & Token Rate Row
+                // Campus Context Row (no greeting filler)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.wb_sunny_outlined,
-                            size: 15,
-                            color: AppColors.tokenGold,
-                          ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              'Halo, $firstName — Siap barter ilmu?',
-                              style: const TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
+                    const Flexible(
+                      child: Text(
+                        'Dasbor Barter Ilmu',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
+                    const SizedBox(width: 12),
+                    Text(
+                      profile.faculty,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textOnNavySecondary.withValues(alpha: 0.9),
                       ),
-                      decoration: BoxDecoration(
-                        color: AppColors.tokenGold.withValues(alpha: 0.18),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: AppColors.tokenGold.withValues(alpha: 0.45),
-                        ),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.toll_rounded,
-                            size: 14,
-                            color: AppColors.tokenGold,
-                          ),
-                          SizedBox(width: 5),
-                          Text(
-                            '1 Token = 1 Jam',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.tokenGold,
-                            ),
-                          ),
-                        ],
-                      ),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
 
-                // Student ID & Role Card (Claymorphism-lite)
+                // Student Identity & Role Switcher Card (Claymorphism-lite)
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: AppColors.border, width: 1.2),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.border, width: 1),
                     boxShadow: AppColors.clayShadow,
                   ),
                   child: Column(
@@ -232,24 +193,23 @@ class HomeHeader extends StatelessWidget {
                             HapticFeedback.selectionClick();
                             onProfileTap?.call();
                           },
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 2),
+                            padding: const EdgeInsets.symmetric(vertical: 4),
                             child: Row(
                               children: [
-                                // DiceBear Avatar with online indicator
+                                // DiceBear Avatar
                                 Stack(
                                   children: [
                                     Container(
-                                      width: 52,
-                                      height: 52,
+                                      width: 48,
+                                      height: 48,
                                       decoration: BoxDecoration(
-                                        color: AppColors.primaryFill,
-                                        borderRadius: BorderRadius.circular(16),
+                                        color: AppColors.surfaceVariant,
+                                        borderRadius: BorderRadius.circular(12),
                                         border: Border.all(
-                                          color: AppColors.primaryLight
-                                              .withValues(alpha: 0.5),
-                                          width: 1.5,
+                                          color: AppColors.border,
+                                          width: 1,
                                         ),
                                       ),
                                       clipBehavior: Clip.antiAlias,
@@ -262,9 +222,9 @@ class HomeHeader extends StatelessWidget {
                                                 ? profile.name[0].toUpperCase()
                                                 : 'M',
                                             style: const TextStyle(
-                                              fontSize: 20,
-                                              fontWeight: FontWeight.w800,
-                                              color: AppColors.primary,
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.headerNavy,
                                             ),
                                           ),
                                         ),
@@ -274,8 +234,8 @@ class HomeHeader extends StatelessWidget {
                                       bottom: 0,
                                       right: 0,
                                       child: Container(
-                                        width: 13,
-                                        height: 13,
+                                        width: 12,
+                                        height: 12,
                                         decoration: BoxDecoration(
                                           color: AppColors.dinusGreen,
                                           shape: BoxShape.circle,
@@ -291,7 +251,7 @@ class HomeHeader extends StatelessWidget {
 
                                 const SizedBox(width: 12),
 
-                                // Name & NIM
+                                // Name & Monospace NIM
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -300,36 +260,36 @@ class HomeHeader extends StatelessWidget {
                                       Text(
                                         profile.name,
                                         style: const TextStyle(
-                                          fontSize: 15.5,
-                                          fontWeight: FontWeight.w800,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
                                           color: AppColors.textPrimary,
-                                          letterSpacing: -0.2,
                                         ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
-                                      const SizedBox(height: 3),
-                                      Row(
-                                        children: [
-                                          const Icon(
-                                            Icons.badge_outlined,
-                                            size: 14,
-                                            color: AppColors.textSecondary,
-                                          ),
-                                          const SizedBox(width: 5),
-                                          Flexible(
-                                            child: Text(
-                                              '${profile.nim} • ${profile.major}',
-                                              style: const TextStyle(
-                                                fontSize: 12.5,
-                                                fontWeight: FontWeight.w500,
+                                      const SizedBox(height: 4),
+                                      Text.rich(
+                                        TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: profile.nim,
+                                              style: AppTypography.mono(
+                                                fontSize: 12,
                                                 color: AppColors.textSecondary,
                                               ),
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
                                             ),
-                                          ),
-                                        ],
+                                            TextSpan(
+                                              text: ' · ${profile.major}',
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppColors.textSecondary,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ],
                                   ),
@@ -337,37 +297,35 @@ class HomeHeader extends StatelessWidget {
 
                                 const SizedBox(width: 8),
 
-                                // Trust Score Pill + Profile Chevron
+                                // Trust Score Tag + Chevron
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 5,
+                                    horizontal: 8,
+                                    vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFDCFCE7),
-                                    borderRadius: BorderRadius.circular(100),
+                                    color: AppColors.dinusGreenBg,
+                                    borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
-                                      color: const Color(0xFF86EFAC),
+                                      color: AppColors.dinusGreen
+                                          .withValues(alpha: 0.28),
                                     ),
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       const Icon(
-                                        Icons.star_rounded,
-                                        size: 14,
-                                        color: Color(0xFF16A34A),
+                                        Icons.verified_user_outlined,
+                                        size: 16,
+                                        color: AppColors.dinusGreenDark,
                                       ),
                                       const SizedBox(width: 4),
                                       Text(
-                                        '${profile.trustScore}',
-                                        style: const TextStyle(
+                                        'Trust ${profile.trustScore}',
+                                        style: AppTypography.mono(
                                           fontSize: 12,
-                                          fontWeight: FontWeight.w800,
-                                          color: Color(0xFF15803D),
-                                          fontFeatures: [
-                                            FontFeature.tabularFigures(),
-                                          ],
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.dinusGreenDark,
                                         ),
                                       ),
                                     ],
@@ -377,7 +335,7 @@ class HomeHeader extends StatelessWidget {
                                 const Icon(
                                   Icons.chevron_right_rounded,
                                   size: 20,
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textTertiary,
                                 ),
                               ],
                             ),
@@ -385,24 +343,24 @@ class HomeHeader extends StatelessWidget {
                         ),
                       ),
 
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 12),
                       const Divider(height: 1, color: AppColors.border),
                       const SizedBox(height: 12),
 
-                      // Role Switcher Segmented Control (>= 44dp height)
+                      // Role Switcher Segmented Control (>= 44dp touch target)
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
                           color: AppColors.surfaceVariant,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: AppColors.border),
                         ),
                         child: Row(
                           children: [
                             _RolePill(
                               label: 'Mode Learner',
-                              icon: Icons.school_rounded,
+                              icon: Icons.school_outlined,
                               active: isLearner,
                               onTap: () {
                                 HapticFeedback.selectionClick();
@@ -412,7 +370,7 @@ class HomeHeader extends StatelessWidget {
                             const SizedBox(width: 4),
                             _RolePill(
                               label: 'Mode Tutor',
-                              icon: Icons.record_voice_over_rounded,
+                              icon: Icons.record_voice_over_outlined,
                               active: !isLearner,
                               onTap: () {
                                 HapticFeedback.selectionClick();
@@ -457,24 +415,15 @@ class _RolePill extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(8),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOutCubic,
-              constraints: const BoxConstraints(minHeight: 42),
-              padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+              duration: const Duration(milliseconds: 180),
+              curve: AppTypography.motionCurve,
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
               decoration: BoxDecoration(
                 color: active ? AppColors.primary : Colors.transparent,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: active
-                    ? [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.28),
-                          offset: const Offset(0, 2),
-                          blurRadius: 6,
-                        ),
-                      ]
-                    : null,
+                borderRadius: BorderRadius.circular(8),
               ),
               alignment: Alignment.center,
               child: Row(
@@ -483,16 +432,16 @@ class _RolePill extends StatelessWidget {
                 children: [
                   Icon(
                     icon,
-                    size: 15,
+                    size: 16,
                     color: active ? Colors.white : AppColors.textSecondary,
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 8),
                   Flexible(
                     child: Text(
                       label,
                       style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: active ? FontWeight.w700 : FontWeight.w600,
+                        fontSize: 13,
+                        fontWeight: active ? FontWeight.w600 : FontWeight.w500,
                         color: active ? Colors.white : AppColors.textSecondary,
                       ),
                       overflow: TextOverflow.ellipsis,

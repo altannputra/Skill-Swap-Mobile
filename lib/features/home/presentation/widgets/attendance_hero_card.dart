@@ -9,8 +9,8 @@ import '../../domain/entities/active_session.dart';
 import 'attendance_qr_modal.dart';
 
 /// Active Session & Attendance Hero Card.
-/// Features: Proof of Learning animated progress & interactive checklist,
-/// dynamic QR modal for Learner, and Pinput 4-digit OTP validation for Tutor.
+/// Features: booking code badge, Proof of Learning animated progress & checklist,
+/// real QR modal for Learner, and Pinput 4-digit OTP validation for Tutor.
 class AttendanceHeroCard extends StatelessWidget {
   final ActiveSession session;
   final bool isLearner;
@@ -27,6 +27,14 @@ class AttendanceHeroCard extends StatelessWidget {
     this.onDisputeTap,
   });
 
+  String _scheduleLabel(DateTime scheduledAt) {
+    final diff = scheduledAt.difference(DateTime.now()).inMinutes;
+    if (diff > 0 && diff <= 120) {
+      return 'Mulai dalam $diff menit · ${session.durationMinutes} mnt';
+    }
+    return 'Durasi ${session.durationMinutes} menit · 1 Token';
+  }
+
   void _showOtpInputDialog(BuildContext context) {
     final pinController = TextEditingController();
     showDialog(
@@ -34,19 +42,19 @@ class AttendanceHeroCard extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
           side: const BorderSide(color: AppColors.border),
         ),
         title: const Row(
           children: [
-            Icon(Icons.pin_rounded, color: AppColors.primary, size: 22),
+            Icon(Icons.pin_outlined, color: AppColors.primary, size: 20),
             SizedBox(width: 8),
             Expanded(
               child: Text(
                 'Input OTP Kehadiran',
                 style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -58,11 +66,11 @@ class AttendanceHeroCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const Text(
-              'Masukkan 4-digit kode OTP dari layar Learner untuk memvalidasi presensi & mencairkan token:',
+              'Masukkan 4-digit kode OTP dari layar Learner untuk memvalidasi presensi dan mencairkan token.',
               style: TextStyle(
                 fontSize: 13,
                 color: AppColors.textSecondary,
-                height: 1.4,
+                height: 1.45,
               ),
             ),
             const SizedBox(height: 20),
@@ -74,52 +82,52 @@ class AttendanceHeroCard extends StatelessWidget {
               hapticFeedbackType: HapticFeedbackType.lightImpact,
               defaultPinTheme: PinTheme(
                 width: 52,
-                height: 58,
-                textStyle: const TextStyle(
+                height: 56,
+                textStyle: AppTypography.mono(
                   fontSize: 22,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
-                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.border, width: 1.4),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.border, width: 1),
                 ),
               ),
               focusedPinTheme: PinTheme(
                 width: 52,
-                height: 58,
-                textStyle: const TextStyle(
+                height: 56,
+                textStyle: AppTypography.mono(
                   fontSize: 22,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.primary,
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppColors.primary, width: 2),
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
             InkWell(
               onTap: () {
                 HapticFeedback.selectionClick();
                 pinController.setText(session.otpCode);
               },
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(8),
               child: Container(
                 width: double.infinity,
+                constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
-                  vertical: 9,
+                  vertical: 8,
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.primaryFill,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: AppColors.primaryLight.withValues(alpha: 0.4),
+                    color: AppColors.primary.withValues(alpha: 0.25),
                   ),
                 ),
                 child: Row(
@@ -127,15 +135,15 @@ class AttendanceHeroCard extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.bolt_rounded,
-                      size: 15,
-                      color: AppColors.primary,
+                      size: 16,
+                      color: AppColors.primaryDark,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       'Isi Kode Demo: ${session.otpCode}',
-                      style: const TextStyle(
+                      style: AppTypography.mono(
                         fontSize: 12,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.primaryDark,
                       ),
                     ),
@@ -145,7 +153,7 @@ class AttendanceHeroCard extends StatelessWidget {
             ),
           ],
         ),
-        actionsPadding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
@@ -189,7 +197,8 @@ class AttendanceHeroCard extends StatelessWidget {
                     width: 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: isCompleted ? AppColors.success : AppColors.primary,
+                      color:
+                          isCompleted ? AppColors.success : AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -201,9 +210,8 @@ class AttendanceHeroCard extends StatelessWidget {
                           : 'Sesi Aktif & Presensi',
                       style: const TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
-                        letterSpacing: -0.3,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -222,44 +230,55 @@ class AttendanceHeroCard extends StatelessWidget {
           ],
         ),
 
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
 
-        // Main Session Container Card (Claymorphism-lite)
+        // Main Session Container Card
         GradientCard(
-          borderRadius: 22,
+          borderRadius: 20,
           padding: const EdgeInsets.all(20),
           backgroundColor: AppColors.surface,
           borderColor: isCompleted
-              ? AppColors.success.withValues(alpha: 0.45)
+              ? AppColors.dinusGreen.withValues(alpha: 0.4)
               : AppColors.border,
-          borderWidth: 1.2,
+          borderWidth: 1,
           shadows: AppColors.clayShadow,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Skill Category & Meeting Mode Tag
+              // Category + Booking Code + Mode Tag
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          session.category.toUpperCase(),
+                          session.category,
                           style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.primary,
-                            letterSpacing: 0.8,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primaryDark,
                           ),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          session.skillTitle,
-                          style: AppTypography.heading3.copyWith(
-                            fontSize: 17,
-                            letterSpacing: -0.3,
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceVariant,
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(color: AppColors.border),
+                          ),
+                          child: Text(
+                            session.bookingCode,
+                            style: AppTypography.mono(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
                       ],
@@ -268,12 +287,12 @@ class AttendanceHeroCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
+                      horizontal: 8,
+                      vertical: 4,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceVariant,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Row(
@@ -281,19 +300,19 @@ class AttendanceHeroCard extends StatelessWidget {
                       children: [
                         Icon(
                           session.meetingMode == MeetingMode.offline
-                              ? Icons.place_rounded
-                              : Icons.videocam_rounded,
-                          size: 14,
-                          color: AppColors.primary,
+                              ? Icons.place_outlined
+                              : Icons.videocam_outlined,
+                          size: 16,
+                          color: AppColors.textSecondary,
                         ),
-                        const SizedBox(width: 5),
+                        const SizedBox(width: 4),
                         Text(
                           session.meetingMode == MeetingMode.offline
                               ? 'Tatap Muka'
                               : 'Online',
                           style: const TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -303,79 +322,120 @@ class AttendanceHeroCard extends StatelessWidget {
                 ],
               ),
 
+              const SizedBox(height: 12),
+
+              Text(
+                session.skillTitle,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                  height: 1.35,
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              Row(
+                children: [
+                  const Icon(
+                    Icons.schedule_outlined,
+                    size: 16,
+                    color: AppColors.textSecondary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _scheduleLabel(session.scheduledAt),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
               const SizedBox(height: 16),
 
-              // Partner Identity & Upfront Campus Meeting Spot
+              // Partner Identity & Campus Spot Block
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppColors.border),
                 ),
                 child: Column(
                   children: [
                     Row(
                       children: [
-                        Container(
-                          width: 28,
-                          height: 28,
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryFill,
-                            borderRadius: BorderRadius.circular(9),
-                          ),
-                          child: const Icon(
+                        const SizedBox(
+                          width: 24,
+                          child: Icon(
                             Icons.person_outline_rounded,
                             size: 16,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          '${session.partnerRole}: ',
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w500,
                             color: AppColors.textSecondary,
                           ),
                         ),
+                        const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            '${session.partnerName} (${session.partnerNim})',
-                            style: const TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                          child: Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '${session.partnerRole}: ',
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: '${session.partnerName} ',
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: '(${session.partnerNim})',
+                                  style: AppTypography.mono(
+                                    fontSize: 12,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
                             ),
+                            maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: 28,
-                          height: 28,
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(9),
-                          ),
-                          child: const Icon(
-                            Icons.location_on_rounded,
+                        const SizedBox(
+                          width: 24,
+                          child: Icon(
+                            Icons.location_on_outlined,
                             size: 16,
-                            color: AppColors.dinusCoral,
+                            color: AppColors.textSecondary,
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             session.locationDetails,
                             style: const TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
                               color: AppColors.textSecondary,
+                              height: 1.35,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -387,14 +447,14 @@ class AttendanceHeroCard extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
               // Proof of Learning: Progress Bar + Interactive Checklist (SKPL-SKW-F09)
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceVariant.withValues(alpha: 0.65),
-                  borderRadius: BorderRadius.circular(14),
+                  color: AppColors.surfaceVariant,
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppColors.border),
                 ),
                 child: Column(
@@ -406,18 +466,21 @@ class AttendanceHeroCard extends StatelessWidget {
                         const Expanded(
                           child: Row(
                             children: [
-                              Icon(
-                                Icons.fact_check_outlined,
-                                size: 16,
-                                color: AppColors.primary,
+                              SizedBox(
+                                width: 24,
+                                child: Icon(
+                                  Icons.fact_check_outlined,
+                                  size: 16,
+                                  color: AppColors.primary,
+                                ),
                               ),
-                              SizedBox(width: 6),
+                              SizedBox(width: 8),
                               Flexible(
                                 child: Text(
                                   'Target Capaian Belajar',
                                   style: TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w800,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.textPrimary,
                                   ),
                                   overflow: TextOverflow.ellipsis,
@@ -430,38 +493,39 @@ class AttendanceHeroCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
-                            vertical: 3,
+                            vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: (doneObj == totalObj && totalObj > 0
-                                    ? AppColors.dinusGreen
-                                    : AppColors.tokenGold)
-                                .withValues(alpha: 0.16),
+                            color: doneObj == totalObj && totalObj > 0
+                                ? AppColors.dinusGreenBg
+                                : AppColors.surface,
                             borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: doneObj == totalObj && totalObj > 0
+                                  ? AppColors.dinusGreen.withValues(alpha: 0.3)
+                                  : AppColors.border,
+                            ),
                           ),
                           child: Text(
                             '$doneObj/$totalObj',
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
+                            style: AppTypography.mono(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
                               color: doneObj == totalObj && totalObj > 0
-                                  ? AppColors.dinusGreen
-                                  : AppColors.tokenGoldDark,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
+                                  ? AppColors.dinusGreenDark
+                                  : AppColors.textPrimary,
                             ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 12),
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(99),
+                      borderRadius: BorderRadius.circular(4),
                       child: TweenAnimationBuilder<double>(
                         tween: Tween<double>(begin: 0, end: progress),
-                        duration: const Duration(milliseconds: 240),
-                        curve: Curves.easeOutCubic,
+                        duration: const Duration(milliseconds: 280),
+                        curve: AppTypography.motionCurve,
                         builder: (context, val, _) => LinearProgressIndicator(
                           value: val,
                           minHeight: 6,
@@ -474,7 +538,7 @@ class AttendanceHeroCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     ...List.generate(session.learningObjectives.length, (idx) {
                       final objective = session.learningObjectives[idx];
                       final isDone = session.completedObjectives[idx];
@@ -483,40 +547,44 @@ class AttendanceHeroCard extends StatelessWidget {
                           HapticFeedback.selectionClick();
                           onToggleObjective?.call(idx);
                         },
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(8),
                         child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 180),
-                          constraints: const BoxConstraints(minHeight: 42),
+                          duration: const Duration(milliseconds: 160),
+                          curve: AppTypography.motionCurve,
+                          constraints: const BoxConstraints(minHeight: 44),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
-                            vertical: 7,
+                            vertical: 8,
                           ),
                           decoration: BoxDecoration(
                             color: isDone
-                                ? AppColors.dinusGreen.withValues(alpha: 0.08)
+                                ? AppColors.dinusGreenBg.withValues(alpha: 0.55)
                                 : Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
-                              Icon(
-                                isDone
-                                    ? Icons.check_circle_rounded
-                                    : Icons.radio_button_unchecked_rounded,
-                                size: 20,
-                                color: isDone
-                                    ? AppColors.dinusGreen
-                                    : AppColors.textSecondary,
+                              SizedBox(
+                                width: 24,
+                                child: Icon(
+                                  isDone
+                                      ? Icons.check_circle_rounded
+                                      : Icons.radio_button_unchecked_rounded,
+                                  size: 18,
+                                  color: isDone
+                                      ? AppColors.dinusGreenDark
+                                      : AppColors.textSecondary,
+                                ),
                               ),
-                              const SizedBox(width: 10),
+                              const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   objective,
                                   style: TextStyle(
-                                    fontSize: 12.5,
+                                    fontSize: 13,
                                     fontWeight: isDone
-                                        ? FontWeight.w600
-                                        : FontWeight.w500,
+                                        ? FontWeight.w500
+                                        : FontWeight.w400,
                                     color: isDone
                                         ? AppColors.textPrimary
                                         : AppColors.textSecondary,
@@ -535,19 +603,20 @@ class AttendanceHeroCard extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
 
-              // Action CTA
+              // Primary Action CTA
               if (isCompleted)
                 Container(
                   width: double.infinity,
+                  constraints: const BoxConstraints(minHeight: 48),
                   padding: const EdgeInsets.symmetric(
-                    vertical: 14,
-                    horizontal: 12,
+                    vertical: 12,
+                    horizontal: 16,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.dinusGreen.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(14),
+                    color: AppColors.dinusGreenBg,
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: AppColors.dinusGreen.withValues(alpha: 0.35),
                     ),
@@ -558,17 +627,17 @@ class AttendanceHeroCard extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.check_circle_rounded,
-                        color: AppColors.dinusGreen,
-                        size: 19,
+                        color: AppColors.dinusGreenDark,
+                        size: 18,
                       ),
                       SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          'Sesi Selesai • 1 Token Cair ke Tutor',
+                          'Sesi Selesai · 1 Token Cair ke Tutor',
                           style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.dinusGreen,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.dinusGreenDark,
                           ),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -591,7 +660,7 @@ class AttendanceHeroCard extends StatelessWidget {
                     HapticFeedback.lightImpact();
                     _showOtpInputDialog(context);
                   },
-                  icon: const Icon(Icons.pin_rounded, size: 20),
+                  icon: const Icon(Icons.pin_outlined, size: 20),
                   label: const Text('Validasi OTP dari Learner'),
                 ),
             ],

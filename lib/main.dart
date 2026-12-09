@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/data/repositories/mock_auth_repository.dart';
 import 'features/auth/domain/usecases/login_usecase.dart';
@@ -35,6 +36,10 @@ class SkillSwapApp extends StatelessWidget {
         title: 'SkillSwap',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
+        builder: (context, child) => SkeletonizerConfig(
+          data: AppTheme.skeletonConfig,
+          child: child ?? const SizedBox.shrink(),
+        ),
         home: const _AuthGate(),
       ),
     );

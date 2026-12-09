@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:skill_swap/features/explore/domain/entities/tutor_skill.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../pages/add_skill_page.dart';
 
 enum _SkillStatusFilter { all, approved, pending }
@@ -56,9 +57,8 @@ class _MyTeachingSkillsSectionState extends State<MyTeachingSkillsSection> {
                     'Keahlian yang Saya Ajarkan',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
-                      letterSpacing: -0.2,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -67,18 +67,17 @@ class _MyTeachingSkillsSectionState extends State<MyTeachingSkillsSection> {
                     const SizedBox(height: 2),
                     Text(
                       '$approvedCount Aktif • $pendingCount Menunggu tinjauan',
-                      style: const TextStyle(
-                        fontSize: 11.5,
+                      style: AppTypography.mono(
+                        fontSize: 12,
                         color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w600,
-                        fontFeatures: [FontFeature.tabularFigures()],
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
                 ],
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 12),
             Material(
               color: AppColors.primaryFill,
               borderRadius: BorderRadius.circular(12),
@@ -103,14 +102,18 @@ class _MyTeachingSkillsSectionState extends State<MyTeachingSkillsSection> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.add_rounded, size: 17, color: AppColors.primary),
-                      SizedBox(width: 5),
+                      Icon(
+                        Icons.add_rounded,
+                        size: 18,
+                        color: AppColors.primaryDark,
+                      ),
+                      SizedBox(width: 4),
                       Text(
                         'Tambah',
                         style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.primary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primaryDark,
                         ),
                       ),
                     ],
@@ -159,41 +162,41 @@ class _MyTeachingSkillsSectionState extends State<MyTeachingSkillsSection> {
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               color: AppColors.surface,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppColors.border),
               boxShadow: AppColors.clayShadow,
             ),
             child: Column(
               children: [
                 Container(
-                  width: 46,
-                  height: 46,
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
                     color: AppColors.primaryFill,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(
                     Icons.auto_stories_rounded,
-                    color: AppColors.primary,
+                    color: AppColors.primaryDark,
                     size: 24,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 const Text(
                   'Belum ada keahlian terdaftar',
                   style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'Daftarkan keahlian yang kamu kuasai untuk mulai mengajar dan mengumpulkan token.',
+                  'Daftarkan keahlian yang kamu kuasai untuk mulai mengajar dan mengumpulkan token',
                   style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
-                    height: 1.4,
+                    height: 1.45,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -206,20 +209,20 @@ class _MyTeachingSkillsSectionState extends State<MyTeachingSkillsSection> {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: AppColors.surface,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppColors.border),
             ),
             child: Column(
               children: [
                 const Text(
-                  'Tidak ada keahlian pada status ini.',
+                  'Tidak ada keahlian pada status ini',
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textSecondary,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: () =>
                       setState(() => _filter = _SkillStatusFilter.all),
@@ -258,30 +261,29 @@ class _StatusFilterPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected ? AppColors.primary : AppColors.surface,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: () {
           HapticFeedback.selectionClick();
           onTap();
         },
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: selected ? AppColors.primary : AppColors.border,
             ),
           ),
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
+            style: AppTypography.mono(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
               color: selected ? Colors.white : AppColors.textSecondary,
-              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
         ),
@@ -307,7 +309,7 @@ class _TeachingSkillCard extends StatelessWidget {
       builder: (ctx) => Container(
         decoration: const BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         child: SafeArea(
@@ -329,12 +331,12 @@ class _TeachingSkillCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     _TagBadge(
                       label: skill.category.label,
-                      textColor: AppColors.primary,
+                      textColor: AppColors.primaryDark,
                       bgColor: AppColors.primaryFill,
                     ),
                     _TagBadge(
@@ -343,7 +345,7 @@ class _TeachingSkillCard extends StatelessWidget {
                           ? AppColors.tokenGoldDark
                           : AppColors.textSecondary,
                       bgColor: skill.isMultiSession
-                          ? AppColors.tokenGold.withValues(alpha: 0.14)
+                          ? AppColors.tokenGoldBg
                           : AppColors.surfaceVariant,
                     ),
                     _TagBadge(
@@ -357,12 +359,12 @@ class _TeachingSkillCard extends StatelessWidget {
                 Text(
                   skill.title,
                   style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Text(
                   skill.description,
                   style: const TextStyle(
@@ -377,14 +379,14 @@ class _TeachingSkillCard extends StatelessWidget {
                     'Rencana Materi Sesi',
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 8),
                   ...skill.syllabusOverview.map(
                     (item) => Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
+                      padding: const EdgeInsets.only(bottom: 8),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -392,8 +394,8 @@ class _TeachingSkillCard extends StatelessWidget {
                             padding: EdgeInsets.only(top: 2),
                             child: Icon(
                               Icons.menu_book_rounded,
-                              size: 14,
-                              color: AppColors.primary,
+                              size: 16,
+                              color: AppColors.primaryDark,
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -401,9 +403,9 @@ class _TeachingSkillCard extends StatelessWidget {
                             child: Text(
                               item,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 12.5,
                                 color: AppColors.textPrimary,
-                                height: 1.35,
+                                height: 1.4,
                               ),
                             ),
                           ),
@@ -413,19 +415,19 @@ class _TeachingSkillCard extends StatelessWidget {
                   ),
                 ],
                 if (skill.objectiveTemplates.isNotEmpty) ...[
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   const Text(
                     'Target Capaian Belajar',
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 8),
                   ...skill.objectiveTemplates.map(
                     (obj) => Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
+                      padding: const EdgeInsets.only(bottom: 8),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -433,8 +435,8 @@ class _TeachingSkillCard extends StatelessWidget {
                             padding: EdgeInsets.only(top: 2),
                             child: Icon(
                               Icons.check_circle_outline_rounded,
-                              size: 14,
-                              color: AppColors.dinusGreen,
+                              size: 16,
+                              color: AppColors.dinusGreenDark,
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -442,9 +444,9 @@ class _TeachingSkillCard extends StatelessWidget {
                             child: Text(
                               obj,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 12.5,
                                 color: AppColors.textPrimary,
-                                height: 1.35,
+                                height: 1.4,
                               ),
                             ),
                           ),
@@ -453,7 +455,7 @@ class _TeachingSkillCard extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
@@ -479,11 +481,15 @@ class _TeachingSkillCard extends StatelessWidget {
         SnackBar(
           content: const Row(
             children: [
-              Icon(Icons.link_rounded, size: 18, color: AppColors.primary),
-              SizedBox(width: 10),
+              Icon(
+                Icons.link_rounded,
+                size: 18,
+                color: AppColors.primaryDark,
+              ),
+              SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Tautan portofolio disalin ke papan klip.',
+                  'Tautan portofolio disalin ke papan klip',
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -496,7 +502,7 @@ class _TeachingSkillCard extends StatelessWidget {
           backgroundColor: AppColors.surface,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             side: const BorderSide(color: AppColors.border),
           ),
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -507,28 +513,33 @@ class _TeachingSkillCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = skill.isApproved
-        ? AppColors.dinusGreen
+    final statusTextColor = skill.isApproved
+        ? AppColors.dinusGreenDark
         : skill.isPending
             ? AppColors.tokenGoldDark
-            : AppColors.danger;
+            : AppColors.dangerDark;
+    final statusBgColor = skill.isApproved
+        ? AppColors.dinusGreenBg
+        : skill.isPending
+            ? AppColors.tokenGoldBg
+            : AppColors.danger.withValues(alpha: 0.1);
 
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.border),
         boxShadow: AppColors.clayShadow,
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(20),
           onTap: () => _showSkillDetailSheet(context),
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -538,12 +549,12 @@ class _TeachingSkillCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
+                        spacing: 8,
+                        runSpacing: 8,
                         children: [
                           _TagBadge(
                             label: skill.category.label,
-                            textColor: AppColors.primary,
+                            textColor: AppColors.primaryDark,
                             bgColor: AppColors.primaryFill,
                           ),
                           _TagBadge(
@@ -552,7 +563,7 @@ class _TeachingSkillCard extends StatelessWidget {
                                 ? AppColors.tokenGoldDark
                                 : AppColors.textSecondary,
                             bgColor: skill.isMultiSession
-                                ? AppColors.tokenGold.withValues(alpha: 0.14)
+                                ? AppColors.tokenGoldBg
                                 : AppColors.surfaceVariant,
                           ),
                         ],
@@ -565,7 +576,7 @@ class _TeachingSkillCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: statusColor.withValues(alpha: 0.1),
+                        color: statusBgColor,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
@@ -577,16 +588,16 @@ class _TeachingSkillCard extends StatelessWidget {
                                 : skill.isPending
                                     ? Icons.hourglass_top_rounded
                                     : Icons.error_outline_rounded,
-                            size: 12,
-                            color: statusColor,
+                            size: 14,
+                            color: statusTextColor,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             skill.verificationStatus.label,
                             style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w800,
-                              color: statusColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: statusTextColor,
                             ),
                           ),
                         ],
@@ -595,12 +606,12 @@ class _TeachingSkillCard extends StatelessWidget {
                   ],
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Text(
                   skill.title,
                   style: const TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -608,9 +619,9 @@ class _TeachingSkillCard extends StatelessWidget {
                 Text(
                   skill.description,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 12.5,
                     color: AppColors.textSecondary,
-                    height: 1.4,
+                    height: 1.45,
                   ),
                 ),
 
@@ -619,7 +630,7 @@ class _TeachingSkillCard extends StatelessWidget {
                   const SizedBox(height: 12),
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(11),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceVariant,
                       borderRadius: BorderRadius.circular(12),
@@ -632,25 +643,24 @@ class _TeachingSkillCard extends StatelessWidget {
                           children: [
                             const Icon(
                               Icons.verified_user_rounded,
-                              size: 14,
-                              color: AppColors.dinusGreen,
+                              size: 16,
+                              color: AppColors.dinusGreenDark,
                             ),
-                            const SizedBox(width: 5),
+                            const SizedBox(width: 6),
                             Text(
                               'Bukti Kualifikasi (${skill.allProofs.length})',
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w800,
+                              style: AppTypography.mono(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
-                                fontFeatures: [FontFeature.tabularFigures()],
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 7),
+                        const SizedBox(height: 8),
                         ...skill.allProofs.map(
                           (p) => Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
+                            padding: const EdgeInsets.only(bottom: 8),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -658,11 +668,11 @@ class _TeachingSkillCard extends StatelessWidget {
                                   padding: EdgeInsets.only(top: 2),
                                   child: Icon(
                                     Icons.check_circle_rounded,
-                                    size: 13,
-                                    color: AppColors.dinusGreen,
+                                    size: 14,
+                                    color: AppColors.dinusGreenDark,
                                   ),
                                 ),
-                                const SizedBox(width: 6),
+                                const SizedBox(width: 8),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -671,40 +681,50 @@ class _TeachingSkillCard extends StatelessWidget {
                                       Text(
                                         p.title,
                                         style: const TextStyle(
-                                          fontSize: 11.5,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w600,
                                           color: AppColors.textPrimary,
                                         ),
                                       ),
                                       if (p.url.isNotEmpty) ...[
-                                        const SizedBox(height: 2),
+                                        const SizedBox(height: 4),
                                         InkWell(
-                                          onTap: () => _copyLink(context, p.url),
+                                          onTap: () =>
+                                              _copyLink(context, p.url),
                                           borderRadius:
-                                              BorderRadius.circular(4),
-                                          child: Row(
-                                            children: [
-                                              const Icon(
-                                                Icons.link_rounded,
-                                                size: 12,
-                                                color: AppColors.primary,
-                                              ),
-                                              const SizedBox(width: 4),
-                                              Expanded(
-                                                child: Text(
-                                                  p.url,
-                                                  style: const TextStyle(
-                                                    fontSize: 10.5,
-                                                    color: AppColors.primary,
-                                                    decoration:
-                                                        TextDecoration.underline,
-                                                  ),
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
+                                              BorderRadius.circular(8),
+                                          child: Container(
+                                            constraints: const BoxConstraints(
+                                              minHeight: 36,
+                                            ),
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 4,
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                const Icon(
+                                                  Icons.link_rounded,
+                                                  size: 14,
+                                                  color: AppColors.primaryDark,
                                                 ),
-                                              ),
-                                            ],
+                                                const SizedBox(width: 4),
+                                                Expanded(
+                                                  child: Text(
+                                                    p.url,
+                                                    style: const TextStyle(
+                                                      fontSize: 12,
+                                                      color:
+                                                          AppColors.primaryDark,
+                                                      decoration: TextDecoration
+                                                          .underline,
+                                                    ),
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -722,15 +742,15 @@ class _TeachingSkillCard extends StatelessWidget {
 
                 // Pending Verification Notice + Demo Action
                 if (skill.isPending) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(11),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.tokenGold.withValues(alpha: 0.08),
+                      color: AppColors.tokenGoldBg.withValues(alpha: 0.45),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: AppColors.tokenGold.withValues(alpha: 0.3),
+                        color: AppColors.tokenGold.withValues(alpha: 0.35),
                       ),
                     ),
                     child: Column(
@@ -740,7 +760,7 @@ class _TeachingSkillCard extends StatelessWidget {
                           children: [
                             Icon(
                               Icons.info_outline_rounded,
-                              size: 14,
+                              size: 16,
                               color: AppColors.tokenGoldDark,
                             ),
                             SizedBox(width: 6),
@@ -748,9 +768,9 @@ class _TeachingSkillCard extends StatelessWidget {
                               child: Text(
                                 'Menunggu persetujuan tim kampus',
                                 style: TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 12,
                                   color: AppColors.tokenGoldDark,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
@@ -758,15 +778,15 @@ class _TeachingSkillCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         const Text(
-                          'Keahlian akan muncul di halaman Eksplor setelah bukti prestasimu selesai ditinjau.',
+                          'Keahlian akan muncul di halaman Eksplor setelah bukti prestasimu selesai ditinjau',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: AppColors.textSecondary,
-                            height: 1.35,
+                            height: 1.4,
                           ),
                         ),
                         if (onVerifySkill != null) ...[
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
                           SizedBox(
                             height: 44,
                             child: ElevatedButton.icon(
@@ -775,16 +795,10 @@ class _TeachingSkillCard extends StatelessWidget {
                                 onVerifySkill!(skill.id);
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.dinusGreen,
-                                foregroundColor: Colors.white,
                                 minimumSize: const Size(0, 44),
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
+                                  horizontal: 16,
                                 ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                elevation: 0,
                               ),
                               icon: const Icon(
                                 Icons.check_circle_rounded,
@@ -793,8 +807,8 @@ class _TeachingSkillCard extends StatelessWidget {
                               label: const Text(
                                 'Setujui Sekarang (Mode Demo)',
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
@@ -805,23 +819,23 @@ class _TeachingSkillCard extends StatelessWidget {
                   ),
                 ],
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
                       'Lihat silabus & target',
                       style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryDark,
                       ),
                     ),
-                    SizedBox(width: 2),
+                    SizedBox(width: 4),
                     Icon(
                       Icons.chevron_right_rounded,
                       size: 16,
-                      color: AppColors.primary,
+                      color: AppColors.primaryDark,
                     ),
                   ],
                 ),
@@ -851,13 +865,13 @@ class _TagBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(7),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 10.5,
-          fontWeight: FontWeight.w700,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
           color: textColor,
         ),
       ),

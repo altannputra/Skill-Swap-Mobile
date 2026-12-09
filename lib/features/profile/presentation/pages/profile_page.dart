@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/udinus_logo_badge.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../data/repositories/mock_profile_repository_impl.dart';
 import '../../domain/usecases/add_tutor_skill_usecase.dart';
@@ -41,7 +46,7 @@ class _ProfileView extends StatelessWidget {
     required String message,
     required bool isError,
   }) {
-    final color = isError ? AppColors.danger : AppColors.dinusGreen;
+    final color = isError ? AppColors.dangerDark : AppColors.dinusGreenDark;
     final icon =
         isError ? Icons.error_outline_rounded : Icons.check_circle_rounded;
 
@@ -52,7 +57,7 @@ class _ProfileView extends StatelessWidget {
           content: Row(
             children: [
               Icon(icon, color: color, size: 20),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   message,
@@ -69,13 +74,35 @@ class _ProfileView extends StatelessWidget {
           behavior: SnackBarBehavior.floating,
           elevation: 6,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             side: const BorderSide(color: AppColors.border),
           ),
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           duration: const Duration(seconds: 3),
         ),
       );
+  }
+
+  Widget _staggerEntrance(
+    BuildContext context, {
+    required int index,
+    required Widget child,
+  }) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return child
+        .animate()
+        .fadeIn(
+          duration: 280.ms,
+          delay: (index * 45).ms,
+          curve: AppTypography.motionCurve,
+        )
+        .slideY(
+          begin: 0.04,
+          end: 0,
+          duration: 280.ms,
+          delay: (index * 45).ms,
+          curve: AppTypography.motionCurve,
+        );
   }
 
   Future<void> _showEditBioSheet(
@@ -94,7 +121,7 @@ class _ProfileView extends StatelessWidget {
         return Container(
           decoration: const BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + bottomInset),
           child: SafeArea(
@@ -120,35 +147,35 @@ class _ProfileView extends StatelessWidget {
                     'Ubah Bio Mahasiswa',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
-                    'Ceritakan minat belajarmu agar teman kampus mudah mengenalmu.',
+                    'Ceritakan minat belajarmu agar teman kampus mudah mengenalmu',
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   TextFormField(
                     controller: controller,
                     maxLines: 4,
                     maxLength: 240,
                     autofocus: true,
                     decoration: const InputDecoration(
-                      hintText: 'Tulis ringkasan singkat tentang dirimu...',
+                      hintText: 'Tulis ringkasan singkat tentang dirimu',
                     ),
                     validator: (value) {
                       if (value == null || value.trim().length < 10) {
-                        return 'Bio minimal terdiri dari 10 karakter.';
+                        return 'Bio minimal terdiri dari 10 karakter';
                       }
                       return null;
                     },
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   Row(
                     children: [
                       Expanded(
@@ -157,13 +184,13 @@ class _ProfileView extends StatelessWidget {
                           style: OutlinedButton.styleFrom(
                             minimumSize: const Size(0, 48),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
                           child: const Text('Batal'),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
@@ -200,13 +227,13 @@ class _ProfileView extends StatelessWidget {
         title: const Text(
           'Keluar dari Akun?',
           style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w800,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
           ),
         ),
         content: const Text(
-          'Kamu perlu memasukkan kembali NIM atau email kampus beserta kata sandi untuk masuk lagi.',
-          style: TextStyle(fontSize: 13),
+          'Kamu perlu memasukkan kembali NIM atau email kampus beserta kata sandi untuk masuk lagi',
+          style: TextStyle(fontSize: 13, height: 1.4),
         ),
         actions: [
           TextButton(
@@ -216,7 +243,7 @@ class _ProfileView extends StatelessWidget {
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColors.dangerDark,
               minimumSize: const Size(96, 44),
             ),
             child: const Text('Keluar'),
@@ -231,8 +258,6 @@ class _ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = MediaQuery.of(context).padding.top;
-
     return BlocConsumer<ProfileCubit, ProfileState>(
       listenWhen: (prev, curr) {
         if (curr is ProfileLoaded) {
@@ -292,29 +317,30 @@ class _ProfileView extends StatelessWidget {
                             ),
                             child: const Icon(
                               Icons.error_outline_rounded,
-                              size: 30,
-                              color: AppColors.danger,
+                              size: 28,
+                              color: AppColors.dangerDark,
                             ),
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 12),
                           const Text(
                             'Gagal Memuat Profil',
                             style: TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 8),
                           Text(
                             state.message,
                             textAlign: TextAlign.center,
                             style: const TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 13,
                               color: AppColors.textSecondary,
+                              height: 1.4,
                             ),
                           ),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 16),
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton.icon(
@@ -334,194 +360,301 @@ class _ProfileView extends StatelessWidget {
           );
         }
 
+        if (state is ProfileLoading || state is ProfileInitial) {
+          return const Scaffold(
+            backgroundColor: AppColors.background,
+            body: _ProfileLoadingSkeleton(),
+          );
+        }
+
         return Scaffold(
           backgroundColor: AppColors.background,
           body: Column(
             children: [
-              // 1. Header Profile
-              if (state is ProfileLoaded)
-                ProfileHeader(profile: state.profile)
-              else
-                Container(
-                  width: double.infinity,
-                  height: topPadding + 188,
-                  decoration: const BoxDecoration(
-                    gradient: AppColors.dinusHeaderGradient,
-                    borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(30),
-                      bottomRight: Radius.circular(30),
-                    ),
-                    boxShadow: AppColors.headerShadow,
-                  ),
-                  child: const Center(
-                    child: CircularProgressIndicator(color: Colors.white),
-                  ),
-                ),
-
-              // 2. Scrollable Body
+              if (state is ProfileLoaded) ProfileHeader(profile: state.profile),
               Expanded(
-                child: state is ProfileLoading || state is ProfileInitial
-                    ? const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
-                          strokeWidth: 2.5,
-                        ),
-                      )
-                    : state is ProfileLoaded
-                        ? RefreshIndicator(
-                            onRefresh: () =>
-                                context.read<ProfileCubit>().loadProfile(),
-                            color: AppColors.primary,
-                            child: LayoutBuilder(
-                              builder: (context, constraints) {
-                                final isWide = constraints.maxWidth >= 760;
+                child: state is ProfileLoaded
+                    ? RefreshIndicator(
+                        onRefresh: () =>
+                            context.read<ProfileCubit>().loadProfile(),
+                        color: AppColors.primary,
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            final isWide = constraints.maxWidth >= 760;
 
-                                final bioCard = _BioCard(
-                                  bio: state.profile.bio,
-                                  onEdit: () => _showEditBioSheet(
-                                    context,
-                                    state.profile.bio,
-                                  ),
-                                );
+                            final bioCard = _BioCard(
+                              bio: state.profile.bio,
+                              onEdit: () => _showEditBioSheet(
+                                context,
+                                state.profile.bio,
+                              ),
+                            );
 
-                                final logoutSection = Column(
-                                  children: [
-                                    SizedBox(
-                                      width: double.infinity,
-                                      height: 48,
-                                      child: OutlinedButton.icon(
-                                        onPressed: () =>
-                                            _confirmLogout(context),
-                                        icon: const Icon(
-                                          Icons.logout_rounded,
-                                          size: 18,
-                                          color: AppColors.danger,
-                                        ),
-                                        label: const Text(
-                                          'Keluar dari Akun',
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.danger,
-                                          ),
-                                        ),
-                                        style: OutlinedButton.styleFrom(
-                                          backgroundColor: AppColors.surface,
-                                          side: BorderSide(
-                                            color: AppColors.danger
-                                                .withValues(alpha: 0.35),
-                                          ),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(14),
-                                          ),
-                                        ),
+                            final logoutSection = Column(
+                              children: [
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 48,
+                                  child: OutlinedButton.icon(
+                                    onPressed: () => _confirmLogout(context),
+                                    icon: const Icon(
+                                      Icons.logout_rounded,
+                                      size: 18,
+                                      color: AppColors.dangerDark,
+                                    ),
+                                    label: const Text(
+                                      'Keluar dari Akun',
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.dangerDark,
                                       ),
                                     ),
-                                    const SizedBox(height: 16),
-                                    const Column(
-                                      children: [
-                                        Text(
-                                          'Terdaftar sejak September 2025 • Universitas Dian Nuswantoro',
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color: AppColors.textTertiary,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                        SizedBox(height: 3),
-                                        Text(
-                                          'SkillSwap • Versi 1.0.0',
-                                          style: TextStyle(
-                                            fontSize: 10.5,
-                                            color: AppColors.textTertiary,
-                                          ),
-                                        ),
-                                      ],
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: AppColors.surface,
+                                      side: BorderSide(
+                                        color: AppColors.danger
+                                            .withValues(alpha: 0.35),
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                const Column(
+                                  children: [
+                                    Text(
+                                      'Terdaftar sejak September 2025 • Universitas Dian Nuswantoro',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: AppColors.textSecondary,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      'SkillSwap • Versi 1.0.0',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: AppColors.textTertiary,
+                                      ),
                                     ),
                                   ],
-                                );
+                                ),
+                              ],
+                            );
 
-                                final leftColumn = Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                            final leftColumn = Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _staggerEntrance(
+                                  context,
+                                  index: 0,
+                                  child: TrustScoreCard(
+                                    trustScore: state.profile.trustScore,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                _staggerEntrance(
+                                  context,
+                                  index: 1,
+                                  child: bioCard,
+                                ),
+                                const SizedBox(height: 16),
+                                _staggerEntrance(
+                                  context,
+                                  index: 2,
+                                  child: CampusSpotsPreferenceCard(
+                                    spots: state.profile.favoriteMeetingSpots,
+                                  ),
+                                ),
+                                if (isWide) ...[
+                                  const SizedBox(height: 20),
+                                  _staggerEntrance(
+                                    context,
+                                    index: 3,
+                                    child: logoutSection,
+                                  ),
+                                ],
+                              ],
+                            );
+
+                            final skillsColumn = MyTeachingSkillsSection(
+                              skills: state.profile.teachingSkills,
+                              onAddSkill: (skill) => context
+                                  .read<ProfileCubit>()
+                                  .addNewSkill(skill),
+                              onVerifySkill: (skillId) => context
+                                  .read<ProfileCubit>()
+                                  .simulateAdminApprove(skillId),
+                            );
+
+                            return Center(
+                              child: ConstrainedBox(
+                                constraints:
+                                    const BoxConstraints(maxWidth: 960),
+                                child: ListView(
+                                  physics:
+                                      const AlwaysScrollableScrollPhysics(),
+                                  padding: const EdgeInsets.fromLTRB(
+                                    20,
+                                    16,
+                                    20,
+                                    32,
+                                  ),
                                   children: [
-                                    TrustScoreCard(
-                                      trustScore: state.profile.trustScore,
-                                    ),
-                                    const SizedBox(height: 16),
-                                    bioCard,
-                                    const SizedBox(height: 16),
-                                    CampusSpotsPreferenceCard(
-                                      spots: state.profile.favoriteMeetingSpots,
-                                    ),
-                                    if (isWide) ...[
+                                    if (isWide)
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Expanded(
+                                            flex: 5,
+                                            child: leftColumn,
+                                          ),
+                                          const SizedBox(width: 20),
+                                          Expanded(
+                                            flex: 7,
+                                            child: _staggerEntrance(
+                                              context,
+                                              index: 1,
+                                              child: skillsColumn,
+                                            ),
+                                          ),
+                                        ],
+                                      )
+                                    else ...[
+                                      leftColumn,
                                       const SizedBox(height: 20),
-                                      logoutSection,
+                                      _staggerEntrance(
+                                        context,
+                                        index: 3,
+                                        child: skillsColumn,
+                                      ),
+                                      const SizedBox(height: 20),
+                                      _staggerEntrance(
+                                        context,
+                                        index: 4,
+                                        child: logoutSection,
+                                      ),
                                     ],
                                   ],
-                                );
-
-                                final skillsColumn = MyTeachingSkillsSection(
-                                  skills: state.profile.teachingSkills,
-                                  onAddSkill: (skill) => context
-                                      .read<ProfileCubit>()
-                                      .addNewSkill(skill),
-                                  onVerifySkill: (skillId) => context
-                                      .read<ProfileCubit>()
-                                      .simulateAdminApprove(skillId),
-                                );
-
-                                return Center(
-                                  child: ConstrainedBox(
-                                    constraints:
-                                        const BoxConstraints(maxWidth: 960),
-                                    child: ListView(
-                                      physics:
-                                          const AlwaysScrollableScrollPhysics(),
-                                      padding: const EdgeInsets.fromLTRB(
-                                        20,
-                                        16,
-                                        20,
-                                        32,
-                                      ),
-                                      children: [
-                                        if (isWide)
-                                          Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Expanded(
-                                                flex: 5,
-                                                child: leftColumn,
-                                              ),
-                                              const SizedBox(width: 20),
-                                              Expanded(
-                                                flex: 7,
-                                                child: skillsColumn,
-                                              ),
-                                            ],
-                                          )
-                                        else ...[
-                                          leftColumn,
-                                          const SizedBox(height: 18),
-                                          skillsColumn,
-                                          const SizedBox(height: 20),
-                                          logoutSection,
-                                        ],
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          )
-                        : const SizedBox.shrink(),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      )
+                    : const SizedBox.shrink(),
               ),
             ],
           ),
         );
       },
+    );
+  }
+}
+
+class _ProfileLoadingSkeleton extends StatelessWidget {
+  const _ProfileLoadingSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final topPadding = MediaQuery.of(context).padding.top;
+
+    return Column(
+      children: [
+        Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: AppColors.dinusHeaderGradient,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(28),
+              bottomRight: Radius.circular(28),
+            ),
+            boxShadow: AppColors.headerShadow,
+          ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 960),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20, topPadding + 16, 20, 20),
+                child: const Row(
+                  children: [
+                    UdinusLogoBadge(size: 44),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Profil Mahasiswa',
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textOnNavy,
+                              letterSpacing: -0.3,
+                              height: 1.15,
+                            ),
+                          ),
+                          SizedBox(height: 2),
+                          Text(
+                            'Universitas Dian Nuswantoro',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.textOnNavySecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Skeletonizer(
+            enabled: true,
+            effect: AppTheme.skeletonEffect,
+            containersColor: AppColors.surface,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 960),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                  children: [
+                    const TrustScoreCard(trustScore: 100),
+                    const SizedBox(height: 16),
+                    _BioCard(
+                      bio:
+                          'Memuat informasi profil mahasiswa dan deskripsi singkat diri.',
+                      onEdit: () {},
+                    ),
+                    const SizedBox(height: 16),
+                    const CampusSpotsPreferenceCard(
+                      spots: [
+                        'Perpustakaan Gedung H Lantai 2 (Area Diskusi)',
+                        'Gedung H Lantai 1 (Co-Working Space)',
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    MyTeachingSkillsSection(
+                      skills: const [],
+                      onAddSkill: (_) {},
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -542,7 +675,7 @@ class _BioCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.border),
         boxShadow: AppColors.clayShadow,
       ),
@@ -552,25 +685,25 @@ class _BioCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 32,
-                height: 32,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
                   color: AppColors.primaryFill,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   Icons.badge_rounded,
-                  size: 17,
-                  color: AppColors.primary,
+                  size: 18,
+                  color: AppColors.primaryDark,
                 ),
               ),
-              const SizedBox(width: 9),
+              const SizedBox(width: 12),
               const Expanded(
                 child: Text(
                   'Tentang Saya',
                   style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -578,16 +711,16 @@ class _BioCard extends StatelessWidget {
               TextButton.icon(
                 onPressed: onEdit,
                 style: TextButton.styleFrom(
-                  minimumSize: const Size(0, 40),
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  foregroundColor: AppColors.primary,
+                  minimumSize: const Size(44, 44),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  foregroundColor: AppColors.primaryDark,
                 ),
-                icon: const Icon(Icons.edit_rounded, size: 15),
+                icon: const Icon(Icons.edit_rounded, size: 16),
                 label: const Text(
                   'Ubah',
                   style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
@@ -597,7 +730,7 @@ class _BioCard extends StatelessWidget {
           Text(
             bio,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               color: AppColors.textSecondary,
               height: 1.45,
             ),

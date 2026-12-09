@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 
 class CampusMeetingSpotOption {
   final String title;
@@ -14,6 +15,8 @@ class CampusMeetingSpotOption {
   });
 }
 
+/// Official UDINUS Campus Meeting Spot Picker.
+/// Enforces 4px spacing grid, >=12px readable labels, and restrained chrome.
 class CampusMeetingSpotPicker extends StatelessWidget {
   final String selectedSpot;
   final ValueChanged<String> onSpotSelected;
@@ -23,7 +26,7 @@ class CampusMeetingSpotPicker extends StatelessWidget {
     CampusMeetingSpotOption(
       title: 'Perpustakaan Gedung H Lantai 2',
       subtitle: 'Area Meja Diskusi Mahasiswa (Kondusif & AC)',
-      icon: Icons.local_library_rounded,
+      icon: Icons.local_library_outlined,
     ),
     CampusMeetingSpotOption(
       title: 'Gedung H Lantai 1',
@@ -33,7 +36,7 @@ class CampusMeetingSpotPicker extends StatelessWidget {
     CampusMeetingSpotOption(
       title: 'Kantin Gedung D',
       subtitle: 'Area Gazebo Diskusi Santai Luar Ruangan',
-      icon: Icons.restaurant_rounded,
+      icon: Icons.restaurant_outlined,
     ),
     CampusMeetingSpotOption(
       title: 'Lab Komputer Gedung D Lantai 2',
@@ -56,13 +59,13 @@ class CampusMeetingSpotPicker extends StatelessWidget {
       children: [
         const Row(
           children: [
-            Icon(Icons.place_rounded, size: 17, color: AppColors.dinusCoral),
+            Icon(Icons.place_outlined, size: 18, color: AppColors.primary),
             SizedBox(width: 8),
             Text(
               'Titik Temu Resmi Kampus UDINUS',
               style: TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary,
               ),
             ),
@@ -70,7 +73,7 @@ class CampusMeetingSpotPicker extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         const Text(
-          'Pilih area kampus resmi untuk keamanan dan kemudahan verifikasi kehadiran.',
+          'Pilih area kampus resmi untuk keamanan dan kemudahan verifikasi kehadiran',
           style: TextStyle(
             fontSize: 12,
             color: AppColors.textSecondary,
@@ -89,34 +92,33 @@ class CampusMeetingSpotPicker extends StatelessWidget {
                 HapticFeedback.selectionClick();
                 onSpotSelected(spot.title);
               },
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
+                curve: AppTypography.motionCurve,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: isSelected
-                      ? AppColors.primaryFill
-                      : AppColors.surface,
-                  borderRadius: BorderRadius.circular(14),
+                  color: isSelected ? AppColors.primaryFill : AppColors.surface,
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isSelected ? AppColors.primary : AppColors.border,
-                    width: isSelected ? 1.5 : 1.2,
+                    width: isSelected ? 1.5 : 1,
                   ),
                 ),
                 child: Row(
                   children: [
                     Container(
-                      width: 38,
-                      height: 38,
+                      width: 40,
+                      height: 40,
                       decoration: BoxDecoration(
                         color: isSelected
                             ? AppColors.primary
                             : AppColors.surfaceVariant,
-                        borderRadius: BorderRadius.circular(11),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
                         spot.icon,
-                        size: 19,
+                        size: 20,
                         color: isSelected ? Colors.white : AppColors.primary,
                       ),
                     ),
@@ -129,17 +131,16 @@ class CampusMeetingSpotPicker extends StatelessWidget {
                             spot.title,
                             style: TextStyle(
                               fontSize: 13,
-                              fontWeight: isSelected
-                                  ? FontWeight.w800
-                                  : FontWeight.w700,
+                              fontWeight:
+                                  isSelected ? FontWeight.w600 : FontWeight.w500,
                               color: AppColors.textPrimary,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 4),
                           Text(
                             spot.subtitle,
                             style: const TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               color: AppColors.textSecondary,
                             ),
                           ),
@@ -172,8 +173,8 @@ class CampusMeetingSpotPicker extends StatelessWidget {
         TextFormField(
           controller: locationNotesController,
           style: const TextStyle(
-            fontSize: 13.5,
-            fontWeight: FontWeight.w600,
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
             color: AppColors.textPrimary,
           ),
           decoration: const InputDecoration(
@@ -181,8 +182,8 @@ class CampusMeetingSpotPicker extends StatelessWidget {
             hintText: 'Contoh: Meja no. 4 dekat jendela / stopkontak',
             prefixIcon: Icon(
               Icons.edit_location_alt_outlined,
-              size: 19,
-              color: AppColors.primary,
+              size: 18,
+              color: AppColors.textSecondary,
             ),
           ),
         ),

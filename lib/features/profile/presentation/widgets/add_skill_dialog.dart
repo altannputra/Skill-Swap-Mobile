@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
 import 'package:skill_swap/features/explore/domain/entities/tutor_skill.dart';
 import 'package:skill_swap/features/sessions/domain/entities/session_entity.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 
 class AddSkillDialog extends StatefulWidget {
   final ValueChanged<TutorSkill> onSkillAdded;
@@ -94,7 +95,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
           topRight: Radius.circular(24),
         ),
       ),
-      padding: EdgeInsets.fromLTRB(20, 16, 20, 20 + bottomInset),
+      padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + bottomInset),
       child: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -113,7 +114,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
               // Title
               Row(
@@ -123,22 +124,21 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                     'Daftarkan Keahlian Mengajar',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.close_rounded, size: 20),
-                    visualDensity: VisualDensity.compact,
                   ),
                 ],
               ),
               const SizedBox(height: 4),
               const Text(
-                'Bagikan ilmu yang kamu kuasai kepada rekan mahasiswa UDINUS.',
+                'Bagikan ilmu yang kamu kuasai kepada rekan mahasiswa UDINUS',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   color: AppColors.textSecondary,
                 ),
               ),
@@ -154,13 +154,13 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                   color: AppColors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               TextFormField(
                 controller: _titleController,
                 decoration: InputDecoration(
                   hintText: 'Contoh: Dasar Git & GitHub Workflow',
                   hintStyle: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: AppColors.textTertiary,
                   ),
                   prefixIcon: const Icon(Icons.school_rounded, size: 18),
@@ -181,7 +181,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                 },
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
               // Dropdown Kategori
               const Text(
@@ -192,7 +192,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                   color: AppColors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
@@ -212,7 +212,10 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                           children: [
                             Icon(cat.icon, size: 16, color: cat.accentColor),
                             const SizedBox(width: 8),
-                            Text(cat.label, style: const TextStyle(fontSize: 12)),
+                            Text(
+                              cat.label,
+                              style: const TextStyle(fontSize: 13),
+                            ),
                           ],
                         ),
                       );
@@ -224,7 +227,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                 ),
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
               // Pilihan Tingkat Kemahiran
               const Text(
@@ -235,17 +238,20 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                   color: AppColors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               Row(
                 children: SkillProficiency.values.map((prof) {
                   final isSelected = _selectedProficiency == prof;
                   return Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
                       child: InkWell(
-                        onTap: () => setState(() => _selectedProficiency = prof),
+                        onTap: () =>
+                            setState(() => _selectedProficiency = prof),
                         borderRadius: BorderRadius.circular(8),
                         child: Container(
+                          constraints: const BoxConstraints(minHeight: 44),
+                          alignment: Alignment.center,
                           padding: const EdgeInsets.symmetric(vertical: 8),
                           decoration: BoxDecoration(
                             color: isSelected
@@ -258,16 +264,14 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                                   : AppColors.border,
                             ),
                           ),
-                          child: Center(
-                            child: Text(
-                              prof.label,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: isSelected
-                                    ? Colors.white
-                                    : AppColors.textSecondary,
-                              ),
+                          child: Text(
+                            prof.label,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: isSelected
+                                  ? Colors.white
+                                  : AppColors.textSecondary,
                             ),
                           ),
                         ),
@@ -277,7 +281,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                 }).toList(),
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
               // Pilihan Format Sesi (Klinik Cepat vs Seri Belajar)
               const Text(
@@ -288,7 +292,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                   color: AppColors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               Row(
                 children: [
                   Expanded(
@@ -299,14 +303,15 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                           _totalSessions = 1;
                         });
                       },
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(12),
                       child: Container(
-                        padding: const EdgeInsets.all(10),
+                        constraints: const BoxConstraints(minHeight: 60),
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: _selectedFormat == SessionFormat.quickClinic
                               ? AppColors.primaryFill
                               : AppColors.surface,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: _selectedFormat == SessionFormat.quickClinic
                                 ? AppColors.primary
@@ -319,17 +324,19 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                             Text(
                               'Klinik Cepat',
                               style: TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w800,
-                                color: _selectedFormat == SessionFormat.quickClinic
-                                    ? AppColors.primary
-                                    : AppColors.textPrimary,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color:
+                                    _selectedFormat == SessionFormat.quickClinic
+                                        ? AppColors.primaryDark
+                                        : AppColors.textPrimary,
                               ),
                             ),
-                            const Text(
+                            const SizedBox(height: 2),
+                            Text(
                               '1 Pertemuan (60m)',
-                              style: TextStyle(
-                                fontSize: 10,
+                              style: AppTypography.mono(
+                                fontSize: 12,
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -347,18 +354,20 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                           _totalSessions = 2;
                         });
                       },
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(12),
                       child: Container(
-                        padding: const EdgeInsets.all(10),
+                        constraints: const BoxConstraints(minHeight: 60),
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: _selectedFormat == SessionFormat.masterySeries
-                              ? AppColors.tokenGold.withValues(alpha: 0.12)
+                              ? AppColors.tokenGoldBg
                               : AppColors.surface,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: _selectedFormat == SessionFormat.masterySeries
-                                ? AppColors.tokenGold
-                                : AppColors.border,
+                            color:
+                                _selectedFormat == SessionFormat.masterySeries
+                                    ? AppColors.tokenGoldDark
+                                    : AppColors.border,
                           ),
                         ),
                         child: Column(
@@ -367,17 +376,19 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                             Text(
                               'Seri Belajar',
                               style: TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w800,
-                                color: _selectedFormat == SessionFormat.masterySeries
-                                    ? const Color(0xFFB45309)
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color: _selectedFormat ==
+                                        SessionFormat.masterySeries
+                                    ? AppColors.tokenGoldDark
                                     : AppColors.textPrimary,
                               ),
                             ),
-                            const Text(
+                            const SizedBox(height: 2),
+                            Text(
                               '2 Pertemuan (60m/sesi)',
-                              style: TextStyle(
-                                fontSize: 10,
+                              style: AppTypography.mono(
+                                fontSize: 12,
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -389,7 +400,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                 ],
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
               // Deskripsi Singkat
               const Text(
@@ -400,14 +411,15 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                   color: AppColors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               TextFormField(
                 controller: _descriptionController,
                 maxLines: 2,
                 decoration: InputDecoration(
-                  hintText: 'Jelaskan ringkasan materi dan apa yang akan dipraktikkan.',
+                  hintText:
+                      'Jelaskan ringkasan materi dan apa yang akan dipraktikkan',
                   hintStyle: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: AppColors.textTertiary,
                   ),
                   contentPadding: const EdgeInsets.all(12),
@@ -424,7 +436,7 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                 },
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
               // Bukti Kualifikasi / KHS / Portofolio
               const Text(
@@ -435,13 +447,13 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
                   color: AppColors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               TextFormField(
                 controller: _proofController,
                 decoration: InputDecoration(
                   hintText: 'Contoh: Nilai: A (Nama Mata Kuliah)',
                   hintStyle: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: AppColors.textTertiary,
                   ),
                   prefixIcon: const Icon(Icons.grade_rounded, size: 18),
@@ -461,31 +473,11 @@ class _AddSkillDialogState extends State<AddSkillDialog> {
               // Tombol Submit
               SizedBox(
                 width: double.infinity,
-                height: 46,
-                child: ElevatedButton(
+                height: 48,
+                child: ElevatedButton.icon(
                   onPressed: _submit,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    elevation: 0,
-                  ),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.add_task_rounded, size: 18),
-                      SizedBox(width: 8),
-                      Text(
-                        'Simpan & Daftarkan Keahlian',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
+                  icon: const Icon(Icons.add_task_rounded, size: 18),
+                  label: const Text('Simpan & Daftarkan Keahlian'),
                 ),
               ),
             ],

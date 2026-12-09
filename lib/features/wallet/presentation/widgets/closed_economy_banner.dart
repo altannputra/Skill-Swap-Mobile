@@ -17,39 +17,39 @@ class _ClosedEconomyBannerState extends State<ClosedEconomyBanner> {
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.22),
+          color: AppColors.primary.withValues(alpha: 0.2),
         ),
         boxShadow: AppColors.clayShadow,
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         child: InkWell(
           onTap: () => setState(() => _expanded = !_expanded),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(20),
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
                     Container(
-                      width: 36,
-                      height: 36,
+                      width: 40,
+                      height: 40,
                       decoration: BoxDecoration(
                         color: AppColors.primaryFill,
-                        borderRadius: BorderRadius.circular(11),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Icon(
                         Icons.swap_horiz_rounded,
                         size: 20,
-                        color: AppColors.primary,
+                        color: AppColors.primaryDark,
                       ),
                     ),
-                    const SizedBox(width: 11),
+                    const SizedBox(width: 12),
                     const Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,29 +57,29 @@ class _ClosedEconomyBannerState extends State<ClosedEconomyBanner> {
                           Text(
                             'Sistem Barter Kampus (Tanpa Uang)',
                             style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
                             ),
                           ),
-                          SizedBox(height: 1),
+                          SizedBox(height: 2),
                           Text(
                             '1 Token = 1 Jam belajar, tanpa top-up atau tarik tunai',
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: AppColors.textSecondary,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 8),
                     Icon(
                       _expanded
                           ? Icons.keyboard_arrow_up_rounded
                           : Icons.keyboard_arrow_down_rounded,
                       size: 20,
-                      color: AppColors.primary,
+                      color: AppColors.primaryDark,
                     ),
                   ],
                 ),
@@ -90,23 +90,23 @@ class _ClosedEconomyBannerState extends State<ClosedEconomyBanner> {
                     child: Column(
                       children: [
                         Divider(height: 1, color: AppColors.border),
-                        SizedBox(height: 10),
+                        SizedBox(height: 12),
                         _RuleItem(
                           icon: Icons.card_giftcard_rounded,
                           text:
-                              'Setiap mahasiswa baru UDINUS langsung dibekali 3 token awal.',
+                              'Setiap mahasiswa baru UDINUS langsung dibekali 3 token awal',
                         ),
-                        SizedBox(height: 7),
+                        SizedBox(height: 8),
                         _RuleItem(
                           icon: Icons.school_outlined,
                           text:
-                              'Ajarkan keahlianmu kepada teman kampus untuk menambah token.',
+                              'Ajarkan keahlianmu kepada teman kampus untuk menambah token',
                         ),
-                        SizedBox(height: 7),
+                        SizedBox(height: 8),
                         _RuleItem(
                           icon: Icons.verified_outlined,
                           text:
-                              'Token untuk sesi terjadwal aman dan kembali penuh jika dibatalkan.',
+                              'Token untuk sesi terjadwal aman dan kembali penuh jika dibatalkan',
                         ),
                       ],
                     ),
@@ -114,7 +114,7 @@ class _ClosedEconomyBannerState extends State<ClosedEconomyBanner> {
                   crossFadeState: _expanded
                       ? CrossFadeState.showSecond
                       : CrossFadeState.showFirst,
-                  duration: const Duration(milliseconds: 200),
+                  duration: const Duration(milliseconds: 220),
                 ),
               ],
             ),
@@ -136,15 +136,15 @@ class _RuleItem extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 15, color: AppColors.primary),
+        Icon(icon, size: 16, color: AppColors.primaryDark),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
             text,
             style: const TextStyle(
-              fontSize: 11.5,
+              fontSize: 12,
               color: AppColors.textSecondary,
-              height: 1.35,
+              height: 1.45,
             ),
           ),
         ),

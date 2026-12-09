@@ -12,7 +12,7 @@ class CampusSpotsPreferenceCard extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.border),
         boxShadow: AppColors.clayShadow,
       ),
@@ -23,25 +23,25 @@ class CampusSpotsPreferenceCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 34,
-                height: 34,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
                   color: AppColors.dinusCoral.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   Icons.location_on_rounded,
                   size: 18,
-                  color: AppColors.dinusCoral,
+                  color: AppColors.dangerDark,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               const Expanded(
                 child: Text(
                   'Titik Temu Resmi Kampus',
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                   maxLines: 1,
@@ -52,18 +52,18 @@ class CampusSpotsPreferenceCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           const Text(
-            'Lokasi tatap muka yang aman dan nyaman untuk seluruh sesi belajar di Universitas Dian Nuswantoro.',
+            'Lokasi tatap muka yang aman dan nyaman untuk seluruh sesi belajar di Universitas Dian Nuswantoro',
             style: TextStyle(
-              fontSize: 11.5,
+              fontSize: 12,
               color: AppColors.textSecondary,
-              height: 1.4,
+              height: 1.45,
             ),
           ),
           const SizedBox(height: 12),
           ...spots.map(
             (spot) => Container(
               margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: AppColors.surfaceVariant,
                 borderRadius: BorderRadius.circular(12),
@@ -73,17 +73,17 @@ class CampusSpotsPreferenceCard extends StatelessWidget {
                 children: [
                   const Icon(
                     Icons.place_outlined,
-                    size: 16,
-                    color: AppColors.primary,
+                    size: 18,
+                    color: AppColors.primaryDark,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       spot,
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 12.5,
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),

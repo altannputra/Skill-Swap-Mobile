@@ -38,7 +38,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       label: 'Presensi',
       icon: Icons.qr_code_scanner_outlined,
       activeIcon: Icons.qr_code_scanner_rounded,
-      activeColor: AppColors.dinusGreen,
+      activeColor: AppColors.primary,
     ),
     (
       label: 'Eksplor',
@@ -91,9 +91,9 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                     selectedIndex: _currentIndex,
                     extended: extended,
                     backgroundColor: Colors.transparent,
-                    indicatorColor: AppColors.primary.withValues(alpha: 0.14),
+                    indicatorColor: AppColors.primaryFill,
                     indicatorShape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     leading: Padding(
                       padding: const EdgeInsets.fromLTRB(12, 20, 12, 20),
@@ -102,7 +102,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                         children: [
                           const UdinusLogoBadge(size: 40),
                           if (extended) ...[
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 12),
                             const Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -110,15 +110,15 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                                   'SkillSwap',
                                   style: TextStyle(
                                     fontSize: 16,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.textPrimary,
                                   ),
                                 ),
                                 Text(
                                   'Universitas Dian Nuswantoro',
                                   style: TextStyle(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
                                     color: AppColors.textSecondary,
                                   ),
                                 ),
@@ -146,7 +146,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                               d.label,
                               style: const TextStyle(
                                 fontSize: 13,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
@@ -175,13 +175,13 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
             decoration: const BoxDecoration(
               color: AppColors.surface,
               border: Border(
-                top: BorderSide(color: AppColors.border, width: 1.0),
+                top: BorderSide(color: AppColors.border, width: 1),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Color(0x12000000),
+                  color: Color(0x0D0F172A),
                   offset: Offset(0, -4),
-                  blurRadius: 16,
+                  blurRadius: 12,
                 ),
               ],
             ),
@@ -190,9 +190,9 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
               selectedIndex: _currentIndex,
               backgroundColor: Colors.transparent,
               elevation: 0,
-              indicatorColor: AppColors.primary.withValues(alpha: 0.14),
+              indicatorColor: AppColors.primaryFill,
               indicatorShape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
               ),
               labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
               onDestinationSelected: _switchTab,

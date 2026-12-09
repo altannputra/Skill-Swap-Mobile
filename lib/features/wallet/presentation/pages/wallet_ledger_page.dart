@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/udinus_logo_badge.dart';
 import '../../data/repositories/mock_wallet_repository_impl.dart';
 import '../../domain/entities/token_transaction.dart';
@@ -69,7 +73,7 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
     required String message,
     required bool isError,
   }) {
-    final color = isError ? AppColors.danger : AppColors.dinusGreen;
+    final color = isError ? AppColors.dangerDark : AppColors.dinusGreenDark;
     final icon =
         isError ? Icons.error_outline_rounded : Icons.check_circle_rounded;
 
@@ -80,7 +84,7 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
           content: Row(
             children: [
               Icon(icon, color: color, size: 20),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   message,
@@ -97,13 +101,35 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
           behavior: SnackBarBehavior.floating,
           elevation: 6,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             side: const BorderSide(color: AppColors.border),
           ),
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           duration: const Duration(seconds: 3),
         ),
       );
+  }
+
+  Widget _staggerEntrance(
+    BuildContext context, {
+    required int index,
+    required Widget child,
+  }) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return child
+        .animate()
+        .fadeIn(
+          duration: 280.ms,
+          delay: (index * 45).ms,
+          curve: AppTypography.motionCurve,
+        )
+        .slideY(
+          begin: 0.04,
+          end: 0,
+          duration: 280.ms,
+          delay: (index * 45).ms,
+          curve: AppTypography.motionCurve,
+        );
   }
 
   @override
@@ -150,8 +176,8 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                 decoration: const BoxDecoration(
                   gradient: AppColors.dinusHeaderGradient,
                   borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(30),
-                    bottomRight: Radius.circular(30),
+                    bottomLeft: Radius.circular(28),
+                    bottomRight: Radius.circular(28),
                   ),
                   boxShadow: AppColors.headerShadow,
                 ),
@@ -161,9 +187,9 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
                         20,
-                        topPadding + 14,
+                        topPadding + 16,
                         20,
-                        22,
+                        20,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +197,7 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              const UdinusLogoBadge(size: 46),
+                              const UdinusLogoBadge(size: 44),
                               const SizedBox(width: 12),
                               const Expanded(
                                 child: Column(
@@ -181,20 +207,19 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                                       'Dompet Token',
                                       style: TextStyle(
                                         fontSize: 22,
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w700,
                                         color: AppColors.textOnNavy,
-                                        letterSpacing: -0.5,
-                                        height: 1.1,
+                                        letterSpacing: -0.3,
+                                        height: 1.15,
                                       ),
                                     ),
-                                    SizedBox(height: 3),
+                                    SizedBox(height: 2),
                                     Text(
                                       'Universitas Dian Nuswantoro',
                                       style: TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: FontWeight.w600,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w500,
                                         color: AppColors.textOnNavySecondary,
-                                        letterSpacing: 0.15,
                                       ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
@@ -202,6 +227,7 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                                   ],
                                 ),
                               ),
+                              const SizedBox(width: 8),
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 10,
@@ -214,20 +240,20 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                                     color: Colors.white.withValues(alpha: 0.2),
                                   ),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(
+                                    const Icon(
                                       Icons.schedule_rounded,
-                                      size: 13,
+                                      size: 14,
                                       color: AppColors.tokenGold,
                                     ),
-                                    SizedBox(width: 5),
+                                    const SizedBox(width: 6),
                                     Text(
                                       '1 Token = 1 Jam',
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w800,
+                                      style: AppTypography.mono(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
                                         color: Colors.white,
                                       ),
                                     ),
@@ -236,13 +262,14 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
                           const Text(
-                            'Pantau token siap pakai, token yang sedang ditahan, dan riwayat aktivitasmu.',
+                            'Pantau token siap pakai, token yang sedang ditahan, dan riwayat aktivitasmu',
                             style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w400,
                               color: AppColors.textOnNavySecondary,
+                              height: 1.4,
                             ),
                           ),
                         ],
@@ -255,12 +282,7 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
               // 2. Scrollable Content
               Expanded(
                 child: state is WalletLoading || state is WalletInitial
-                    ? const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
-                          strokeWidth: 2.5,
-                        ),
-                      )
+                    ? const _WalletLoadingSkeleton()
                     : state is WalletError
                         ? _WalletErrorView(
                             message: state.message,
@@ -286,22 +308,38 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        WalletBalanceHero(
-                                          summary: state.summary,
+                                        _staggerEntrance(
+                                          context,
+                                          index: 0,
+                                          child: WalletBalanceHero(
+                                            summary: state.summary,
+                                          ),
                                         ),
-                                        const SizedBox(height: 14),
-                                        _TokenFlowSummaryStrip(
-                                          transactions: state.transactions,
+                                        const SizedBox(height: 12),
+                                        _staggerEntrance(
+                                          context,
+                                          index: 1,
+                                          child: _TokenFlowSummaryStrip(
+                                            transactions: state.transactions,
+                                          ),
                                         ),
-                                        const SizedBox(height: 14),
-                                        const ClosedEconomyBanner(),
-                                        const SizedBox(height: 14),
-                                        EmergencyFaucetCard(
-                                          summary: state.summary,
-                                          isClaiming: state.isClaimingFaucet,
-                                          onClaim: () => context
-                                              .read<WalletCubit>()
-                                              .claimFaucet(),
+                                        const SizedBox(height: 12),
+                                        _staggerEntrance(
+                                          context,
+                                          index: 2,
+                                          child: const ClosedEconomyBanner(),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        _staggerEntrance(
+                                          context,
+                                          index: 3,
+                                          child: EmergencyFaucetCard(
+                                            summary: state.summary,
+                                            isClaiming: state.isClaimingFaucet,
+                                            onClaim: () => context
+                                                .read<WalletCubit>()
+                                                .claimFaucet(),
+                                          ),
                                         ),
                                       ],
                                     );
@@ -344,14 +382,22 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
                                                   const SizedBox(width: 20),
                                                   Expanded(
                                                     flex: 7,
-                                                    child: rightHistoryColumn,
+                                                    child: _staggerEntrance(
+                                                      context,
+                                                      index: 1,
+                                                      child: rightHistoryColumn,
+                                                    ),
                                                   ),
                                                 ],
                                               )
                                             else ...[
                                               leftSummaryColumn,
-                                              const SizedBox(height: 22),
-                                              rightHistoryColumn,
+                                              const SizedBox(height: 24),
+                                              _staggerEntrance(
+                                                context,
+                                                index: 4,
+                                                child: rightHistoryColumn,
+                                              ),
                                             ],
                                           ],
                                         ),
@@ -366,6 +412,70 @@ class _WalletLedgerViewState extends State<_WalletLedgerView> {
           ),
         );
       },
+    );
+  }
+}
+
+class _WalletLoadingSkeleton extends StatelessWidget {
+  const _WalletLoadingSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    const dummySummary = WalletSummary(
+      availableBalance: 3,
+      escrowHoldBalance: 1,
+      trustScore: 100,
+      hasActiveSkill: true,
+    );
+    final dummyTxs = [
+      TokenTransaction(
+        id: 'sk_1',
+        transactionCode: 'TX-2026-0001',
+        type: TransactionType.escrowRelease,
+        amount: 1,
+        title: 'Memuat riwayat transaksi token',
+        description: 'Ringkasan mutasi token belajar antar mahasiswa UDINUS.',
+        timestamp: DateTime(2026, 5, 1, 10, 0),
+        counterpartyName: 'Mahasiswa UDINUS',
+        bookingCode: 'BK-001',
+      ),
+      TokenTransaction(
+        id: 'sk_2',
+        transactionCode: 'TX-2026-0002',
+        type: TransactionType.initialGrant,
+        amount: 3,
+        title: 'Token awal pendaftaran akun baru',
+        description: 'Modal awal 3 token belajar saat aktivasi akun kampus.',
+        timestamp: DateTime(2026, 5, 1, 9, 0),
+      ),
+    ];
+
+    return Skeletonizer(
+      enabled: true,
+      effect: AppTheme.skeletonEffect,
+      containersColor: AppColors.surface,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+            children: [
+              WalletBalanceHero(summary: dummySummary),
+              const SizedBox(height: 12),
+              _TokenFlowSummaryStrip(transactions: dummyTxs),
+              const SizedBox(height: 12),
+              const ClosedEconomyBanner(),
+              const SizedBox(height: 20),
+              ...dummyTxs.map(
+                (tx) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: TransactionItemCard(transaction: tx),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -389,25 +499,25 @@ class _TokenFlowSummaryStrip extends StatelessWidget {
         Expanded(
           child: _MiniFlowStat(
             icon: Icons.south_west_rounded,
-            color: AppColors.dinusGreen,
+            color: AppColors.dinusGreenDark,
             label: 'Total Masuk',
             value: '+$totalIn Token',
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 8),
         Expanded(
           child: _MiniFlowStat(
             icon: Icons.north_east_rounded,
-            color: AppColors.escrowPurple,
+            color: AppColors.escrowPurpleDark,
             label: 'Total Keluar',
             value: '-$totalOut Token',
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 8),
         Expanded(
           child: _MiniFlowStat(
             icon: Icons.receipt_long_rounded,
-            color: AppColors.primary,
+            color: AppColors.primaryDark,
             label: 'Aktivitas',
             value: '${transactions.length} Catatan',
           ),
@@ -433,7 +543,7 @@ class _MiniFlowStat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
@@ -451,8 +561,8 @@ class _MiniFlowStat extends StatelessWidget {
                 child: Text(
                   label,
                   style: const TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
                     color: AppColors.textSecondary,
                   ),
                   maxLines: 1,
@@ -464,11 +574,10 @@ class _MiniFlowStat extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
+            style: AppTypography.mono(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
-              fontFeatures: [FontFeature.tabularFigures()],
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -521,29 +630,27 @@ class _TransactionHistorySection extends StatelessWidget {
               'Riwayat Token',
               style: TextStyle(
                 fontSize: 16,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
-                letterSpacing: -0.2,
               ),
             ),
             Text(
               '${visibleTransactions.length} aktivitas',
-              style: const TextStyle(
+              style: AppTypography.mono(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textSecondary,
-                fontFeatures: [FontFeature.tabularFigures()],
               ),
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
 
         // Search Box
         Container(
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.border),
             boxShadow: AppColors.clayShadow,
           ),
@@ -552,7 +659,7 @@ class _TransactionHistorySection extends StatelessWidget {
             onChanged: onSearchChanged,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
-              hintText: 'Cari topik sesi, nama teman, atau kode...',
+              hintText: 'Cari topik, nama teman, atau kode',
               hintStyle: const TextStyle(
                 fontSize: 13,
                 color: AppColors.textTertiary,
@@ -566,6 +673,10 @@ class _TransactionHistorySection extends StatelessWidget {
                   ? IconButton(
                       onPressed: onClearSearch,
                       tooltip: 'Hapus pencarian',
+                      constraints: const BoxConstraints(
+                        minWidth: 44,
+                        minHeight: 44,
+                      ),
                       icon: const Icon(
                         Icons.close_rounded,
                         size: 18,
@@ -578,13 +689,13 @@ class _TransactionHistorySection extends StatelessWidget {
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 13,
+                horizontal: 16,
+                vertical: 12,
               ),
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
 
         // Filter Chips (>= 44dp touch targets)
         SingleChildScrollView(
@@ -629,15 +740,15 @@ class _TransactionHistorySection extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
 
         if (visibleTransactions.isEmpty)
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(28),
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               color: AppColors.surface,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppColors.border),
               boxShadow: AppColors.clayShadow,
             ),
@@ -648,26 +759,26 @@ class _TransactionHistorySection extends StatelessWidget {
                   height: 48,
                   decoration: BoxDecoration(
                     color: AppColors.surfaceVariant,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(
                     Icons.receipt_long_rounded,
-                    size: 26,
+                    size: 24,
                     color: AppColors.textTertiary,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 const Text(
                   'Belum ada riwayat yang sesuai',
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'Coba pilih kategori lain atau hapus kata kunci pencarianmu.',
+                  'Coba pilih kategori lain atau hapus kata kunci pencarian',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
@@ -675,7 +786,7 @@ class _TransactionHistorySection extends StatelessWidget {
                   ),
                 ),
                 if (hasActiveSearchOrFilter) ...[
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   OutlinedButton.icon(
                     onPressed: () {
                       onClearSearch();
@@ -691,7 +802,7 @@ class _TransactionHistorySection extends StatelessWidget {
         else
           ...visibleTransactions.map(
             (tx) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.only(bottom: 12),
               child: TransactionItemCard(transaction: tx),
             ),
           ),
@@ -722,30 +833,20 @@ class _FilterPill extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isSelected ? AppColors.primary : AppColors.border,
             ),
-            boxShadow: isSelected
-                ? const [
-                    BoxShadow(
-                      color: Color(0x222563EB),
-                      offset: Offset(0, 2),
-                      blurRadius: 6,
-                    ),
-                  ]
-                : null,
           ),
           child: Text(
             label,
-            style: TextStyle(
+            style: AppTypography.mono(
               fontSize: 12,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: isSelected ? Colors.white : AppColors.textSecondary,
-              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
         ),
@@ -771,7 +872,7 @@ class _WalletErrorView extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 400),
           child: Container(
-            padding: const EdgeInsets.all(22),
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(20),
@@ -790,7 +891,7 @@ class _WalletErrorView extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.error_outline_rounded,
-                    color: AppColors.danger,
+                    color: AppColors.dangerDark,
                     size: 28,
                   ),
                 ),
@@ -799,17 +900,18 @@ class _WalletErrorView extends StatelessWidget {
                   'Gagal Memuat Dompet',
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Text(
                   message,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: AppColors.textSecondary,
+                    height: 1.4,
                   ),
                 ),
                 const SizedBox(height: 16),

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/gradient_card.dart';
 import '../../domain/entities/wallet_summary.dart';
 
 /// Closed-token Wallet Hero Card.
-/// Uses WCAG AA high-contrast amber-dark labels, tabular figures,
-/// compact barter activity metrics, and 44dp ledger navigation target.
+/// Primary visual moment on Home: displays tabular token balance,
+/// proportional Available vs Escrow allocation bar, and session counts.
 class WalletHeroCard extends StatelessWidget {
   final WalletSummary wallet;
   final VoidCallback? onLedgerTap;
@@ -21,44 +22,158 @@ class WalletHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final total = wallet.totalTokens;
+    final availableRatio = total > 0 ? wallet.availableTokens / total : 0.0;
+    final escrowRatio = total > 0 ? wallet.lockedInEscrow / total : 0.0;
+
     return GradientCard(
       padding: const EdgeInsets.all(20),
-      borderRadius: 22,
+      borderRadius: 20,
       backgroundColor: AppColors.surface,
       borderColor: AppColors.border,
-      borderWidth: 1.2,
+      borderWidth: 1,
       shadows: AppColors.clayShadow,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Top Header Bar
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.tokenGoldBg,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: AppColors.tokenGold.withValues(alpha: 0.30),
+                  ),
+                ),
+                child: const Icon(
+                  Icons.account_balance_wallet_outlined,
+                  size: 18,
+                  color: AppColors.tokenGoldDark,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Dompet Token Belajar',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      '1 Token = 1 Jam · Barter tanpa uang',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.textSecondary,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              if (onSimulateZeroBalance != null) ...[
+                const SizedBox(width: 8),
+                Semantics(
+                  button: true,
+                  label: 'Simulasi saldo 0 untuk uji token bantuan',
+                  child: Tooltip(
+                    message: 'Simulasi saldo 0 untuk uji Token Bantuan',
+                    child: InkWell(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        onSimulateZeroBalance!();
+                      },
+                      borderRadius: BorderRadius.circular(8),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        child: Center(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceVariant,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.science_outlined,
+                                  size: 14,
+                                  color: AppColors.textSecondary,
+                                ),
+                                SizedBox(width: 4),
+                                Text(
+                                  'Uji Saldo 0',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          // Hero Balance + Escrow Hold Pill
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Expanded(
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(
-                        color: AppColors.tokenGold.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(11),
+                    TweenAnimationBuilder<double>(
+                      tween: Tween<double>(
+                        begin: 0,
+                        end: wallet.availableTokens.toDouble(),
                       ),
-                      child: const Icon(
-                        Icons.account_balance_wallet_rounded,
-                        size: 18,
-                        color: AppColors.tokenGoldDark,
+                      duration: const Duration(milliseconds: 360),
+                      curve: AppTypography.motionCurve,
+                      builder: (_, value, _) => Text(
+                        '${value.round()}',
+                        style: AppTypography.mono(
+                          fontSize: 36,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                          height: 1.0,
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
                     const Flexible(
                       child: Text(
-                        'Dompet Token Belajar',
+                        'Token tersedia',
                         style: TextStyle(
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textPrimary,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.textSecondary,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -66,169 +181,34 @@ class WalletHeroCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              // Subtle Demo Trigger for Defense (compact, zero visual clutter)
-              if (onSimulateZeroBalance != null)
-                Tooltip(
-                  message: 'Simulasi Saldo 0 untuk uji Token Bantuan',
-                  child: InkWell(
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      onSimulateZeroBalance!();
-                    },
-                    borderRadius: BorderRadius.circular(10),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceVariant,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.science_outlined,
-                            size: 13,
-                            color: AppColors.primary,
-                          ),
-                          SizedBox(width: 4),
-                          Text(
-                            'Uji Saldo 0',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-
-          const SizedBox(height: 18),
-
-          // Central Metrics: Available Balance & Escrow Hold Container
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          '${wallet.availableTokens}',
-                          style: const TextStyle(
-                            fontSize: 38,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.textPrimary,
-                            height: 1.0,
-                            letterSpacing: -1.0,
-                            fontFeatures: [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const Flexible(
-                          child: Text(
-                            'Token Tersedia',
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.tokenGoldDark,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        Container(
-                          width: 7,
-                          height: 7,
-                          decoration: BoxDecoration(
-                            color: wallet.availableTokens > 0
-                                ? AppColors.success
-                                : AppColors.danger,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            wallet.availableTokens > 0
-                                ? 'Saldo Siap Barter (1 Token = 1 Jam)'
-                                : 'Saldo habis — klaim Token Bantuan di atas',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.textSecondary,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-
               const SizedBox(width: 12),
-
-              // In-Escrow Container Card
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 13,
-                  vertical: 10,
+                  horizontal: 12,
+                  vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.escrowPurple.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(14),
+                  color: AppColors.escrowPurpleBg,
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: AppColors.escrowPurple.withValues(alpha: 0.25),
+                    color: AppColors.escrowPurple.withValues(alpha: 0.22),
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.lock_clock_rounded,
-                          size: 14,
-                          color: AppColors.escrowPurple,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          '${wallet.lockedInEscrow} Token Ditahan',
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.escrowPurple,
-                            fontFeatures: [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ],
+                    const Icon(
+                      Icons.lock_outline_rounded,
+                      size: 16,
+                      color: AppColors.escrowPurpleDark,
                     ),
-                    const SizedBox(height: 3),
-                    const Text(
-                      'Aman hingga sesi selesai',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.textSecondary,
+                    const SizedBox(width: 6),
+                    Text(
+                      '${wallet.lockedInEscrow} Ditahan',
+                      style: AppTypography.mono(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.escrowPurpleDark,
                       ),
                     ),
                   ],
@@ -239,35 +219,94 @@ class WalletHeroCard extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          // Compact Barter Activity Summary Strip
+          // Visual Moment: Proportional Token Allocation Bar
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: Container(
+              height: 8,
+              width: double.infinity,
+              color: AppColors.surfaceVariant,
+              child: total == 0
+                  ? const SizedBox.shrink()
+                  : Row(
+                      children: [
+                        if (availableRatio > 0)
+                          Expanded(
+                            flex: (availableRatio * 100).round().clamp(1, 100),
+                            child: Container(color: AppColors.primary),
+                          ),
+                        if (availableRatio > 0 && escrowRatio > 0)
+                          Container(width: 2, color: AppColors.surface),
+                        if (escrowRatio > 0)
+                          Expanded(
+                            flex: (escrowRatio * 100).round().clamp(1, 100),
+                            child: Container(color: AppColors.escrowPurple),
+                          ),
+                      ],
+                    ),
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 4,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 4,
+                  children: [
+                    _LegendItem(
+                      color: AppColors.primary,
+                      label: 'Tersedia ${wallet.availableTokens}',
+                    ),
+                    _LegendItem(
+                      color: AppColors.escrowPurple,
+                      label: 'Escrow ${wallet.lockedInEscrow}',
+                    ),
+                  ],
+                ),
+                Text(
+                  'Total $total token',
+                  style: AppTypography.mono(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Compact Barter Activity Strip
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             decoration: BoxDecoration(
               color: AppColors.surfaceVariant,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.border),
             ),
             child: Row(
               children: [
                 _MiniStat(
-                  icon: Icons.menu_book_rounded,
-                  color: AppColors.primary,
                   value: '${wallet.totalLearnedSessions}',
                   label: 'Sesi Belajar',
                 ),
                 const _StatDivider(),
                 _MiniStat(
-                  icon: Icons.co_present_rounded,
-                  color: AppColors.dinusGreen,
                   value: '${wallet.totalTaughtSessions}',
                   label: 'Sesi Mengajar',
                 ),
                 const _StatDivider(),
                 _MiniStat(
-                  icon: Icons.toll_rounded,
-                  color: AppColors.tokenGoldDark,
-                  value: '${wallet.totalTokens}',
-                  label: 'Total Token',
+                  value: '${wallet.totalLearnedSessions + wallet.totalTaughtSessions}',
+                  label: 'Total Barter',
                 ),
               ],
             ),
@@ -275,25 +314,32 @@ class WalletHeroCard extends StatelessWidget {
 
           const SizedBox(height: 12),
 
-          // Bottom Bar: Transaction Ledger Link (44dp minimum touch target)
+          // Bottom Bar: Status + Riwayat Token CTA (>= 44dp touch target)
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Expanded(
+              Expanded(
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.verified_outlined,
-                      size: 15,
-                      color: AppColors.primary,
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: wallet.availableTokens > 0
+                            ? AppColors.dinusGreen
+                            : AppColors.danger,
+                        shape: BoxShape.circle,
+                      ),
                     ),
-                    SizedBox(width: 6),
+                    const SizedBox(width: 8),
                     Flexible(
                       child: Text(
-                        'Sistem Barter Kampus (Tanpa Uang)',
-                        style: TextStyle(
+                        wallet.availableTokens > 0
+                            ? 'Saldo siap untuk booking sesi'
+                            : 'Saldo habis, klaim token bantuan',
+                        style: const TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.textSecondary,
                         ),
                         overflow: TextOverflow.ellipsis,
@@ -302,32 +348,31 @@ class WalletHeroCard extends StatelessWidget {
                   ],
                 ),
               ),
-              TextButton.icon(
+              TextButton(
                 onPressed: () {
                   HapticFeedback.selectionClick();
                   onLedgerTap?.call();
                 },
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.primary,
+                  foregroundColor: AppColors.primaryDark,
                   minimumSize: const Size(48, 44),
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                icon: const Icon(Icons.receipt_long_rounded, size: 16),
-                label: const Row(
+                child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       'Riwayat Token',
                       style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                    SizedBox(width: 2),
-                    Icon(Icons.chevron_right_rounded, size: 17),
+                    SizedBox(width: 4),
+                    Icon(Icons.chevron_right_rounded, size: 18),
                   ],
                 ),
               ),
@@ -339,15 +384,43 @@ class WalletHeroCard extends StatelessWidget {
   }
 }
 
-class _MiniStat extends StatelessWidget {
-  final IconData icon;
+class _LegendItem extends StatelessWidget {
   final Color color;
+  final String label;
+
+  const _LegendItem({required this.color, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: AppTypography.mono(
+            fontSize: 12,
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MiniStat extends StatelessWidget {
   final String value;
   final String label;
 
   const _MiniStat({
-    required this.icon,
-    required this.color,
     required this.value,
     required this.label,
   });
@@ -355,36 +428,29 @@ class _MiniStat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, size: 15, color: color),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  value,
-                  style: const TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                    height: 1.1,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
-                ),
-                Text(
-                  label,
-                  style: const TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textSecondary,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+          Text(
+            value,
+            style: AppTypography.mono(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+              height: 1.15,
             ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: AppColors.textSecondary,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -399,7 +465,7 @@ class _StatDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 1,
-      height: 24,
+      height: 28,
       margin: const EdgeInsets.symmetric(horizontal: 4),
       color: AppColors.border,
     );
