@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../domain/repositories/session_repository.dart';
 
+/// Status filter tabs for SessionAttendancePage.
+/// Quiet chrome: Dinus Navy active pill (zero glow shadow), 4px spacing grid,
+/// >=44dp touch targets, and tabular mono count badges.
 class SessionTabBar extends StatelessWidget {
   final SessionTabFilter activeFilter;
   final ValueChanged<SessionTabFilter> onFilterChanged;
@@ -40,13 +44,13 @@ class SessionTabBar extends StatelessWidget {
         filter: SessionTabFilter.scheduled,
         label: 'Mendatang',
         count: scheduledCount,
-        icon: Icons.event_rounded,
+        icon: Icons.event_outlined,
       ),
       _TabItem(
         filter: SessionTabFilter.completed,
         label: 'Selesai',
         count: completedCount,
-        icon: Icons.check_circle_rounded,
+        icon: Icons.check_circle_outline_rounded,
       ),
     ];
 
@@ -54,12 +58,12 @@ class SessionTabBar extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 960),
         child: SizedBox(
-          height: 46,
+          height: 44,
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             scrollDirection: Axis.horizontal,
             itemCount: tabs.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
               final tab = tabs[index];
               final isSelected = tab.filter == activeFilter;
@@ -71,32 +75,24 @@ class SessionTabBar extends StatelessWidget {
                     HapticFeedback.selectionClick();
                     onFilterChanged(tab.filter);
                   },
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
+                    curve: AppTypography.motionCurve,
                     constraints: const BoxConstraints(minHeight: 44),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
+                      horizontal: 12,
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : AppColors.surface,
-                      borderRadius: BorderRadius.circular(14),
+                      color:
+                          isSelected ? AppColors.primary : AppColors.surface,
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color:
                             isSelected ? AppColors.primary : AppColors.border,
-                        width: isSelected ? 1.5 : 1.2,
+                        width: 1,
                       ),
-                      boxShadow: isSelected
-                          ? [
-                              BoxShadow(
-                                color:
-                                    AppColors.primary.withValues(alpha: 0.24),
-                                offset: const Offset(0, 2),
-                                blurRadius: 8,
-                              ),
-                            ]
-                          : null,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -108,42 +104,39 @@ class SessionTabBar extends StatelessWidget {
                               ? Colors.white
                               : AppColors.textSecondary,
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 8),
                         Text(
                           tab.label,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontWeight:
-                                isSelected ? FontWeight.w800 : FontWeight.w600,
+                                isSelected ? FontWeight.w600 : FontWeight.w500,
                             color: isSelected
                                 ? Colors.white
                                 : AppColors.textPrimary,
                           ),
                         ),
                         if (tab.count > 0) ...[
-                          const SizedBox(width: 6),
+                          const SizedBox(width: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
+                              horizontal: 6,
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? Colors.white.withValues(alpha: 0.22)
+                                  ? Colors.white.withValues(alpha: 0.18)
                                   : AppColors.surfaceVariant,
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               '${tab.count}',
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
+                              style: AppTypography.mono(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
                                 color: isSelected
                                     ? Colors.white
                                     : AppColors.textSecondary,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
                               ),
                             ),
                           ),

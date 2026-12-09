@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/gradient_card.dart';
 import '../../domain/entities/skill_request.dart';
 
 /// Student Skill Requests Section (Reverse Marketplace).
-/// Includes category filter chips, interactive offer state, and high-contrast badges.
+/// 4px spacing grid, accessible >=44dp touch targets, and restrained chrome.
 class SkillRequestsSection extends StatefulWidget {
   final List<SkillRequest> requests;
   final bool Function(String requestId)? isOffered;
@@ -63,19 +64,18 @@ class _SkillRequestsSectionState extends State<SkillRequestsSection> {
                     'Permintaan Belajar Mahasiswa',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
-                      letterSpacing: -0.3,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: 2),
+                  SizedBox(height: 4),
                   Text(
-                    'Bantu sesama mahasiswa & raih 1 Token/sesi',
+                    'Bantu sesama mahasiswa dan raih 1 Token per sesi',
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w400,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -93,19 +93,20 @@ class _SkillRequestsSectionState extends State<SkillRequestsSection> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      _showAll ? 'Ringkas' : 'Lihat Semua (${filtered.length})',
+                      _showAll ? 'Ringkas' : 'Semua (${filtered.length})',
                       style: const TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryDark,
                       ),
                     ),
+                    const SizedBox(width: 4),
                     Icon(
                       _showAll
                           ? Icons.expand_less_rounded
                           : Icons.chevron_right_rounded,
-                      size: 17,
-                      color: AppColors.primary,
+                      size: 18,
+                      color: AppColors.primaryDark,
                     ),
                   ],
                 ),
@@ -132,7 +133,7 @@ class _SkillRequestsSectionState extends State<SkillRequestsSection> {
                   },
                   labelStyle: TextStyle(
                     fontSize: 12,
-                    fontWeight: active ? FontWeight.w700 : FontWeight.w600,
+                    fontWeight: active ? FontWeight.w600 : FontWeight.w500,
                     color: active ? Colors.white : AppColors.textSecondary,
                   ),
                   backgroundColor: AppColors.surface,
@@ -141,12 +142,12 @@ class _SkillRequestsSectionState extends State<SkillRequestsSection> {
                     color: active ? AppColors.primary : AppColors.border,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   showCheckmark: false,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
+                    horizontal: 12,
+                    vertical: 8,
                   ),
                 ),
               );
@@ -154,35 +155,42 @@ class _SkillRequestsSectionState extends State<SkillRequestsSection> {
           ),
         ),
 
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
 
         if (visibleRequests.isEmpty)
           GradientCard(
-            borderRadius: 18,
+            borderRadius: 20,
             padding: const EdgeInsets.all(20),
             backgroundColor: AppColors.surface,
             borderColor: AppColors.border,
+            shadows: AppColors.clayShadow,
             child: Column(
               children: [
                 const Icon(
                   Icons.inbox_outlined,
-                  size: 30,
+                  size: 28,
                   color: AppColors.textSecondary,
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Belum ada permintaan pada kategori ini.',
+                  'Belum ada permintaan pada kategori ini',
                   style: TextStyle(
                     fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
                   ),
                 ),
                 if (widget.onCreateRequestTap != null) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: widget.onCreateRequestTap,
-                    icon: const Icon(Icons.add_rounded, size: 17),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(160, 44),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    icon: const Icon(Icons.add_rounded, size: 18),
                     label: const Text('Buat Permintaan Belajar'),
                   ),
                 ],
@@ -194,7 +202,7 @@ class _SkillRequestsSectionState extends State<SkillRequestsSection> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: visibleRequests.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final item = visibleRequests[index];
               final offered = widget.isOffered?.call(item.id) ?? false;
@@ -234,10 +242,10 @@ class _RequestCard extends StatelessWidget {
       borderRadius: 20,
       padding: const EdgeInsets.all(16),
       borderColor: isOffered
-          ? AppColors.dinusGreen.withValues(alpha: 0.45)
+          ? AppColors.dinusGreen.withValues(alpha: 0.4)
           : AppColors.border,
       backgroundColor: AppColors.surface,
-      borderWidth: 1.2,
+      borderWidth: 1,
       shadows: AppColors.clayShadow,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -248,19 +256,20 @@ class _RequestCard extends StatelessWidget {
               Flexible(
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
+                    horizontal: 8,
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryFill,
+                    color: AppColors.surfaceVariant,
                     borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: Text(
                     request.category,
                     style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primaryDark,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textSecondary,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -269,14 +278,14 @@ class _RequestCard extends StatelessWidget {
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
+                  horizontal: 8,
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.tokenGold.withValues(alpha: 0.16),
+                  color: AppColors.tokenGoldBg,
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: AppColors.tokenGold.withValues(alpha: 0.4),
+                    color: AppColors.tokenGold.withValues(alpha: 0.35),
                   ),
                 ),
                 child: Row(
@@ -284,17 +293,16 @@ class _RequestCard extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.toll_rounded,
-                      size: 13,
+                      size: 14,
                       color: AppColors.tokenGoldDark,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       '+${request.tokenBounty} Token',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
+                      style: AppTypography.mono(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.tokenGoldDark,
-                        fontFeatures: [FontFeature.tabularFigures()],
                       ),
                     ),
                   ],
@@ -308,14 +316,14 @@ class _RequestCard extends StatelessWidget {
           Text(
             request.title,
             style: const TextStyle(
-              fontSize: 14.5,
-              fontWeight: FontWeight.w800,
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
               height: 1.35,
             ),
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
 
           Row(
             children: [
@@ -323,27 +331,27 @@ class _RequestCard extends StatelessWidget {
                 width: 24,
                 height: 24,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryFill,
-                  shape: BoxShape.circle,
+                  color: AppColors.surfaceVariant,
+                  borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: AppColors.border),
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   initial,
                   style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.primary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.headerNavy,
                   ),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '${request.requesterName} • ${request.requesterFaculty}',
+                  '${request.requesterName} · ${request.requesterFaculty}',
                   style: const TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                     color: AppColors.textSecondary,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -358,16 +366,16 @@ class _RequestCard extends StatelessWidget {
             children: [
               const Icon(
                 Icons.schedule_outlined,
-                size: 15,
+                size: 16,
                 color: AppColors.textSecondary,
               ),
-              const SizedBox(width: 5),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   request.preferredTime,
                   style: const TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w400,
                     color: AppColors.textSecondary,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -380,23 +388,23 @@ class _RequestCard extends StatelessWidget {
                   onTap: onOfferTap,
                   borderRadius: BorderRadius.circular(12),
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    constraints: const BoxConstraints(minHeight: 40),
+                    duration: const Duration(milliseconds: 180),
+                    curve: AppTypography.motionCurve,
+                    constraints: const BoxConstraints(minHeight: 44),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 13,
+                      horizontal: 12,
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
                       color: isOffered
-                          ? AppColors.dinusGreen.withValues(alpha: 0.14)
-                          : AppColors.primary,
+                          ? AppColors.dinusGreenBg
+                          : AppColors.primaryFill,
                       borderRadius: BorderRadius.circular(12),
-                      border: isOffered
-                          ? Border.all(
-                              color:
-                                  AppColors.dinusGreen.withValues(alpha: 0.45),
-                            )
-                          : null,
+                      border: Border.all(
+                        color: isOffered
+                            ? AppColors.dinusGreen.withValues(alpha: 0.35)
+                            : AppColors.primary.withValues(alpha: 0.25),
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -405,18 +413,20 @@ class _RequestCard extends StatelessWidget {
                           isOffered
                               ? Icons.check_circle_rounded
                               : Icons.handshake_outlined,
-                          size: 15,
-                          color:
-                              isOffered ? AppColors.dinusGreen : Colors.white,
+                          size: 16,
+                          color: isOffered
+                              ? AppColors.dinusGreenDark
+                              : AppColors.primaryDark,
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 8),
                         Text(
                           isOffered ? 'Tawaran Terkirim' : 'Tawarkan Bantu',
                           style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color:
-                                isOffered ? AppColors.dinusGreen : Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: isOffered
+                                ? AppColors.dinusGreenDark
+                                : AppColors.primaryDark,
                           ),
                         ),
                       ],

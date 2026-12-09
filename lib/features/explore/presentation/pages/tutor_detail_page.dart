@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/tutor_profile.dart';
 import '../../domain/entities/tutor_skill.dart';
 import 'booking_page.dart';
@@ -42,8 +43,8 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
             decoration: const BoxDecoration(
               gradient: AppColors.dinusHeaderGradient,
               borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
+                bottomLeft: Radius.circular(28),
+                bottomRight: Radius.circular(28),
               ),
               boxShadow: AppColors.headerShadow,
             ),
@@ -66,11 +67,11 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                             ),
                             style: IconButton.styleFrom(
                               backgroundColor:
-                                  Colors.white.withValues(alpha: 0.14),
+                                  Colors.white.withValues(alpha: 0.12),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                                 side: BorderSide(
-                                  color: Colors.white.withValues(alpha: 0.2),
+                                  color: Colors.white.withValues(alpha: 0.18),
                                 ),
                               ),
                             ),
@@ -85,16 +86,17 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                               Text(
                                 'Profil Tutor',
                                 style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w800,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.textOnNavy,
                                 ),
                               ),
+                              SizedBox(height: 2),
                               Text(
                                 'Universitas Dian Nuswantoro',
                                 style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
                                   color: AppColors.textOnNavySecondary,
                                 ),
                               ),
@@ -110,10 +112,10 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                         width: 72,
                         height: 72,
                         decoration: BoxDecoration(
-                          color: AppColors.primaryFill,
-                          borderRadius: BorderRadius.circular(22),
+                          color: AppColors.surfaceVariant,
+                          borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: AppColors.primaryLight.withValues(alpha: 0.6),
+                            color: Colors.white.withValues(alpha: 0.35),
                             width: 2,
                           ),
                         ),
@@ -121,6 +123,18 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                         child: SvgPicture.network(
                           _avatarUrl,
                           fit: BoxFit.cover,
+                          placeholderBuilder: (_) => Center(
+                            child: Text(
+                              tutor.name.isNotEmpty
+                                  ? tutor.name[0].toUpperCase()
+                                  : 'T',
+                              style: const TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.headerNavy,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
 
@@ -133,10 +147,9 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                             child: Text(
                               tutor.name,
                               style: const TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.textOnNavy,
-                                letterSpacing: -0.3,
                               ),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -154,20 +167,33 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
 
                       const SizedBox(height: 4),
 
-                      Text(
-                        '${tutor.nim} • ${tutor.major} (${tutor.faculty})',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.textOnNavySecondary,
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: tutor.nim,
+                              style: AppTypography.mono(
+                                fontSize: 12,
+                                color: AppColors.textOnNavySecondary,
+                              ),
+                            ),
+                            TextSpan(
+                              text: ' · ${tutor.major} (${tutor.faculty})',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.textOnNavySecondary,
+                              ),
+                            ),
+                          ],
                         ),
+                        textAlign: TextAlign.center,
                       ),
 
                       const SizedBox(height: 16),
 
                       Wrap(
-                        spacing: 10,
+                        spacing: 12,
                         runSpacing: 8,
                         alignment: WrapAlignment.center,
                         children: [
@@ -178,13 +204,13 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                             accentColor: AppColors.tokenGold,
                           ),
                           _MetricBadge(
-                            icon: Icons.military_tech_rounded,
+                            icon: Icons.verified_user_outlined,
                             value: '${tutor.trustScore}',
                             label: 'Trust Score',
                             accentColor: AppColors.dinusGreen,
                           ),
                           _MetricBadge(
-                            icon: Icons.school_rounded,
+                            icon: Icons.school_outlined,
                             value: '${tutor.totalSessions}',
                             label: 'Sesi Selesai',
                             accentColor: AppColors.primaryLight,
@@ -210,21 +236,21 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                     children: [
                       // Verification Notice
                       Container(
-                        padding: const EdgeInsets.all(14),
+                        padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: AppColors.dinusGreen.withValues(alpha: 0.35),
+                            color: AppColors.dinusGreen.withValues(alpha: 0.30),
                           ),
                           boxShadow: AppColors.clayShadow,
                         ),
                         child: const Row(
                           children: [
                             Icon(
-                              Icons.verified_user_rounded,
-                              color: AppColors.dinusGreen,
-                              size: 22,
+                              Icons.verified_user_outlined,
+                              color: AppColors.dinusGreenDark,
+                              size: 20,
                             ),
                             SizedBox(width: 12),
                             Expanded(
@@ -235,17 +261,17 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                                     'Keahlian Terverifikasi Admin Kampus',
                                     style: TextStyle(
                                       fontSize: 13,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w600,
                                       color: AppColors.textPrimary,
                                     ),
                                   ),
-                                  SizedBox(height: 2),
+                                  SizedBox(height: 4),
                                   Text(
                                     'Tutor telah melampirkan bukti nilai KHS, sertifikat, atau portofolio yang sudah disetujui.',
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: AppColors.textSecondary,
-                                      height: 1.35,
+                                      height: 1.4,
                                     ),
                                   ),
                                 ],
@@ -255,13 +281,13 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                         ),
                       ),
 
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 20),
 
                       const Text(
                         'Tentang Tutor',
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.textPrimary,
                         ),
                       ),
@@ -271,8 +297,9 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: AppColors.border),
+                          boxShadow: AppColors.clayShadow,
                         ),
                         child: Text(
                           tutor.bio,
@@ -290,13 +317,13 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                         'Pilihan Materi Belajar',
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 4),
                       const Text(
-                        'Pilih salah satu materi yang ingin Anda pelajari:',
+                        'Pilih salah satu materi yang ingin Anda pelajari',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textSecondary,
@@ -317,36 +344,36 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                             'Ulasan Mahasiswa',
                             style: TextStyle(
                               fontSize: 15,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
                             ),
                           ),
                           Text(
                             '${tutor.reviewCount} ulasan',
-                            style: const TextStyle(
+                            style: AppTypography.mono(
                               fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: AppColors.textSecondary,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
 
                       if (tutor.recentReviews.isEmpty)
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(18),
+                          padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
                             color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: AppColors.border),
                           ),
                           child: const Center(
                             child: Text(
-                              'Belum ada ulasan tertulis untuk tutor ini.',
+                              'Belum ada ulasan tertulis untuk tutor ini',
                               style: TextStyle(
-                                fontSize: 12.5,
+                                fontSize: 13,
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -355,12 +382,13 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                       else
                         ...tutor.recentReviews.map((rev) {
                           return Container(
-                            margin: const EdgeInsets.only(bottom: 10),
-                            padding: const EdgeInsets.all(14),
+                            margin: const EdgeInsets.only(bottom: 12),
+                            padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: AppColors.border),
+                              boxShadow: AppColors.clayShadow,
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -370,46 +398,57 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
-                                      child: Text(
-                                        '${rev.learnerName} (${rev.learnerNim})',
-                                        style: const TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w700,
-                                          color: AppColors.textPrimary,
+                                      child: Text.rich(
+                                        TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: '${rev.learnerName} ',
+                                              style: const TextStyle(
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.textPrimary,
+                                              ),
+                                            ),
+                                            TextSpan(
+                                              text: '(${rev.learnerNim})',
+                                              style: AppTypography.mono(
+                                                fontSize: 12,
+                                                color: AppColors.textSecondary,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
+                                    const SizedBox(width: 8),
                                     Row(
                                       children: [
                                         const Icon(
                                           Icons.star_rounded,
-                                          size: 15,
+                                          size: 16,
                                           color: AppColors.tokenGoldDark,
                                         ),
-                                        const SizedBox(width: 3),
+                                        const SizedBox(width: 4),
                                         Text(
                                           rev.rating.toStringAsFixed(1),
-                                          style: const TextStyle(
+                                          style: AppTypography.mono(
                                             fontSize: 12,
-                                            fontWeight: FontWeight.w800,
+                                            fontWeight: FontWeight.w600,
                                             color: AppColors.textPrimary,
-                                            fontFeatures: [
-                                              FontFeature.tabularFigures(),
-                                            ],
                                           ),
                                         ),
                                       ],
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 5),
+                                const SizedBox(height: 8),
                                 Text(
                                   rev.comment,
                                   style: const TextStyle(
                                     fontSize: 12,
                                     color: AppColors.textSecondary,
-                                    height: 1.4,
+                                    height: 1.45,
                                   ),
                                 ),
                               ],
@@ -432,9 +471,9 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
           border: Border(top: BorderSide(color: AppColors.border)),
           boxShadow: [
             BoxShadow(
-              color: Color(0x14000000),
+              color: Color(0x0D0F172A),
               offset: Offset(0, -4),
-              blurRadius: 16,
+              blurRadius: 12,
             ),
           ],
         ),
@@ -445,7 +484,7 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 880),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
                 child: Row(
                   children: [
                     Column(
@@ -455,24 +494,25 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                         const Text(
                           'Biaya Barter',
                           style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.textSecondary,
                           ),
                         ),
+                        const SizedBox(height: 2),
                         Row(
                           children: [
                             const Icon(
                               Icons.toll_rounded,
-                              size: 17,
+                              size: 18,
                               color: AppColors.tokenGoldDark,
                             ),
-                            const SizedBox(width: 5),
-                            const Text(
+                            const SizedBox(width: 6),
+                            Text(
                               '1 Token',
-                              style: TextStyle(
-                                fontSize: 16.5,
-                                fontWeight: FontWeight.w800,
+                              style: AppTypography.mono(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
                               ),
                             ),
@@ -482,7 +522,7 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                                   : ' / sesi',
                               style: const TextStyle(
                                 fontSize: 12,
-                                fontWeight: FontWeight.w500,
+                                fontWeight: FontWeight.w400,
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -504,7 +544,7 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                             ),
                           );
                         },
-                        icon: const Icon(Icons.calendar_month_rounded, size: 19),
+                        icon: const Icon(Icons.calendar_month_rounded, size: 18),
                         label: Text(
                           _selectedSkill.isMultiSession
                               ? 'Pesan Sesi 1 (${_selectedSkill.formatShortLabel})'
@@ -537,16 +577,17 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
             HapticFeedback.selectionClick();
             setState(() => _selectedSkill = skill);
           },
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(20),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
+            curve: AppTypography.motionCurve,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: isSelected ? AppColors.primaryFill : AppColors.surface,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isSelected ? AppColors.primary : AppColors.border,
-                width: isSelected ? 1.6 : 1.2,
+                width: isSelected ? 1.5 : 1,
               ),
               boxShadow: AppColors.clayShadow,
             ),
@@ -558,38 +599,39 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                   children: [
                     Expanded(
                       child: Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
+                        spacing: 8,
+                        runSpacing: 8,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,
-                              vertical: 3.5,
+                              vertical: 4,
                             ),
                             decoration: BoxDecoration(
                               color: AppColors.surfaceVariant,
-                              borderRadius: BorderRadius.circular(7),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: AppColors.border),
                             ),
                             child: Text(
                               skill.category.label,
                               style: const TextStyle(
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.primaryDark,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 3,
+                              horizontal: 8,
+                              vertical: 4,
                             ),
                             decoration: BoxDecoration(
                               color: skill.isMultiSession
-                                  ? AppColors.tokenGold.withValues(alpha: 0.14)
+                                  ? AppColors.tokenGoldBg
                                   : AppColors.surfaceVariant,
-                              borderRadius: BorderRadius.circular(7),
+                              borderRadius: BorderRadius.circular(8),
                               border: Border.all(
                                 color: skill.isMultiSession
                                     ? AppColors.tokenGold.withValues(alpha: 0.35)
@@ -599,8 +641,8 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                             child: Text(
                               skill.formatBadge,
                               style: TextStyle(
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
                                 color: skill.isMultiSession
                                     ? AppColors.tokenGoldDark
                                     : AppColors.textSecondary,
@@ -609,18 +651,18 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 3,
+                              horizontal: 8,
+                              vertical: 4,
                             ),
                             decoration: BoxDecoration(
                               color: AppColors.primaryFill,
-                              borderRadius: BorderRadius.circular(7),
+                              borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
                               skill.proficiency.label,
                               style: const TextStyle(
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.primaryDark,
                               ),
                             ),
@@ -630,27 +672,27 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                     ),
                     const SizedBox(width: 8),
                     Container(
-                      width: 22,
-                      height: 22,
+                      width: 20,
+                      height: 20,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: isSelected
                               ? AppColors.primary
                               : AppColors.border,
-                          width: isSelected ? 6.5 : 1.5,
+                          width: isSelected ? 6 : 1.5,
                         ),
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Text(
                   skill.title,
                   style: const TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -658,47 +700,47 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                 Text(
                   skill.description,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: AppColors.textSecondary,
                     height: 1.45,
                   ),
                 ),
 
-                // Evidence / Proofs Preview (Credibility Boost)
+                // Evidence / Proofs Preview
                 if (proofs.isNotEmpty) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: proofs.map((proof) {
                       return Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 5,
+                          horizontal: 8,
+                          vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.dinusGreen.withValues(alpha: 0.09),
+                          color: AppColors.dinusGreenBg,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                            color: AppColors.dinusGreen.withValues(alpha: 0.3),
+                            color: AppColors.dinusGreen.withValues(alpha: 0.30),
                           ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(
-                              Icons.workspace_premium_rounded,
-                              size: 13,
-                              color: AppColors.dinusGreen,
+                              Icons.workspace_premium_outlined,
+                              size: 16,
+                              color: AppColors.dinusGreenDark,
                             ),
-                            const SizedBox(width: 5),
+                            const SizedBox(width: 6),
                             Flexible(
                               child: Text(
                                 proof.title,
                                 style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.dinusGreen,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.dinusGreenDark,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -719,9 +761,7 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                     decoration: BoxDecoration(
                       color: AppColors.surfaceVariant,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: AppColors.tokenGold.withValues(alpha: 0.3),
-                      ),
+                      border: Border.all(color: AppColors.border),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -730,21 +770,23 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                           children: [
                             const Icon(
                               Icons.format_list_numbered_rounded,
-                              size: 15,
+                              size: 16,
                               color: AppColors.tokenGoldDark,
                             ),
-                            const SizedBox(width: 6),
-                            Text(
-                              'Kurikulum ${skill.sessionsCount} Pertemuan (60 Menit/Sesi):',
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.textPrimary,
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                'Kurikulum ${skill.sessionsCount} Pertemuan (60 Menit/Sesi)',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textPrimary,
+                                ),
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 8),
                         ...skill.syllabusOverview.map(
                           (item) => Padding(
                             padding: const EdgeInsets.only(bottom: 4),
@@ -752,10 +794,10 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  '• ',
+                                  '· ',
                                   style: TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w800,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.primary,
                                   ),
                                 ),
@@ -763,9 +805,9 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                                   child: Text(
                                     item,
                                     style: const TextStyle(
-                                      fontSize: 11.5,
+                                      fontSize: 12,
                                       color: AppColors.textSecondary,
-                                      height: 1.35,
+                                      height: 1.4,
                                     ),
                                   ),
                                 ),
@@ -773,32 +815,32 @@ class _TutorDetailPageState extends State<TutorDetailPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
-                            vertical: 5,
+                            vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color:
-                                AppColors.escrowPurple.withValues(alpha: 0.08),
+                            color: AppColors.escrowPurpleBg,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Row(
                             children: [
                               Icon(
                                 Icons.shield_outlined,
-                                size: 13,
-                                color: AppColors.escrowPurple,
+                                size: 16,
+                                color: AppColors.escrowPurpleDark,
                               ),
-                              SizedBox(width: 6),
+                              SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   'Token ditahan 1 per pertemuan. Anda bebas berhenti kapan saja setelah sesi selesai tanpa penalti.',
                                   style: TextStyle(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.escrowPurple,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.escrowPurpleDark,
+                                    height: 1.35,
                                   ),
                                 ),
                               ),
@@ -834,7 +876,7 @@ class _MetricBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
@@ -847,25 +889,25 @@ class _MetricBadge extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 14, color: accentColor),
-              const SizedBox(width: 4),
+              Icon(icon, size: 16, color: accentColor),
+              const SizedBox(width: 6),
               Text(
                 value,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
+                style: AppTypography.mono(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
                   color: Colors.white,
-                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
-              fontSize: 10,
-              color: Colors.white.withValues(alpha: 0.8),
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              color: Colors.white.withValues(alpha: 0.85),
             ),
           ),
         ],

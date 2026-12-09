@@ -21,27 +21,31 @@ class EmergencyFaucetCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: canClaim ? const Color(0xFFFFFBEB) : AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        color: canClaim
+            ? AppColors.tokenGoldBg.withValues(alpha: 0.45)
+            : AppColors.surface,
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: canClaim ? const Color(0xFFFDE68A) : AppColors.border,
+          color: canClaim
+              ? AppColors.tokenGold.withValues(alpha: 0.45)
+              : AppColors.border,
         ),
         boxShadow: AppColors.clayShadow,
       ),
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                width: 36,
-                height: 36,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
                   color: canClaim
-                      ? AppColors.tokenGold.withValues(alpha: 0.2)
+                      ? AppColors.tokenGoldBg
                       : AppColors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(11),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
                   Icons.health_and_safety_rounded,
@@ -51,7 +55,7 @@ class EmergencyFaucetCard extends StatelessWidget {
                       : AppColors.textSecondary,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,15 +63,16 @@ class EmergencyFaucetCard extends StatelessWidget {
                     Text(
                       'Bantuan Token Darurat',
                       style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
+                    SizedBox(height: 2),
                     Text(
                       'Khusus saat saldo 0 token',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
@@ -76,19 +81,18 @@ class EmergencyFaucetCard extends StatelessWidget {
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: canClaim
-                      ? AppColors.tokenGoldDark.withValues(alpha: 0.12)
+                      ? AppColors.tokenGoldBg
                       : AppColors.surfaceVariant,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   canClaim ? 'Siap Diambil' : 'Siaga',
                   style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
                     color: canClaim
                         ? AppColors.tokenGoldDark
                         : AppColors.textSecondary,
@@ -97,15 +101,15 @@ class EmergencyFaucetCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Text(
             canClaim
-                ? 'Saldo kamu sedang 0 token. Karena keahlianmu aktif, kamu bisa mengambil 1 token bantuan agar tetap bisa memesan sesi belajar.'
-                : 'Jika suatu saat saldomu mencapai 0 token dan kamu memiliki minimal 1 keahlian aktif, tombol klaim 1 token bantuan otomatis aktif di sini.',
+                ? 'Saldo kamu sedang 0 token. Karena keahlianmu aktif, kamu bisa mengambil 1 token bantuan agar tetap bisa memesan sesi belajar'
+                : 'Jika suatu saat saldomu mencapai 0 token dan kamu memiliki minimal 1 keahlian aktif, tombol klaim 1 token bantuan otomatis aktif di sini',
             style: const TextStyle(
-              fontSize: 11.5,
+              fontSize: 12,
               color: AppColors.textSecondary,
-              height: 1.4,
+              height: 1.45,
             ),
           ),
           if (canClaim) ...[
@@ -115,14 +119,6 @@ class EmergencyFaucetCard extends StatelessWidget {
               height: 48,
               child: ElevatedButton.icon(
                 onPressed: isClaiming ? null : onClaim,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.tokenGoldDark,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 0,
-                ),
                 icon: isClaiming
                     ? const SizedBox(
                         width: 16,
@@ -134,11 +130,7 @@ class EmergencyFaucetCard extends StatelessWidget {
                       )
                     : const Icon(Icons.volunteer_activism_rounded, size: 18),
                 label: Text(
-                  isClaiming ? 'Memproses...' : 'Ambil 1 Token Bantuan',
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  isClaiming ? 'Memproses' : 'Ambil 1 Token Bantuan',
                 ),
               ),
             ),

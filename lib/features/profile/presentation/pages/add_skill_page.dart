@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:skill_swap/features/explore/domain/entities/tutor_skill.dart';
 import 'package:skill_swap/features/sessions/domain/entities/session_entity.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/udinus_logo_badge.dart';
 import 'select_category_page.dart';
 
@@ -147,10 +148,11 @@ class _AddSkillPageState extends State<AddSkillPage> {
   }
 
   Color _readableAccent(SkillCategory category) {
-    final raw = category.accentColor ?? AppColors.primary;
-    if (category == SkillCategory.bisnis) {
-      return AppColors.tokenGoldDark;
-    }
+    final raw = category.accentColor ?? AppColors.primaryDark;
+    if (category == SkillCategory.bisnis) return AppColors.tokenGoldDark;
+    if (raw == AppColors.dinusGreen) return AppColors.dinusGreenDark;
+    if (raw == AppColors.escrowPurple) return AppColors.escrowPurpleDark;
+    if (raw == AppColors.primary) return AppColors.primaryDark;
     return raw;
   }
 
@@ -178,7 +180,7 @@ class _AddSkillPageState extends State<AddSkillPage> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(12, topPadding + 10, 20, 20),
+                  padding: EdgeInsets.fromLTRB(12, topPadding + 12, 20, 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -192,8 +194,8 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               color: Colors.white,
                             ),
                           ),
-                          const UdinusLogoBadge(size: 38),
-                          const SizedBox(width: 10),
+                          const UdinusLogoBadge(size: 40),
+                          const SizedBox(width: 12),
                           const Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,8 +203,8 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                 Text(
                                   'Daftarkan Keahlian',
                                   style: TextStyle(
-                                    fontSize: 19,
-                                    fontWeight: FontWeight.w800,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.textOnNavy,
                                     letterSpacing: -0.3,
                                   ),
@@ -210,8 +212,8 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                 Text(
                                   'Universitas Dian Nuswantoro',
                                   style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
                                     color: AppColors.textOnNavySecondary,
                                   ),
                                 ),
@@ -221,13 +223,13 @@ class _AddSkillPageState extends State<AddSkillPage> {
                         ],
                       ),
                       const Padding(
-                        padding: EdgeInsets.fromLTRB(8, 8, 0, 0),
+                        padding: EdgeInsets.fromLTRB(8, 12, 0, 0),
                         child: Text(
-                          'Sertakan bukti prestasi, nilai mata kuliah, atau portofolio agar keahlianmu dapat ditinjau sebelum tampil di Eksplor.',
+                          'Sertakan bukti prestasi, nilai mata kuliah, atau portofolio agar keahlianmu dapat ditinjau sebelum tampil di Eksplor',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: AppColors.textOnNavySecondary,
-                            height: 1.4,
+                            height: 1.45,
                           ),
                         ),
                       ),
@@ -252,12 +254,12 @@ class _AddSkillPageState extends State<AddSkillPage> {
                         children: [
                           // 1. Judul Materi
                           const _FieldLabel('Nama Keahlian / Materi'),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 8),
                           TextFormField(
                             controller: _titleController,
                             decoration: const InputDecoration(
                               hintText: 'Contoh: Dasar Git & GitHub Workflow',
-                              prefixIcon: Icon(Icons.school_rounded, size: 19),
+                              prefixIcon: Icon(Icons.school_rounded, size: 20),
                               fillColor: AppColors.surface,
                             ),
                             validator: (val) {
@@ -267,7 +269,7 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 20),
 
                           // 2. Kategori Keahlian
                           const Row(
@@ -277,18 +279,18 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               Text(
                                 'Pilih Kategori',
                                 style: TextStyle(
-                                  fontSize: 11.5,
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                  color: AppColors.primaryDark,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 8),
                           Container(
                             decoration: BoxDecoration(
                               color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(16),
                               border: Border.all(
                                 color: AppColors.border,
                               ),
@@ -296,31 +298,31 @@ class _AddSkillPageState extends State<AddSkillPage> {
                             ),
                             child: Material(
                               color: Colors.transparent,
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(16),
                               child: InkWell(
                                 onTap: _openCategoryPicker,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(16),
                                 child: Container(
                                   constraints: const BoxConstraints(
-                                    minHeight: 58,
+                                    minHeight: 60,
                                   ),
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
+                                    horizontal: 16,
                                     vertical: 12,
                                   ),
                                   child: Row(
                                     children: [
                                       Container(
-                                        width: 40,
-                                        height: 40,
+                                        width: 44,
+                                        height: 44,
                                         decoration: BoxDecoration(
                                           color: accent.withValues(alpha: 0.12),
                                           borderRadius:
-                                              BorderRadius.circular(11),
+                                              BorderRadius.circular(12),
                                         ),
                                         child: Icon(
                                           _selectedCategory.icon,
-                                          size: 20,
+                                          size: 22,
                                           color: accent,
                                         ),
                                       ),
@@ -333,16 +335,16 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                             Text(
                                               _selectedCategory.label,
                                               style: const TextStyle(
-                                                fontSize: 13.5,
-                                                fontWeight: FontWeight.w800,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w700,
                                                 color: AppColors.textPrimary,
                                               ),
                                             ),
-                                            const SizedBox(height: 1),
+                                            const SizedBox(height: 2),
                                             const Text(
                                               'Ketuk untuk mengganti kategori',
                                               style: TextStyle(
-                                                fontSize: 11,
+                                                fontSize: 12,
                                                 color: AppColors.textSecondary,
                                               ),
                                             ),
@@ -350,8 +352,8 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                         ),
                                       ),
                                       Container(
-                                        width: 28,
-                                        height: 28,
+                                        width: 32,
+                                        height: 32,
                                         decoration: BoxDecoration(
                                           color: AppColors.surfaceVariant,
                                           borderRadius:
@@ -369,7 +371,7 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 20),
 
                           // 3. Tingkat Kemahiran
                           const _FieldLabel('Tingkat Penguasaan'),
@@ -380,7 +382,7 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               return Expanded(
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 3,
+                                    horizontal: 4,
                                   ),
                                   child: Material(
                                     color: isSelected
@@ -409,8 +411,8 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                         child: Text(
                                           prof.label,
                                           style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w700,
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w600,
                                             color: isSelected
                                                 ? Colors.white
                                                 : AppColors.textSecondary,
@@ -423,7 +425,7 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               );
                             }).toList(),
                           ),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 20),
 
                           // 4. Format Sesi Belajar
                           const _FieldLabel('Format Sesi Belajar'),
@@ -437,7 +439,8 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                   subtitle: '1 Sesi (60 Menit)',
                                   selected: _selectedFormat ==
                                       SessionFormat.quickClinic,
-                                  accentColor: AppColors.primary,
+                                  accentColor: AppColors.primaryDark,
+                                  borderColor: AppColors.primary,
                                   fillColor: AppColors.primaryFill,
                                   onTap: () => setState(() {
                                     _selectedFormat = SessionFormat.quickClinic;
@@ -445,7 +448,7 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                   }),
                                 ),
                               ),
-                              const SizedBox(width: 10),
+                              const SizedBox(width: 12),
                               Expanded(
                                 child: _FormatOptionCard(
                                   icon: Icons.auto_stories_rounded,
@@ -454,8 +457,8 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                   selected: _selectedFormat ==
                                       SessionFormat.masterySeries,
                                   accentColor: AppColors.tokenGoldDark,
-                                  fillColor:
-                                      AppColors.tokenGold.withValues(alpha: 0.12),
+                                  borderColor: AppColors.tokenGoldDark,
+                                  fillColor: AppColors.tokenGoldBg,
                                   onTap: () => setState(() {
                                     _selectedFormat =
                                         SessionFormat.masterySeries;
@@ -469,23 +472,32 @@ class _AddSkillPageState extends State<AddSkillPage> {
                           ),
                           if (_selectedFormat ==
                               SessionFormat.masterySeries) ...[
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 12),
                             Row(
                               children: [
                                 const Text(
                                   'Jumlah Pertemuan:',
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 12.5,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.textSecondary,
                                   ),
                                 ),
-                                const SizedBox(width: 10),
+                                const SizedBox(width: 12),
                                 for (final count in [2, 3]) ...[
                                   Padding(
                                     padding: const EdgeInsets.only(right: 8),
                                     child: ChoiceChip(
-                                      label: Text('$count Pertemuan'),
+                                      label: Text(
+                                        '$count Pertemuan',
+                                        style: AppTypography.mono(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: _totalSessions == count
+                                              ? AppColors.primaryDark
+                                              : AppColors.textSecondary,
+                                        ),
+                                      ),
                                       selected: _totalSessions == count,
                                       onSelected: (_) => setState(
                                         () => _totalSessions = count,
@@ -496,17 +508,17 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               ],
                             ),
                           ],
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 20),
 
                           // 5. Deskripsi Materi
                           const _FieldLabel('Deskripsi & Materi Belajar'),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 8),
                           TextFormField(
                             controller: _descriptionController,
                             maxLines: 3,
                             decoration: const InputDecoration(
                               hintText:
-                                  'Jelaskan ringkasan materi dan praktik yang akan dibahas bersama teman belajar.',
+                                  'Jelaskan ringkasan materi dan praktik yang akan dibahas bersama teman belajar',
                               fillColor: AppColors.surface,
                             ),
                             validator: (val) {
@@ -516,7 +528,7 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 22),
+                          const SizedBox(height: 24),
 
                           // 6. Bukti Kualifikasi & Portofolio
                           Row(
@@ -526,11 +538,11 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     _FieldLabel('Bukti Kualifikasi & Portofolio'),
-                                    SizedBox(height: 2),
+                                    SizedBox(height: 4),
                                     Text(
                                       'Sertifikat, nilai mata kuliah, atau tautan portofolio',
                                       style: TextStyle(
-                                        fontSize: 11.5,
+                                        fontSize: 12,
                                         color: AppColors.textSecondary,
                                       ),
                                     ),
@@ -542,7 +554,7 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                 tooltip: 'Tambah Bukti Baru',
                                 icon: const Icon(
                                   Icons.add_circle_outline_rounded,
-                                  color: AppColors.primary,
+                                  color: AppColors.primaryDark,
                                   size: 24,
                                 ),
                               ),
@@ -558,10 +570,10 @@ class _AddSkillPageState extends State<AddSkillPage> {
                               final proof = _proofs[index];
                               return Container(
                                 margin: const EdgeInsets.only(bottom: 12),
-                                padding: const EdgeInsets.all(14),
+                                padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(20),
                                   border: Border.all(
                                     color: AppColors.dinusGreen
                                         .withValues(alpha: 0.35),
@@ -581,29 +593,26 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                             vertical: 4,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: AppColors.dinusGreen
-                                                .withValues(alpha: 0.1),
+                                            color: AppColors.dinusGreenBg,
                                             borderRadius:
-                                                BorderRadius.circular(7),
+                                                BorderRadius.circular(8),
                                           ),
                                           child: Row(
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
                                               const Icon(
                                                 Icons.verified_user_rounded,
-                                                size: 12,
-                                                color: AppColors.dinusGreen,
+                                                size: 14,
+                                                color: AppColors.dinusGreenDark,
                                               ),
                                               const SizedBox(width: 4),
                                               Text(
                                                 'Bukti #${index + 1}',
-                                                style: const TextStyle(
-                                                  fontSize: 10.5,
-                                                  fontWeight: FontWeight.w800,
-                                                  color: AppColors.dinusGreen,
-                                                  fontFeatures: [
-                                                    FontFeature.tabularFigures(),
-                                                  ],
+                                                style: AppTypography.mono(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w600,
+                                                  color:
+                                                      AppColors.dinusGreenDark,
                                                 ),
                                               ),
                                             ],
@@ -616,22 +625,22 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                             icon: const Icon(
                                               Icons.delete_outline_rounded,
                                               size: 20,
-                                              color: AppColors.danger,
+                                              color: AppColors.dangerDark,
                                             ),
                                             tooltip: 'Hapus Bukti Ini',
                                           ),
                                       ],
                                     ),
-                                    const SizedBox(height: 10),
+                                    const SizedBox(height: 12),
                                     const Text(
                                       'Nama Prestasi / Nilai Mata Kuliah',
                                       style: TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w700,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
                                         color: AppColors.textPrimary,
                                       ),
                                     ),
-                                    const SizedBox(height: 5),
+                                    const SizedBox(height: 8),
                                     TextFormField(
                                       controller: proof.titleController,
                                       decoration: const InputDecoration(
@@ -647,25 +656,25 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                         return null;
                                       },
                                     ),
-                                    const SizedBox(height: 10),
+                                    const SizedBox(height: 12),
                                     const Text(
                                       'Tautan Google Drive / Portofolio (Opsional)',
                                       style: TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w700,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
                                         color: AppColors.textPrimary,
                                       ),
                                     ),
-                                    const SizedBox(height: 5),
+                                    const SizedBox(height: 8),
                                     TextFormField(
                                       controller: proof.urlController,
                                       decoration: const InputDecoration(
                                         hintText:
-                                            'https://drive.google.com/... atau GitHub / Behance',
+                                            'Tautan Google Drive, GitHub, atau Behance',
                                         prefixIcon: Icon(
                                           Icons.link_rounded,
                                           size: 18,
-                                          color: AppColors.primary,
+                                          color: AppColors.primaryDark,
                                         ),
                                       ),
                                     ),
@@ -698,15 +707,15 @@ class _AddSkillPageState extends State<AddSkillPage> {
                                     Icon(
                                       Icons.add_rounded,
                                       size: 18,
-                                      color: AppColors.primary,
+                                      color: AppColors.primaryDark,
                                     ),
-                                    SizedBox(width: 6),
+                                    SizedBox(width: 8),
                                     Text(
                                       'Tambah Bukti Lainnya',
                                       style: TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primary,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.primaryDark,
                                       ),
                                     ),
                                   ],
@@ -718,12 +727,12 @@ class _AddSkillPageState extends State<AddSkillPage> {
                           const SizedBox(height: 24),
                           SizedBox(
                             width: double.infinity,
-                            height: 50,
+                            height: 48,
                             child: ElevatedButton.icon(
                               onPressed: _submit,
                               icon: const Icon(
                                 Icons.add_task_rounded,
-                                size: 19,
+                                size: 18,
                               ),
                               label: const Text('Simpan & Daftarkan Keahlian'),
                             ),
@@ -752,7 +761,7 @@ class _FieldLabel extends StatelessWidget {
     return Text(
       text,
       style: const TextStyle(
-        fontSize: 13.5,
+        fontSize: 14,
         fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
       ),
@@ -766,6 +775,7 @@ class _FormatOptionCard extends StatelessWidget {
   final String subtitle;
   final bool selected;
   final Color accentColor;
+  final Color borderColor;
   final Color fillColor;
   final VoidCallback onTap;
 
@@ -775,6 +785,7 @@ class _FormatOptionCard extends StatelessWidget {
     required this.subtitle,
     required this.selected,
     required this.accentColor,
+    required this.borderColor,
     required this.fillColor,
     required this.onTap,
   });
@@ -783,17 +794,17 @@ class _FormatOptionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected ? fillColor : AppColors.surface,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 68),
+          constraints: const BoxConstraints(minHeight: 72),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: selected ? accentColor : AppColors.border,
+              color: selected ? borderColor : AppColors.border,
               width: selected ? 1.6 : 1,
             ),
           ),
@@ -807,13 +818,13 @@ class _FormatOptionCard extends StatelessWidget {
                     size: 16,
                     color: selected ? accentColor : AppColors.textSecondary,
                   ),
-                  const SizedBox(width: 5),
+                  const SizedBox(width: 6),
                   Flexible(
                     child: Text(
                       title,
                       style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
                         color: selected ? accentColor : AppColors.textPrimary,
                       ),
                       maxLines: 1,
@@ -825,10 +836,9 @@ class _FormatOptionCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 subtitle,
-                style: const TextStyle(
-                  fontSize: 11,
+                style: AppTypography.mono(
+                  fontSize: 12,
                   color: AppColors.textSecondary,
-                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
               ),
             ],

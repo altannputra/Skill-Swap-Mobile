@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/token_transaction.dart';
 
 class WalletBalanceHero extends StatelessWidget {
@@ -20,11 +21,11 @@ class WalletBalanceHero extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.border),
         boxShadow: AppColors.clayShadow,
       ),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -35,8 +36,8 @@ class WalletBalanceHero extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.tokenGold.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(11),
+                  color: AppColors.tokenGoldBg,
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   Icons.toll_rounded,
@@ -44,25 +45,25 @@ class WalletBalanceHero extends StatelessWidget {
                   color: AppColors.tokenGoldDark,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               const Expanded(
                 child: Text(
                   'Saldo Token Kamu',
                   style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
               ),
               Tooltip(
-                message: 'Skor kepercayaan akun dari kehadiran dan ulasan sesi.',
+                message: 'Skor kepercayaan akun dari kehadiran dan ulasan sesi',
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppColors.dinusGreen.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(10),
+                    color: AppColors.dinusGreenBg,
+                    borderRadius: BorderRadius.circular(8),
                     border: Border.all(
                       color: AppColors.dinusGreen.withValues(alpha: 0.25),
                     ),
@@ -72,17 +73,16 @@ class WalletBalanceHero extends StatelessWidget {
                     children: [
                       const Icon(
                         Icons.verified_user_rounded,
-                        size: 13,
-                        color: AppColors.dinusGreen,
+                        size: 14,
+                        color: AppColors.dinusGreenDark,
                       ),
                       const SizedBox(width: 4),
                       Text(
                         'Kepercayaan ${summary.trustScore}',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.dinusGreen,
-                          fontFeatures: [FontFeature.tabularFigures()],
+                        style: AppTypography.mono(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.dinusGreenDark,
                         ),
                       ),
                     ],
@@ -92,7 +92,7 @@ class WalletBalanceHero extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
 
           // Main Counter
           Wrap(
@@ -108,21 +108,19 @@ class WalletBalanceHero extends StatelessWidget {
                 children: [
                   Text(
                     '${summary.availableBalance}',
-                    style: const TextStyle(
-                      fontSize: 44,
-                      fontWeight: FontWeight.w900,
+                    style: AppTypography.mono(
+                      fontSize: 40,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                       height: 1.0,
-                      letterSpacing: -1.2,
-                      fontFeatures: [FontFeature.tabularFigures()],
                     ),
                   ),
                   const SizedBox(width: 8),
                   const Text(
                     'Token Siap Pakai',
                     style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -133,7 +131,7 @@ class WalletBalanceHero extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   color: AppColors.primaryFill,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                   border: Border.all(
                     color: AppColors.primary.withValues(alpha: 0.18),
                   ),
@@ -143,17 +141,16 @@ class WalletBalanceHero extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.schedule_rounded,
-                      size: 13,
-                      color: AppColors.primary,
+                      size: 14,
+                      color: AppColors.primaryDark,
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: 4),
                     Text(
                       'Setara ${summary.availableBalance} Jam Belajar',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.primary,
-                        fontFeatures: [FontFeature.tabularFigures()],
+                      style: AppTypography.mono(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryDark,
                       ),
                     ),
                   ],
@@ -174,7 +171,7 @@ class WalletBalanceHero extends StatelessWidget {
 
           const SizedBox(height: 16),
           const Divider(height: 1, color: AppColors.border),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
 
           // Bottom Breakdown Tiles
           Row(
@@ -182,9 +179,9 @@ class WalletBalanceHero extends StatelessWidget {
               Expanded(
                 child: _BreakdownTile(
                   icon: Icons.lock_clock_rounded,
-                  accentColor: AppColors.escrowPurple,
-                  backgroundColor: AppColors.escrowPurple.withValues(alpha: 0.08),
-                  borderColor: AppColors.escrowPurple.withValues(alpha: 0.22),
+                  accentColor: AppColors.escrowPurpleDark,
+                  backgroundColor: AppColors.escrowPurpleBg,
+                  borderColor: AppColors.escrowPurple.withValues(alpha: 0.24),
                   title: 'Token Ditahan',
                   value: '${summary.escrowHoldBalance} Token',
                   subtitle: 'Untuk sesi terjadwal',
@@ -194,7 +191,7 @@ class WalletBalanceHero extends StatelessWidget {
                   },
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: _BreakdownTile(
                   icon: Icons.account_balance_wallet_rounded,
@@ -220,9 +217,9 @@ class WalletBalanceHero extends StatelessWidget {
       builder: (ctx) => Container(
         decoration: const BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         child: SafeArea(
           top: false,
           child: Column(
@@ -246,13 +243,13 @@ class WalletBalanceHero extends StatelessWidget {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: AppColors.escrowPurple.withValues(alpha: 0.12),
+                      color: AppColors.escrowPurpleBg,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
                       Icons.lock_clock_rounded,
-                      color: AppColors.escrowPurple,
-                      size: 22,
+                      color: AppColors.escrowPurpleDark,
+                      size: 20,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -261,16 +258,16 @@ class WalletBalanceHero extends StatelessWidget {
                       'Tentang Token Ditahan',
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               const Text(
-                'Saat kamu memesan sesi belajar, 1 token disimpan sementara oleh sistem agar aman untuk kedua pihak.',
+                'Saat kamu memesan sesi belajar, 1 token disimpan sementara oleh sistem agar aman untuk kedua pihak',
                 style: TextStyle(
                   fontSize: 13,
                   color: AppColors.textSecondary,
@@ -278,18 +275,20 @@ class WalletBalanceHero extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              _InfoBullet(
+              const _InfoBullet(
                 icon: Icons.check_circle_outline_rounded,
-                color: AppColors.dinusGreen,
-                text: 'Token diteruskan ke tutor setelah presensi dan ulasan selesai.',
+                color: AppColors.dinusGreenDark,
+                text:
+                    'Token diteruskan ke tutor setelah presensi dan ulasan selesai',
               ),
               const SizedBox(height: 8),
-              _InfoBullet(
+              const _InfoBullet(
                 icon: Icons.replay_rounded,
-                color: AppColors.primary,
-                text: 'Jika sesi dibatalkan atau tutor tidak merespons, 1 token kembali utuh.',
+                color: AppColors.primaryDark,
+                text:
+                    'Jika sesi dibatalkan atau tutor tidak merespons, 1 token kembali utuh',
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -353,7 +352,7 @@ class _TokenAllocationBar extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Wrap(
-          spacing: 14,
+          spacing: 16,
           runSpacing: 4,
           children: [
             _LegendDot(
@@ -387,14 +386,13 @@ class _LegendDot extends StatelessWidget {
           height: 8,
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
-        const SizedBox(width: 5),
+        const SizedBox(width: 6),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
+          style: AppTypography.mono(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
             color: AppColors.textSecondary,
-            fontFeatures: [FontFeature.tabularFigures()],
           ),
         ),
       ],
@@ -427,21 +425,21 @@ class _BreakdownTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: backgroundColor,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 62),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          constraints: const BoxConstraints(minHeight: 68),
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: borderColor),
           ),
           child: Row(
             children: [
               Icon(icon, size: 20, color: accentColor),
-              const SizedBox(width: 9),
+              const SizedBox(width: 8),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -452,8 +450,8 @@ class _BreakdownTile extends StatelessWidget {
                           child: Text(
                             title,
                             style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
                               color: accentColor,
                             ),
                             maxLines: 1,
@@ -461,29 +459,28 @@ class _BreakdownTile extends StatelessWidget {
                           ),
                         ),
                         if (onTap != null) ...[
-                          const SizedBox(width: 3),
+                          const SizedBox(width: 4),
                           Icon(
                             Icons.info_outline_rounded,
-                            size: 12,
+                            size: 14,
                             color: accentColor,
                           ),
                         ],
                       ],
                     ),
-                    const SizedBox(height: 1),
+                    const SizedBox(height: 2),
                     Text(
                       value,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
+                      style: AppTypography.mono(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
-                        fontFeatures: [FontFeature.tabularFigures()],
                       ),
                     ),
                     Text(
                       subtitle,
                       style: const TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         color: AppColors.textSecondary,
                       ),
                       maxLines: 1,
@@ -516,15 +513,15 @@ class _InfoBullet extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 17, color: color),
+        Icon(icon, size: 18, color: color),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
             text,
             style: const TextStyle(
-              fontSize: 12.5,
+              fontSize: 13,
               color: AppColors.textPrimary,
-              height: 1.4,
+              height: 1.45,
             ),
           ),
         ),

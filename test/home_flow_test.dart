@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:skill_swap/core/theme/app_theme.dart';
 import 'package:skill_swap/features/home/presentation/pages/main_navigation_shell.dart';
+import 'package:skill_swap/features/home/presentation/widgets/skill_requests_section.dart';
 
 void main() {
   setUpAll(() {
@@ -26,8 +28,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Header + Wallet Stats Strip
-    expect(find.textContaining('Halo, Altan'), findsOneWidget);
+    // Header + Wallet Stats Strip + Token Allocation Legend
+    expect(find.text('Dasbor Barter Ilmu'), findsOneWidget);
+    expect(find.text('Altan Pramana'), findsOneWidget);
     expect(find.text('Dompet Token Belajar'), findsOneWidget);
     expect(find.text('Sesi Belajar'), findsOneWidget);
     expect(find.text('Sesi Mengajar'), findsOneWidget);
@@ -49,14 +52,17 @@ void main() {
 
     // Proof of Learning progress starts at 1/3, toggling updates to 2/3
     expect(find.text('1/3'), findsOneWidget);
-    final obj = find.text('Implementasi State Management BLoC');
+    final obj = find.text('Praktik integrasi BLoC State Management');
     await tester.ensureVisible(obj);
     await tester.tap(obj);
     await tester.pumpAndSettle();
     expect(find.text('2/3'), findsOneWidget);
 
     // Category filter pill filters requests
-    final filterChip = find.text('Bahasa Asing');
+    final filterChip = find.descendant(
+      of: find.byType(SkillRequestsSection),
+      matching: find.widgetWithText(ChoiceChip, 'Bahasa Asing'),
+    );
     await tester.ensureVisible(filterChip);
     await tester.tap(filterChip);
     await tester.pumpAndSettle();
@@ -64,7 +70,12 @@ void main() {
     expect(find.textContaining('Laravel Sanctum'), findsNothing);
 
     // Reset filter & post a new request via Minta Diajari modal
-    await tester.tap(find.text('Semua'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SkillRequestsSection),
+        matching: find.widgetWithText(ChoiceChip, 'Semua'),
+      ),
+    );
     await tester.pumpAndSettle();
     final mintaBtn = find.text('Minta Diajari');
     await tester.ensureVisible(mintaBtn);
@@ -86,6 +97,16 @@ void main() {
     await tester.tap(offerBtn);
     await tester.pumpAndSettle();
     expect(find.text('Tawaran Terkirim'), findsOneWidget);
+
+    // QR Attendance modal renders real QrImageView cleanly
+    final qrBtn = find.text('Tampilkan QR & OTP Kehadiran');
+    await tester.ensureVisible(qrBtn);
+    await tester.tap(qrBtn);
+    await tester.pumpAndSettle();
+    expect(find.text('Validasi Kehadiran Sesi'), findsOneWidget);
+    expect(find.byType(QrImageView), findsOneWidget);
+    await tester.tap(find.byTooltip('Tutup'));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('MainNavigationShell adapts to NavigationRail on wide desktop viewport',

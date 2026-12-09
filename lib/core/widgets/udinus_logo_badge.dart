@@ -42,7 +42,7 @@ class UdinusLogoBadge extends StatelessWidget {
         height: size * 0.8,
         fit: BoxFit.contain,
         semanticLabel: 'Logo Universitas Dian Nuswantoro (UDINUS)',
-        errorBuilder: (_, __, ___) => Icon(
+        errorBuilder: (_, _, _) => Icon(
           Icons.school_rounded,
           size: size * 0.52,
           color: AppColors.headerNavy,

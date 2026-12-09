@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/udinus_logo_badge.dart';
 import '../../data/repositories/mock_explore_repository_impl.dart';
 import '../../domain/entities/tutor_profile.dart';
@@ -74,22 +78,42 @@ class _ExploreViewState extends State<_ExploreView> {
     }
   }
 
+  Widget _animateCard(Widget child, int index, bool reduceMotion) {
+    if (reduceMotion || index >= 6) return child;
+    final delay = Duration(milliseconds: index * 45);
+    return child
+        .animate()
+        .fadeIn(
+          delay: delay,
+          duration: const Duration(milliseconds: 300),
+          curve: AppTypography.motionCurve,
+        )
+        .slideY(
+          begin: 0.025,
+          end: 0,
+          delay: delay,
+          duration: const Duration(milliseconds: 300),
+          curve: AppTypography.motionCurve,
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     final topPadding = MediaQuery.of(context).padding.top;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Column(
         children: [
-          // 1. Dinus Navy Header (aligned with Auth, Home & Presensi)
+          // 1. Dinus Navy Header
           Container(
             width: double.infinity,
             decoration: const BoxDecoration(
               gradient: AppColors.dinusHeaderGradient,
               borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
+                bottomLeft: Radius.circular(28),
+                bottomRight: Radius.circular(28),
               ),
               boxShadow: AppColors.headerShadow,
             ),
@@ -97,14 +121,14 @@ class _ExploreViewState extends State<_ExploreView> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 960),
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(20, topPadding + 14, 20, 20),
+                  padding: EdgeInsets.fromLTRB(20, topPadding + 16, 20, 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const UdinusLogoBadge(size: 46),
+                          const UdinusLogoBadge(size: 44),
                           const SizedBox(width: 12),
                           const Expanded(
                             child: Column(
@@ -113,21 +137,19 @@ class _ExploreViewState extends State<_ExploreView> {
                                 Text(
                                   'Eksplorasi Keahlian',
                                   style: TextStyle(
-                                    fontSize: 22,
-                                    fontWeight: FontWeight.w800,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.textOnNavy,
-                                    letterSpacing: -0.5,
-                                    height: 1.1,
+                                    height: 1.15,
                                   ),
                                 ),
-                                SizedBox(height: 3),
+                                SizedBox(height: 4),
                                 Text(
                                   'Universitas Dian Nuswantoro',
                                   style: TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
                                     color: AppColors.textOnNavySecondary,
-                                    letterSpacing: 0.15,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -140,7 +162,7 @@ class _ExploreViewState extends State<_ExploreView> {
 
                       const SizedBox(height: 16),
 
-                      // Reactive Search Bar in Header
+                      // Reactive Search Bar
                       ValueListenableBuilder<TextEditingValue>(
                         valueListenable: _searchController,
                         builder: (context, value, _) {
@@ -151,25 +173,28 @@ class _ExploreViewState extends State<_ExploreView> {
                               context.read<ExploreCubit>().search(val);
                             },
                             style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
                               color: AppColors.textPrimary,
                             ),
                             decoration: InputDecoration(
-                              hintText:
-                                  'Cari materi, keahlian, atau nama tutor...',
+                              hintText: 'Cari materi, keahlian, atau nama tutor',
                               fillColor: Colors.white,
                               prefixIcon: const Icon(
                                 Icons.search_rounded,
-                                color: AppColors.primary,
-                                size: 21,
+                                color: AppColors.textSecondary,
+                                size: 20,
                               ),
                               suffixIcon: value.text.isNotEmpty
                                   ? IconButton(
                                       tooltip: 'Hapus pencarian',
+                                      constraints: const BoxConstraints(
+                                        minWidth: 44,
+                                        minHeight: 44,
+                                      ),
                                       icon: const Icon(
                                         Icons.clear_rounded,
-                                        size: 19,
+                                        size: 18,
                                         color: AppColors.textSecondary,
                                       ),
                                       onPressed: () {
@@ -191,7 +216,7 @@ class _ExploreViewState extends State<_ExploreView> {
             ),
           ),
 
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
 
           // 2. Category, Proficiency, and Sort Controls
           BlocBuilder<ExploreCubit, ExploreState>(
@@ -219,19 +244,14 @@ class _ExploreViewState extends State<_ExploreView> {
             },
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
 
           // 3. Responsive Tutor List / 2-Column Grid
           Expanded(
             child: BlocBuilder<ExploreCubit, ExploreState>(
               builder: (context, state) {
                 if (state is ExploreLoading) {
-                  return const Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.primary,
-                      strokeWidth: 2.5,
-                    ),
-                  );
+                  return const _ExploreLoadingSkeleton();
                 }
 
                 if (state is ExploreError) {
@@ -244,9 +264,9 @@ class _ExploreViewState extends State<_ExploreView> {
                           const Icon(
                             Icons.error_outline_rounded,
                             size: 40,
-                            color: AppColors.danger,
+                            color: AppColors.dangerDark,
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
                           Text(
                             'Gagal memuat katalog: ${state.message}',
                             style: const TextStyle(
@@ -255,7 +275,7 @@ class _ExploreViewState extends State<_ExploreView> {
                             ),
                             textAlign: TextAlign.center,
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 16),
                           ElevatedButton(
                             onPressed: () =>
                                 context.read<ExploreCubit>().loadTutors(),
@@ -278,16 +298,16 @@ class _ExploreViewState extends State<_ExploreView> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Container(
-                              width: 68,
-                              height: 68,
+                              width: 64,
+                              height: 64,
                               decoration: BoxDecoration(
                                 color: AppColors.surfaceVariant,
-                                shape: BoxShape.circle,
+                                borderRadius: BorderRadius.circular(16),
                                 border: Border.all(color: AppColors.border),
                               ),
                               child: const Icon(
-                                Icons.person_search_rounded,
-                                size: 32,
+                                Icons.person_search_outlined,
+                                size: 28,
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -296,17 +316,17 @@ class _ExploreViewState extends State<_ExploreView> {
                               'Tutor Tidak Ditemukan',
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.textPrimary,
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 8),
                             const Text(
-                              'Coba kata kunci lain seperti Flutter, UI/UX, atau reset filter kategori.',
+                              'Coba kata kunci lain seperti Flutter, UI/UX, atau atur ulang filter kategori',
                               style: TextStyle(
-                                fontSize: 12.5,
+                                fontSize: 13,
                                 color: AppColors.textSecondary,
-                                height: 1.4,
+                                height: 1.45,
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -315,6 +335,9 @@ class _ExploreViewState extends State<_ExploreView> {
                               onPressed: () => _resetAllFilters(context),
                               style: OutlinedButton.styleFrom(
                                 minimumSize: const Size(140, 44),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
                               ),
                               icon: const Icon(Icons.refresh_rounded, size: 18),
                               label: const Text('Reset Pencarian'),
@@ -325,50 +348,54 @@ class _ExploreViewState extends State<_ExploreView> {
                     );
                   }
 
+                  final hasActiveFilter =
+                      state.selectedCategory != SkillCategory.semua ||
+                          state.selectedProficiency != null ||
+                          state.searchQuery.isNotEmpty;
+
                   return RefreshIndicator(
                     onRefresh: () => context.read<ExploreCubit>().loadTutors(),
                     color: AppColors.primary,
+                    backgroundColor: AppColors.surface,
                     child: Center(
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 960),
                         child: Column(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.fromLTRB(20, 2, 20, 8),
+                              padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
                               child: Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    'Menampilkan ${sortedTutors.length} tutor terverifikasi',
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.textSecondary,
-                                      fontFeatures: [
-                                        FontFeature.tabularFigures(),
-                                      ],
+                                  Expanded(
+                                    child: Text(
+                                      'Menampilkan ${sortedTutors.length} tutor terverifikasi',
+                                      style: AppTypography.mono(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
-                                  if (state.selectedCategory !=
-                                          SkillCategory.semua ||
-                                      state.selectedProficiency != null ||
-                                      state.searchQuery.isNotEmpty)
-                                    InkWell(
-                                      onTap: () => _resetAllFilters(context),
-                                      borderRadius: BorderRadius.circular(8),
-                                      child: const Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 6,
-                                          vertical: 4,
+                                  if (hasActiveFilter)
+                                    TextButton(
+                                      onPressed: () =>
+                                          _resetAllFilters(context),
+                                      style: TextButton.styleFrom(
+                                        minimumSize: const Size(48, 44),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
                                         ),
-                                        child: Text(
-                                          'Reset Filter',
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.primary,
-                                          ),
+                                      ),
+                                      child: const Text(
+                                        'Reset Filter',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.primaryDark,
                                         ),
                                       ),
                                     ),
@@ -388,12 +415,16 @@ class _ExploreViewState extends State<_ExploreView> {
                                         28,
                                       ),
                                       itemCount: sortedTutors.length,
-                                      separatorBuilder: (_, __) =>
-                                          const SizedBox(height: 14),
+                                      separatorBuilder: (_, _) =>
+                                          const SizedBox(height: 16),
                                       itemBuilder: (context, index) =>
-                                          _buildTutorCard(
-                                        context,
-                                        sortedTutors[index],
+                                          _animateCard(
+                                        _buildTutorCard(
+                                          context,
+                                          sortedTutors[index],
+                                        ),
+                                        index,
+                                        reduceMotion,
                                       ),
                                     );
                                   }
@@ -408,7 +439,7 @@ class _ExploreViewState extends State<_ExploreView> {
                                       28,
                                     ),
                                     itemCount: rowCount,
-                                    separatorBuilder: (_, __) =>
+                                    separatorBuilder: (_, _) =>
                                         const SizedBox(height: 16),
                                     itemBuilder: (context, rowIdx) {
                                       final left = rowIdx * 2;
@@ -418,17 +449,25 @@ class _ExploreViewState extends State<_ExploreView> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Expanded(
-                                            child: _buildTutorCard(
-                                              context,
-                                              sortedTutors[left],
+                                            child: _animateCard(
+                                              _buildTutorCard(
+                                                context,
+                                                sortedTutors[left],
+                                              ),
+                                              left,
+                                              reduceMotion,
                                             ),
                                           ),
                                           const SizedBox(width: 16),
                                           Expanded(
                                             child: right < sortedTutors.length
-                                                ? _buildTutorCard(
-                                                    context,
-                                                    sortedTutors[right],
+                                                ? _animateCard(
+                                                    _buildTutorCard(
+                                                      context,
+                                                      sortedTutors[right],
+                                                    ),
+                                                    right,
+                                                    reduceMotion,
                                                   )
                                                 : const SizedBox.shrink(),
                                           ),
@@ -465,6 +504,57 @@ class _ExploreViewState extends State<_ExploreView> {
           ),
         );
       },
+    );
+  }
+}
+
+class _ExploreLoadingSkeleton extends StatelessWidget {
+  const _ExploreLoadingSkeleton();
+
+  static const _placeholder = TutorProfile(
+    id: 'sk_t1',
+    name: 'Memuat Nama Tutor',
+    nim: 'A11.2022.00000',
+    faculty: 'Ilmu Komputer',
+    major: 'Teknik Informatika',
+    campus: 'UDINUS Semarang',
+    bio: 'Memuat ringkasan pengalaman belajar mengajar mahasiswa UDINUS.',
+    rating: 4.9,
+    reviewCount: 12,
+    totalSessions: 18,
+    trustScore: 100,
+    isVerified: true,
+    skills: [
+      TutorSkill(
+        id: 'sk_s1',
+        title: 'Memuat Topik Keahlian Mahasiswa',
+        category: SkillCategory.teknologi,
+        proficiency: SkillProficiency.advanced,
+        description: 'Deskripsi materi belajar',
+      ),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeletonizer(
+      enabled: true,
+      effect: AppTheme.skeletonEffect,
+      containersColor: AppColors.surface,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              TutorCard(tutor: _placeholder, onTap: () {}),
+              const SizedBox(height: 16),
+              TutorCard(tutor: _placeholder, onTap: () {}),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

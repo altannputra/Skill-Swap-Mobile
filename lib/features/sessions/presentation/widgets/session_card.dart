@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../../domain/entities/session_entity.dart';
 
+/// Session Ticket Card for Presensi & Sesi Belajar.
+/// Follows 4px spacing grid, >=12px readable type, WCAG AA contrast,
+/// JetBrains Mono codes/NIM/timestamps, and >=44dp touch targets.
 class SessionCard extends StatelessWidget {
   final SessionEntity session;
   final ValueChanged<int>? onToggleObjective;
@@ -50,7 +54,7 @@ class SessionCard extends StatelessWidget {
     ];
     final hour = dt.hour.toString().padLeft(2, '0');
     final min = dt.minute.toString().padLeft(2, '0');
-    return '${dt.day} ${months[dt.month - 1]} ${dt.year} • $hour:$min WIB';
+    return '${dt.day} ${months[dt.month - 1]} ${dt.year} · $hour:$min WIB';
   }
 
   int get _currentStepIndex {
@@ -67,6 +71,23 @@ class SessionCard extends StatelessWidget {
     }
   }
 
+  String get _statusLabel {
+    switch (session.status) {
+      case SessionStatusType.inProgress:
+        return 'Sesi Berlangsung';
+      case SessionStatusType.confirmed:
+        return 'Terkonfirmasi';
+      case SessionStatusType.requested:
+        return 'Menunggu Respon';
+      case SessionStatusType.awaitingReview:
+        return 'Menunggu Ulasan';
+      case SessionStatusType.completed:
+        return 'Selesai';
+      case SessionStatusType.disputed:
+        return 'Batal';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final totalObj = session.learningObjectives.length;
@@ -75,47 +96,45 @@ class SessionCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.border, width: 1.2),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border, width: 1),
         boxShadow: AppColors.clayShadow,
       ),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. Top Row: Category & Status Badge
+          // 1. Top Row: Quiet Category Tag & Status Badge
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Flexible(
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
+                    horizontal: 8,
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryFill,
+                    color: AppColors.surfaceVariant,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.25),
-                    ),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         session.category.icon,
-                        size: 13,
-                        color: AppColors.primaryDark,
+                        size: 16,
+                        color: AppColors.textSecondary,
                       ),
-                      const SizedBox(width: 5),
+                      const SizedBox(width: 6),
                       Flexible(
                         child: Text(
                           session.category.label,
                           style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primaryDark,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.textSecondary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -127,49 +146,37 @@ class SessionCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               StatusBadge(
-                label: session.status == SessionStatusType.inProgress
-                    ? 'Sesi Berlangsung'
-                    : session.status == SessionStatusType.confirmed
-                        ? 'Terkonfirmasi'
-                        : session.status == SessionStatusType.requested
-                            ? 'Menunggu Respon'
-                            : session.status == SessionStatusType.awaitingReview
-                                ? 'Menunggu Ulasan'
-                                : session.status == SessionStatusType.completed
-                                    ? 'Selesai'
-                                    : 'Batal',
+                label: _statusLabel,
                 type: session.status,
                 isSmall: true,
               ),
             ],
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
 
-          // 2. Booking Code & Format Tag
+          // 2. Booking Code & Session Format
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 session.bookingCode,
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
+                style: AppTypography.mono(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.textSecondary,
-                  letterSpacing: 0.3,
-                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 8,
-                  vertical: 3,
+                  vertical: 4,
                 ),
                 decoration: BoxDecoration(
                   color: session.isMultiSession
-                      ? AppColors.tokenGold.withValues(alpha: 0.14)
+                      ? AppColors.tokenGoldBg
                       : AppColors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(7),
+                  borderRadius: BorderRadius.circular(8),
                   border: Border.all(
                     color: session.isMultiSession
                         ? AppColors.tokenGold.withValues(alpha: 0.35)
@@ -179,8 +186,8 @@ class SessionCard extends StatelessWidget {
                 child: Text(
                   session.formatLabel,
                   style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
                     color: session.isMultiSession
                         ? AppColors.tokenGoldDark
                         : AppColors.textSecondary,
@@ -189,19 +196,21 @@ class SessionCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 4),
+
+          const SizedBox(height: 8),
 
           // 3. Skill Title
           Text(
             session.skillTitle,
             style: const TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
-              letterSpacing: -0.3,
+              height: 1.35,
             ),
           ),
-          const SizedBox(height: 10),
+
+          const SizedBox(height: 12),
 
           // 4. Partner Profile Row
           Row(
@@ -210,11 +219,9 @@ class SessionCard extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryFill,
+                  color: AppColors.surfaceVariant,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.primaryLight.withValues(alpha: 0.45),
-                  ),
+                  border: Border.all(color: AppColors.border),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: SvgPicture.network(
@@ -227,14 +234,14 @@ class SessionCard extends StatelessWidget {
                           : 'M',
                       style: const TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.headerNavy,
                       ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,31 +252,31 @@ class SessionCard extends StatelessWidget {
                           child: Text(
                             _partnerDisplayName,
                             style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
+                            horizontal: 8,
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
                             color: session.userRole == SessionRole.learner
                                 ? AppColors.primaryFill
-                                : AppColors.tokenGold.withValues(alpha: 0.14),
+                                : AppColors.tokenGoldBg,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             _partnerRoleLabel,
                             style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
                               color: session.userRole == SessionRole.learner
                                   ? AppColors.primaryDark
                                   : AppColors.tokenGoldDark,
@@ -278,14 +285,12 @@ class SessionCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 4),
                     Text(
-                      'NIM: $_partnerDisplayNim',
-                      style: const TextStyle(
-                        fontSize: 11.5,
+                      'NIM $_partnerDisplayNim',
+                      style: AppTypography.mono(
+                        fontSize: 12,
                         color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w500,
-                        fontFeatures: [FontFeature.tabularFigures()],
                       ),
                     ),
                   ],
@@ -294,19 +299,19 @@ class SessionCard extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
 
-          // Slim 3-Step Visual Timeline (Dipesan -> Berlangsung -> Selesai)
+          // 5. 3-Step Visual Timeline (Dipesan · Berlangsung · Selesai)
           _SessionMiniTimeline(currentStep: _currentStepIndex),
 
           const SizedBox(height: 12),
 
-          // 5. Schedule Time & Campus Meeting Spot
+          // 6. Schedule Time & Campus Meeting Spot
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: AppColors.surfaceVariant,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.border),
             ),
             child: Column(
@@ -314,20 +319,22 @@ class SessionCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(
-                      Icons.schedule_rounded,
-                      size: 15,
-                      color: AppColors.primary,
+                    const SizedBox(
+                      width: 24,
+                      child: Icon(
+                        Icons.schedule_outlined,
+                        size: 16,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         _formatDateTime(session.scheduledAt),
-                        style: const TextStyle(
+                        style: AppTypography.mono(
                           fontSize: 12,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.textPrimary,
-                          fontFeatures: [FontFeature.tabularFigures()],
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -336,8 +343,8 @@ class SessionCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 2.5,
+                        horizontal: 8,
+                        vertical: 4,
                       ),
                       decoration: BoxDecoration(
                         color: AppColors.primaryFill,
@@ -345,11 +352,11 @@ class SessionCard extends StatelessWidget {
                       ),
                       child: Text(
                         session.isMultiSession
-                            ? 'Sesi ${session.currentSessionNumber}/${session.maxSessions} • 60m'
+                            ? 'Sesi ${session.currentSessionNumber}/${session.maxSessions} · 60m'
                             : '60 Menit',
                         style: const TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.primaryDark,
                         ),
                       ),
@@ -360,20 +367,23 @@ class SessionCard extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(
-                      Icons.location_on_rounded,
-                      size: 15,
-                      color: AppColors.dinusCoral,
+                    const SizedBox(
+                      width: 24,
+                      child: Icon(
+                        Icons.location_on_outlined,
+                        size: 16,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '${session.meetingSpot} • ${session.locationNotes}',
+                        '${session.meetingSpot} · ${session.locationNotes}',
                         style: const TextStyle(
                           fontSize: 12,
                           color: AppColors.textSecondary,
-                          fontWeight: FontWeight.w500,
-                          height: 1.35,
+                          fontWeight: FontWeight.w400,
+                          height: 1.4,
                         ),
                       ),
                     ),
@@ -383,9 +393,9 @@ class SessionCard extends StatelessWidget {
             ),
           ),
 
-          // 6. Learning Objectives Checklist (Student-friendly wording)
+          // 7. Learning Objectives Checklist (Proof of Learning)
           if (session.learningObjectives.isNotEmpty) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -393,15 +403,15 @@ class SessionCard extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.fact_check_outlined,
-                      size: 15,
+                      size: 16,
                       color: AppColors.primary,
                     ),
-                    SizedBox(width: 6),
+                    SizedBox(width: 8),
                     Text(
                       'Target Capaian Belajar',
                       style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -409,37 +419,41 @@ class SessionCard extends StatelessWidget {
                 ),
                 Text(
                   '$doneObj/$totalObj Target',
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.dinusGreen,
-                    fontFeatures: [FontFeature.tabularFigures()],
+                  style: AppTypography.mono(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.dinusGreenDark,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 3),
+            const SizedBox(height: 4),
             Text(
               session.userRole == SessionRole.tutor
                   ? (session.status == SessionStatusType.inProgress
-                      ? 'Sebagai Tutor, centang materi yang sudah dikuasai mahasiswa.'
-                      : 'Daftar target materi pada pertemuan ini.')
-                  : 'Target materi dicentang oleh Tutor saat sesi tatap muka.',
+                      ? 'Sebagai Tutor, centang materi yang sudah dikuasai mahasiswa'
+                      : 'Daftar target materi pada pertemuan ini')
+                  : 'Target materi dicentang oleh Tutor saat sesi berlangsung',
               style: const TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: AppColors.textSecondary,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w400,
               ),
             ),
             const SizedBox(height: 8),
             ClipRRect(
-              borderRadius: BorderRadius.circular(99),
-              child: LinearProgressIndicator(
-                value: session.progressPercentage,
-                minHeight: 5,
-                backgroundColor: AppColors.border,
-                valueColor: const AlwaysStoppedAnimation<Color>(
-                  AppColors.dinusGreen,
+              borderRadius: BorderRadius.circular(4),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween<double>(begin: 0, end: session.progressPercentage),
+                duration: const Duration(milliseconds: 280),
+                curve: AppTypography.motionCurve,
+                builder: (_, value, _) => LinearProgressIndicator(
+                  value: value,
+                  minHeight: 6,
+                  backgroundColor: AppColors.border,
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                    AppColors.dinusGreen,
+                  ),
                 ),
               ),
             ),
@@ -457,19 +471,20 @@ class SessionCard extends StatelessWidget {
                         onToggleObjective!(idx);
                       }
                     : null,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(8),
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  constraints: const BoxConstraints(minHeight: 40),
+                  duration: const Duration(milliseconds: 160),
+                  curve: AppTypography.motionCurve,
+                  constraints: const BoxConstraints(minHeight: 44),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 8,
-                    vertical: 6,
+                    vertical: 8,
                   ),
                   decoration: BoxDecoration(
                     color: isDone
-                        ? AppColors.dinusGreen.withValues(alpha: 0.07)
+                        ? AppColors.dinusGreenBg.withValues(alpha: 0.55)
                         : Colors.transparent,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     children: [
@@ -479,7 +494,7 @@ class SessionCard extends StatelessWidget {
                             : Icons.radio_button_unchecked_rounded,
                         size: 18,
                         color: isDone
-                            ? AppColors.dinusGreen
+                            ? AppColors.dinusGreenDark
                             : canToggle
                                 ? AppColors.primary
                                 : AppColors.textSecondary,
@@ -489,37 +504,37 @@ class SessionCard extends StatelessWidget {
                         child: Text(
                           session.learningObjectives[idx],
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: isDone
                                 ? AppColors.textPrimary
                                 : AppColors.textSecondary,
                             fontWeight:
-                                isDone ? FontWeight.w600 : FontWeight.w500,
+                                isDone ? FontWeight.w500 : FontWeight.w400,
                             decoration:
                                 isDone ? TextDecoration.lineThrough : null,
                           ),
                         ),
                       ),
                       if (!canToggle) ...[
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
+                            horizontal: 8,
+                            vertical: 4,
                           ),
                           decoration: BoxDecoration(
                             color: isDone
-                                ? AppColors.dinusGreen.withValues(alpha: 0.12)
+                                ? AppColors.dinusGreenBg
                                 : AppColors.surfaceVariant,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             isDone ? 'Selesai' : 'Belum',
                             style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
                               color: isDone
-                                  ? AppColors.dinusGreen
+                                  ? AppColors.dinusGreenDark
                                   : AppColors.textSecondary,
                             ),
                           ),
@@ -532,11 +547,11 @@ class SessionCard extends StatelessWidget {
             }),
           ],
 
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           const Divider(height: 1, color: AppColors.border),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
 
-          // 7. Dynamic Action Buttons
+          // 8. Dynamic Action Buttons
           if (session.status == SessionStatusType.requested) ...[
             if (session.userRole == SessionRole.tutor) ...[
               Row(
@@ -549,23 +564,23 @@ class SessionCard extends StatelessWidget {
                       },
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size(0, 44),
-                        foregroundColor: AppColors.danger,
+                        foregroundColor: AppColors.dangerDark,
                         side: const BorderSide(color: AppColors.danger),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      icon: const Icon(Icons.close_rounded, size: 17),
+                      icon: const Icon(Icons.close_rounded, size: 18),
                       label: const Text(
                         'Tolak',
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   Expanded(
                     flex: 2,
                     child: ElevatedButton.icon(
@@ -574,7 +589,7 @@ class SessionCard extends StatelessWidget {
                         onConfirmSession?.call();
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.dinusGreen,
+                        backgroundColor: AppColors.primary,
                         minimumSize: const Size(0, 44),
                       ),
                       icon: const Icon(Icons.check_rounded, size: 18),
@@ -585,7 +600,7 @@ class SessionCard extends StatelessWidget {
               ),
             ] else ...[
               Container(
-                padding: const EdgeInsets.all(11),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceVariant,
                   borderRadius: BorderRadius.circular(12),
@@ -601,11 +616,11 @@ class SessionCard extends StatelessWidget {
                     SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Menunggu respon tutor (maksimal 24 jam). 1 Token Anda tetap aman ditahan.',
+                        'Menunggu respon tutor (maksimal 24 jam). 1 Token tetap aman ditahan',
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           color: AppColors.textSecondary,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
@@ -620,15 +635,13 @@ class SessionCard extends StatelessWidget {
                 onValidateAttendance?.call();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: session.userRole == SessionRole.learner
-                    ? AppColors.primary
-                    : AppColors.dinusGreen,
+                backgroundColor: AppColors.primary,
               ),
               icon: Icon(
                 session.userRole == SessionRole.learner
                     ? Icons.qr_code_2_rounded
-                    : Icons.verified_rounded,
-                size: 19,
+                    : Icons.verified_outlined,
+                size: 18,
               ),
               label: Text(
                 session.userRole == SessionRole.learner
@@ -643,20 +656,20 @@ class SessionCard extends StatelessWidget {
                 onSubmitReview?.call();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.tokenGoldDark,
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
               ),
-              icon: const Icon(Icons.stars_rounded, size: 19),
+              icon: const Icon(Icons.star_outline_rounded, size: 18),
               label: const Text('Beri Ulasan & Cairkan 1 Token'),
             ),
           ] else if (session.status == SessionStatusType.completed) ...[
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
-                color: AppColors.dinusGreen.withValues(alpha: 0.1),
+                color: AppColors.dinusGreenBg,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: AppColors.dinusGreen.withValues(alpha: 0.3),
+                  color: AppColors.dinusGreen.withValues(alpha: 0.30),
                 ),
               ),
               child: Row(
@@ -667,15 +680,15 @@ class SessionCard extends StatelessWidget {
                       Icon(
                         Icons.check_circle_rounded,
                         size: 16,
-                        color: AppColors.dinusGreen,
+                        color: AppColors.dinusGreenDark,
                       ),
-                      SizedBox(width: 6),
+                      SizedBox(width: 8),
                       Text(
                         '1 Token Telah Cair ke Tutor',
                         style: TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.dinusGreen,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.dinusGreenDark,
                         ),
                       ),
                     ],
@@ -685,17 +698,16 @@ class SessionCard extends StatelessWidget {
                       children: [
                         const Icon(
                           Icons.star_rounded,
-                          size: 15,
+                          size: 16,
                           color: AppColors.tokenGoldDark,
                         ),
-                        const SizedBox(width: 3),
+                        const SizedBox(width: 4),
                         Text(
                           session.rating!.toStringAsFixed(1),
-                          style: const TextStyle(
+                          style: AppTypography.mono(
                             fontSize: 12,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
-                            fontFeatures: [FontFeature.tabularFigures()],
                           ),
                         ),
                       ],
@@ -707,12 +719,12 @@ class SessionCard extends StatelessWidget {
             if (session.hasNextSession) ...[
               const SizedBox(height: 12),
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: AppColors.primaryFill,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: AppColors.primaryLight.withValues(alpha: 0.4),
+                    color: AppColors.primary.withValues(alpha: 0.22),
                   ),
                 ),
                 child: Column(
@@ -721,34 +733,34 @@ class SessionCard extends StatelessWidget {
                     Row(
                       children: [
                         const Icon(
-                          Icons.auto_stories_rounded,
-                          size: 15,
-                          color: AppColors.primary,
+                          Icons.auto_stories_outlined,
+                          size: 16,
+                          color: AppColors.primaryDark,
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             session.userRole == SessionRole.learner
                                 ? 'Pertemuan ${session.currentSessionNumber} dari ${session.maxSessions} Selesai'
                                 : 'Seri Belajar (${session.currentSessionNumber}/${session.maxSessions} Selesai)',
                             style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.primaryDark,
                             ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 4),
                     Text(
                       session.userRole == SessionRole.learner
                           ? 'Ingin lanjut ke ${session.nextSessionBadge}? Token hanya ditahan 1 per pertemuan dan Anda bebas berhenti tanpa penalti.'
                           : 'Menunggu $_partnerDisplayName menentukan jadwal untuk ${session.nextSessionBadge}.',
                       style: const TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 12,
                         color: AppColors.textSecondary,
-                        height: 1.35,
+                        height: 1.4,
                       ),
                     ),
                     if (session.userRole == SessionRole.learner) ...[
@@ -761,7 +773,7 @@ class SessionCard extends StatelessWidget {
                         style: ElevatedButton.styleFrom(
                           minimumSize: const Size(double.infinity, 44),
                         ),
-                        icon: const Icon(Icons.event_available_rounded, size: 17),
+                        icon: const Icon(Icons.event_available_rounded, size: 18),
                         label: Text('Jadwalkan ${session.nextSessionBadge}'),
                       ),
                     ],
@@ -792,7 +804,7 @@ class _SessionMiniTimeline extends StatelessWidget {
           return Expanded(
             child: Container(
               height: 2,
-              margin: const EdgeInsets.symmetric(horizontal: 4),
+              margin: const EdgeInsets.symmetric(horizontal: 8),
               color: active ? AppColors.dinusGreen : AppColors.border,
             ),
           );
@@ -814,12 +826,12 @@ class _SessionMiniTimeline extends StatelessWidget {
               height: 8,
               decoration: BoxDecoration(color: color, shape: BoxShape.circle),
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: 6),
             Text(
               labels[step],
               style: TextStyle(
-                fontSize: 10.5,
-                fontWeight: current || done ? FontWeight.w700 : FontWeight.w500,
+                fontSize: 12,
+                fontWeight: current || done ? FontWeight.w600 : FontWeight.w400,
                 color: current || done
                     ? AppColors.textPrimary
                     : AppColors.textSecondary,

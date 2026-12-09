@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../home/domain/entities/active_session.dart';
 import '../../data/repositories/mock_explore_repository_impl.dart';
 import '../../domain/entities/booking_request.dart';
@@ -97,6 +98,43 @@ class _BookingViewState extends State<_BookingView> {
     }
   }
 
+  void _showErrorSnack(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(
+                Icons.error_outline_rounded,
+                color: AppColors.dangerDark,
+                size: 20,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  message,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: AppColors.surface,
+          behavior: SnackBarBehavior.floating,
+          elevation: 4,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: AppColors.border),
+          ),
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        ),
+      );
+  }
+
   void _submit() {
     final scheduledDateTime = DateTime(
       _selectedDate.year,
@@ -112,18 +150,7 @@ class _BookingViewState extends State<_BookingView> {
         .toList();
 
     if (cleanObjectives.isEmpty) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: const Text('Tuliskan minimal 1 target belajar.'),
-            backgroundColor: AppColors.danger,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        );
+      _showErrorSnack('Tuliskan minimal 1 target belajar');
       return;
     }
 
@@ -161,23 +188,23 @@ class _BookingViewState extends State<_BookingView> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
           side: const BorderSide(color: AppColors.border),
         ),
         title: const Row(
           children: [
             Icon(
               Icons.check_circle_rounded,
-              color: AppColors.dinusGreen,
-              size: 24,
+              color: AppColors.dinusGreenDark,
+              size: 20,
             ),
             SizedBox(width: 8),
             Expanded(
               child: Text(
                 'Pemesanan Berhasil',
                 style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -195,16 +222,18 @@ class _BookingViewState extends State<_BookingView> {
               style: const TextStyle(
                 fontSize: 13,
                 color: AppColors.textSecondary,
-                height: 1.4,
+                height: 1.45,
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.surfaceVariant,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.border),
+                color: AppColors.escrowPurpleBg,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: AppColors.escrowPurple.withValues(alpha: 0.25),
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,19 +241,19 @@ class _BookingViewState extends State<_BookingView> {
                   Row(
                     children: [
                       const Icon(
-                        Icons.lock_clock_rounded,
-                        size: 15,
-                        color: AppColors.escrowPurple,
+                        Icons.lock_outline_rounded,
+                        size: 16,
+                        color: AppColors.escrowPurpleDark,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       Text(
                         widget.selectedSkill.isMultiSession
                             ? '1 Token Ditahan untuk Sesi 1'
                             : '1 Token Aman Ditahan',
                         style: const TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.escrowPurple,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.escrowPurpleDark,
                         ),
                       ),
                     ],
@@ -237,7 +266,7 @@ class _BookingViewState extends State<_BookingView> {
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
-                      height: 1.35,
+                      height: 1.4,
                     ),
                   ),
                 ],
@@ -253,7 +282,7 @@ class _BookingViewState extends State<_BookingView> {
               Navigator.of(context).pop();
             },
             style: ElevatedButton.styleFrom(
-              minimumSize: const Size(double.infinity, 46),
+              minimumSize: const Size(double.infinity, 48),
             ),
             child: const Text('Selesai'),
           ),
@@ -266,7 +295,7 @@ class _BookingViewState extends State<_BookingView> {
   Widget build(BuildContext context) {
     final topPadding = MediaQuery.of(context).padding.top;
     final formattedDate =
-        '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}';
+        '${_selectedDate.day.toString().padLeft(2, '0')}/${_selectedDate.month.toString().padLeft(2, '0')}/${_selectedDate.year}';
     final formattedTime =
         '${_selectedTime.hour.toString().padLeft(2, '0')}:${_selectedTime.minute.toString().padLeft(2, '0')} WIB';
 
@@ -276,18 +305,7 @@ class _BookingViewState extends State<_BookingView> {
           _showSuccessDialog(state.session);
         }
         if (state is BookingError) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: AppColors.danger,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            );
+          _showErrorSnack(state.message);
         }
       },
       child: Scaffold(
@@ -300,8 +318,8 @@ class _BookingViewState extends State<_BookingView> {
               decoration: const BoxDecoration(
                 gradient: AppColors.dinusHeaderGradient,
                 borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(30),
-                  bottomRight: Radius.circular(30),
+                  bottomLeft: Radius.circular(28),
+                  bottomRight: Radius.circular(28),
                 ),
                 boxShadow: AppColors.headerShadow,
               ),
@@ -321,11 +339,11 @@ class _BookingViewState extends State<_BookingView> {
                           ),
                           style: IconButton.styleFrom(
                             backgroundColor:
-                                Colors.white.withValues(alpha: 0.14),
+                                Colors.white.withValues(alpha: 0.12),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                               side: BorderSide(
-                                color: Colors.white.withValues(alpha: 0.2),
+                                color: Colors.white.withValues(alpha: 0.18),
                               ),
                             ),
                           ),
@@ -335,7 +353,7 @@ class _BookingViewState extends State<_BookingView> {
                             size: 20,
                           ),
                         ),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -346,17 +364,16 @@ class _BookingViewState extends State<_BookingView> {
                                     : 'Formulir Pemesanan Sesi',
                                 style: const TextStyle(
                                   fontSize: 18,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.textOnNavy,
-                                  letterSpacing: -0.3,
                                 ),
                               ),
-                              const SizedBox(height: 2),
+                              const SizedBox(height: 4),
                               const Text(
-                                'Universitas Dian Nuswantoro • 1 Token = 1 Jam',
+                                'Universitas Dian Nuswantoro · 1 Token = 1 Jam',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  fontWeight: FontWeight.w500,
+                                  fontWeight: FontWeight.w400,
                                   color: AppColors.textOnNavySecondary,
                                 ),
                               ),
@@ -376,16 +393,16 @@ class _BookingViewState extends State<_BookingView> {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 720),
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // Summary Card
                         Container(
-                          padding: const EdgeInsets.all(14),
+                          padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: AppColors.border),
                             boxShadow: AppColors.clayShadow,
                           ),
@@ -395,13 +412,14 @@ class _BookingViewState extends State<_BookingView> {
                                 width: 44,
                                 height: 44,
                                 decoration: BoxDecoration(
-                                  color: AppColors.primaryFill,
-                                  borderRadius: BorderRadius.circular(13),
+                                  color: AppColors.surfaceVariant,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: AppColors.border),
                                 ),
                                 child: const Icon(
-                                  Icons.school_rounded,
-                                  size: 21,
-                                  color: AppColors.primary,
+                                  Icons.school_outlined,
+                                  size: 20,
+                                  color: AppColors.headerNavy,
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -416,24 +434,23 @@ class _BookingViewState extends State<_BookingView> {
                                             widget.selectedSkill.title,
                                             style: const TextStyle(
                                               fontSize: 14,
-                                              fontWeight: FontWeight.w800,
+                                              fontWeight: FontWeight.w600,
                                               color: AppColors.textPrimary,
                                             ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
-                                        const SizedBox(width: 6),
+                                        const SizedBox(width: 8),
                                         Container(
                                           padding: const EdgeInsets.symmetric(
-                                            horizontal: 7,
-                                            vertical: 3,
+                                            horizontal: 8,
+                                            vertical: 4,
                                           ),
                                           decoration: BoxDecoration(
                                             color: widget
                                                     .selectedSkill.isMultiSession
-                                                ? AppColors.tokenGold
-                                                    .withValues(alpha: 0.14)
+                                                ? AppColors.tokenGoldBg
                                                 : AppColors.surfaceVariant,
                                             borderRadius:
                                                 BorderRadius.circular(6),
@@ -449,8 +466,8 @@ class _BookingViewState extends State<_BookingView> {
                                             widget.selectedSkill
                                                 .formatShortLabel,
                                             style: TextStyle(
-                                              fontSize: 10.5,
-                                              fontWeight: FontWeight.w700,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
                                               color: widget.selectedSkill
                                                       .isMultiSession
                                                   ? AppColors.tokenGoldDark
@@ -460,13 +477,26 @@ class _BookingViewState extends State<_BookingView> {
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      'Tutor: ${widget.tutor.name} (${widget.tutor.nim})',
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        color: AppColors.textSecondary,
-                                        fontWeight: FontWeight.w500,
+                                    const SizedBox(height: 4),
+                                    Text.rich(
+                                      TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: 'Tutor: ${widget.tutor.name} ',
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                              color: AppColors.textSecondary,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: '(${widget.tutor.nim})',
+                                            style: AppTypography.mono(
+                                              fontSize: 12,
+                                              color: AppColors.textSecondary,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
@@ -484,8 +514,8 @@ class _BookingViewState extends State<_BookingView> {
                         const Text(
                           'Mode Pertemuan',
                           style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -494,14 +524,14 @@ class _BookingViewState extends State<_BookingView> {
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
                             color: AppColors.surfaceVariant,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: AppColors.border),
                           ),
                           child: Row(
                             children: [
                               _ModeOptionPill(
                                 label: 'Tatap Muka di Kampus',
-                                icon: Icons.place_rounded,
+                                icon: Icons.place_outlined,
                                 active: _meetingMode == MeetingMode.offline,
                                 onTap: () {
                                   HapticFeedback.selectionClick();
@@ -513,7 +543,7 @@ class _BookingViewState extends State<_BookingView> {
                               const SizedBox(width: 4),
                               _ModeOptionPill(
                                 label: 'Online Meet',
-                                icon: Icons.videocam_rounded,
+                                icon: Icons.videocam_outlined,
                                 active: _meetingMode == MeetingMode.online,
                                 onTap: () {
                                   HapticFeedback.selectionClick();
@@ -543,8 +573,8 @@ class _BookingViewState extends State<_BookingView> {
                         const Text(
                           'Jadwal Pertemuan (60 Menit)',
                           style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -554,37 +584,34 @@ class _BookingViewState extends State<_BookingView> {
                             Expanded(
                               child: InkWell(
                                 onTap: _pickDate,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                                 child: Container(
                                   constraints:
                                       const BoxConstraints(minHeight: 48),
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
+                                    horizontal: 12,
                                     vertical: 12,
                                   ),
                                   decoration: BoxDecoration(
                                     color: AppColors.surface,
-                                    borderRadius: BorderRadius.circular(14),
+                                    borderRadius: BorderRadius.circular(12),
                                     border: Border.all(color: AppColors.border),
                                   ),
                                   child: Row(
                                     children: [
                                       const Icon(
-                                        Icons.calendar_today_rounded,
-                                        size: 17,
+                                        Icons.calendar_today_outlined,
+                                        size: 16,
                                         color: AppColors.primary,
                                       ),
                                       const SizedBox(width: 8),
                                       Expanded(
                                         child: Text(
                                           formattedDate,
-                                          style: const TextStyle(
+                                          style: AppTypography.mono(
                                             fontSize: 13,
-                                            fontWeight: FontWeight.w700,
+                                            fontWeight: FontWeight.w500,
                                             color: AppColors.textPrimary,
-                                            fontFeatures: [
-                                              FontFeature.tabularFigures(),
-                                            ],
                                           ),
                                         ),
                                       ),
@@ -593,41 +620,38 @@ class _BookingViewState extends State<_BookingView> {
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 12),
                             Expanded(
                               child: InkWell(
                                 onTap: _pickTime,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                                 child: Container(
                                   constraints:
                                       const BoxConstraints(minHeight: 48),
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
+                                    horizontal: 12,
                                     vertical: 12,
                                   ),
                                   decoration: BoxDecoration(
                                     color: AppColors.surface,
-                                    borderRadius: BorderRadius.circular(14),
+                                    borderRadius: BorderRadius.circular(12),
                                     border: Border.all(color: AppColors.border),
                                   ),
                                   child: Row(
                                     children: [
                                       const Icon(
                                         Icons.access_time_rounded,
-                                        size: 17,
+                                        size: 16,
                                         color: AppColors.primary,
                                       ),
                                       const SizedBox(width: 8),
                                       Expanded(
                                         child: Text(
                                           formattedTime,
-                                          style: const TextStyle(
+                                          style: AppTypography.mono(
                                             fontSize: 13,
-                                            fontWeight: FontWeight.w700,
+                                            fontWeight: FontWeight.w500,
                                             color: AppColors.textPrimary,
-                                            fontFeatures: [
-                                              FontFeature.tabularFigures(),
-                                            ],
                                           ),
                                         ),
                                       ),
@@ -639,7 +663,7 @@ class _BookingViewState extends State<_BookingView> {
                           ],
                         ),
 
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 24),
 
                         LearningObjectivesInput(
                           objectives: _objectives,
@@ -650,17 +674,17 @@ class _BookingViewState extends State<_BookingView> {
                           },
                         ),
 
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 24),
 
-                        // Friendly Token Safety Summary Card
+                        // Token Safety Summary Card (WCAG AA contrast)
                         Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color:
-                                  AppColors.escrowPurple.withValues(alpha: 0.3),
+                                  AppColors.escrowPurple.withValues(alpha: 0.25),
                             ),
                             boxShadow: AppColors.clayShadow,
                           ),
@@ -670,99 +694,90 @@ class _BookingViewState extends State<_BookingView> {
                               const Row(
                                 children: [
                                   Icon(
-                                    Icons.verified_user_rounded,
-                                    size: 17,
-                                    color: AppColors.escrowPurple,
+                                    Icons.verified_user_outlined,
+                                    size: 18,
+                                    color: AppColors.escrowPurpleDark,
                                   ),
-                                  SizedBox(width: 6),
+                                  SizedBox(width: 8),
                                   Text(
                                     'Jaminan Keamanan Token',
                                     style: TextStyle(
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.escrowPurple,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.escrowPurpleDark,
                                     ),
                                   ),
                                 ],
                               ),
                               const SizedBox(height: 12),
-                              const Row(
+                              Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
+                                  const Text(
                                     'Saldo Dompet Anda',
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 13,
                                       color: AppColors.textSecondary,
                                     ),
                                   ),
                                   Text(
                                     '3 Token',
-                                    style: TextStyle(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w700,
+                                    style: AppTypography.mono(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
                                       color: AppColors.textPrimary,
-                                      fontFeatures: [
-                                        FontFeature.tabularFigures(),
-                                      ],
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 4),
-                              const Row(
+                              const SizedBox(height: 8),
+                              Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
+                                  const Text(
                                     'Token Ditahan Sementara',
                                     style: TextStyle(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.danger,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.dangerDark,
                                     ),
                                   ),
                                   Text(
                                     '-1 Token',
-                                    style: TextStyle(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.danger,
-                                      fontFeatures: [
-                                        FontFeature.tabularFigures(),
-                                      ],
+                                    style: AppTypography.mono(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.dangerDark,
                                     ),
                                   ),
                                 ],
                               ),
-                              const Divider(height: 18, color: AppColors.border),
-                              const Row(
+                              const Divider(height: 20, color: AppColors.border),
+                              Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
+                                  const Text(
                                     'Sisa Saldo Tersedia',
                                     style: TextStyle(
                                       fontSize: 13,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w600,
                                       color: AppColors.textPrimary,
                                     ),
                                   ),
                                   Text(
                                     '2 Token',
-                                    style: TextStyle(
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.dinusGreen,
-                                      fontFeatures: [
-                                        FontFeature.tabularFigures(),
-                                      ],
+                                    style: AppTypography.mono(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.dinusGreenDark,
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 10),
+                              const SizedBox(height: 12),
                               Text(
                                 widget.selectedSkill.isMultiSession
                                     ? 'Tepat 1 Token ditahan untuk Pertemuan 1. Token untuk pertemuan berikutnya tetap aman di dompet Anda hingga sesi 1 selesai.'
@@ -770,7 +785,7 @@ class _BookingViewState extends State<_BookingView> {
                                 style: const TextStyle(
                                   fontSize: 12,
                                   color: AppColors.textSecondary,
-                                  height: 1.35,
+                                  height: 1.4,
                                 ),
                               ),
                             ],
@@ -792,9 +807,9 @@ class _BookingViewState extends State<_BookingView> {
             border: Border(top: BorderSide(color: AppColors.border)),
             boxShadow: [
               BoxShadow(
-                color: Color(0x14000000),
+                color: Color(0x0D0F172A),
                 offset: Offset(0, -4),
-                blurRadius: 16,
+                blurRadius: 12,
               ),
             ],
           ),
@@ -805,7 +820,7 @@ class _BookingViewState extends State<_BookingView> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
                   child: BlocBuilder<BookingCubit, BookingState>(
                     builder: (context, state) {
                       final loading = state is BookingSubmitting;
@@ -814,17 +829,17 @@ class _BookingViewState extends State<_BookingView> {
                         onPressed: loading ? null : _submit,
                         child: loading
                             ? const SizedBox(
-                                width: 22,
-                                height: 22,
+                                width: 20,
+                                height: 20,
                                 child: CircularProgressIndicator(
                                   color: Colors.white,
-                                  strokeWidth: 2.5,
+                                  strokeWidth: 2,
                                 ),
                               )
                             : Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Icon(Icons.lock_rounded, size: 18),
+                                  const Icon(Icons.lock_outline_rounded, size: 18),
                                   const SizedBox(width: 8),
                                   Text(
                                     widget.selectedSkill.isMultiSession
@@ -866,14 +881,15 @@ class _ModeOptionPill extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
+            curve: AppTypography.motionCurve,
             constraints: const BoxConstraints(minHeight: 44),
-            padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
             decoration: BoxDecoration(
               color: active ? AppColors.primary : Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(8),
             ),
             alignment: Alignment.center,
             child: Row(
@@ -884,13 +900,13 @@ class _ModeOptionPill extends StatelessWidget {
                   size: 16,
                   color: active ? Colors.white : AppColors.textSecondary,
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
                 Flexible(
                   child: Text(
                     label,
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: active ? FontWeight.w600 : FontWeight.w500,
                       color: active ? Colors.white : AppColors.textSecondary,
                     ),
                     overflow: TextOverflow.ellipsis,

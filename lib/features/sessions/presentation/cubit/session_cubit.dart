@@ -80,7 +80,7 @@ class SessionCubit extends Cubit<SessionState> {
       await loadSessions();
       if (state is SessionLoaded) {
         emit((state as SessionLoaded).copyWith(
-          successMessage: () => 'Sesi barter belajar berhasil dikonfirmasi!',
+          successMessage: () => 'Sesi barter belajar berhasil dikonfirmasi',
         ));
       }
     } catch (e) {

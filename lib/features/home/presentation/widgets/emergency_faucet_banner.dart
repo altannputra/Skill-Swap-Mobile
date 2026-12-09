@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/gradient_card.dart';
 
-/// Upgraded Emergency Faucet Banner.
+/// Emergency Faucet Banner.
 /// Displayed when token balance is zero to prevent token starvation.
-/// 100% Real Material Icons (zero emojis).
+/// Uses neutral clay shadow, >= 4.5:1 text contrast, and 4px grid spacing.
 class EmergencyFaucetBanner extends StatelessWidget {
   final bool hasOfferedSkill;
   final VoidCallback onClaimFaucet;
@@ -18,33 +18,30 @@ class EmergencyFaucetBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GradientCard(
-      borderRadius: 18,
-      padding: const EdgeInsets.all(18),
-      borderColor: AppColors.tokenGold.withValues(alpha: 0.5),
-      borderWidth: 1.0,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(20),
+      borderColor: AppColors.tokenGold.withValues(alpha: 0.45),
+      borderWidth: 1,
       backgroundColor: AppColors.surface,
-      shadows: const [
-        BoxShadow(
-          color: Color(0x12F59E0B),
-          offset: Offset(0, 4),
-          blurRadius: 14,
-        ),
-      ],
+      shadows: AppColors.clayShadow,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                width: 38,
-                height: 38,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.tokenGold.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(10),
+                  color: AppColors.tokenGoldBg,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColors.tokenGold.withValues(alpha: 0.35),
+                  ),
                 ),
                 child: const Icon(
-                  Icons.volunteer_activism_rounded,
-                  color: AppColors.tokenGold,
+                  Icons.volunteer_activism_outlined,
+                  color: AppColors.tokenGoldDark,
                   size: 20,
                 ),
               ),
@@ -56,17 +53,17 @@ class EmergencyFaucetBanner extends StatelessWidget {
                     Text(
                       'Token Bantuan Darurat',
                       style: TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.tokenGoldDark,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    SizedBox(height: 4),
                     Text(
                       'Bantuan 1 token saat saldo habis',
                       style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w500,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -79,28 +76,28 @@ class EmergencyFaucetBanner extends StatelessWidget {
           const Text(
             'Saldo token belajar kamu telah habis. Klaim 1 Token Darurat Komunitas agar dapat kembali memesan sesi belajar dengan tutor.',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               color: AppColors.textSecondary,
-              height: 1.4,
+              height: 1.45,
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
-            height: 44,
+            height: 48,
             child: ElevatedButton.icon(
               onPressed: onClaimFaucet,
-              icon: const Icon(Icons.stars_rounded, size: 18),
+              icon: const Icon(Icons.toll_rounded, size: 18),
               label: const Text(
                 'Klaim +1 Token Bantuan',
                 style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.tokenGold,
-                foregroundColor: Colors.black,
+                foregroundColor: AppColors.textPrimary,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

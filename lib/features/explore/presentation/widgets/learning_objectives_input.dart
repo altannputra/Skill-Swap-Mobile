@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 
 /// Input Target Capaian Belajar with Collaborative Template Pattern.
 /// Uses persistent TextEditingControllers so typing never drops focus or cursor.
@@ -36,7 +37,6 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
   @override
   void didUpdateWidget(covariant LearningObjectivesInput oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Sync controllers only if length changed or external update (e.g. template pick)
     while (_controllers.length < widget.objectives.length) {
       _controllers.add(
         TextEditingController(text: widget.objectives[_controllers.length]),
@@ -117,33 +117,32 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
               children: [
                 Icon(
                   Icons.fact_check_outlined,
-                  size: 17,
+                  size: 18,
                   color: AppColors.primary,
                 ),
                 SizedBox(width: 8),
                 Text(
                   'Target Capaian Belajar',
                   style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
                   ),
                 ),
               ],
             ),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.tokenGold.withValues(alpha: 0.16),
+                color: AppColors.tokenGoldBg,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
                 '${widget.objectives.length}/3 Target',
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
+                style: AppTypography.mono(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.tokenGoldDark,
-                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
               ),
             ),
@@ -151,7 +150,7 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
         ),
         const SizedBox(height: 4),
         const Text(
-          'Pilih rekomendasi materi dari Tutor atau tulis target belajar Anda sendiri.',
+          'Pilih rekomendasi materi dari Tutor atau tulis target belajar Anda sendiri',
           style: TextStyle(
             fontSize: 12,
             color: AppColors.textSecondary,
@@ -163,15 +162,15 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
         if (hasTemplates) ...[
           InkWell(
             onTap: () => setState(() => _showTemplates = !_showTemplates),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 40),
+              constraints: const BoxConstraints(minHeight: 44),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
                 color: AppColors.primaryFill,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.22),
+                  color: AppColors.primary.withValues(alpha: 0.25),
                 ),
               ),
               child: Row(
@@ -184,10 +183,10 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
                   const SizedBox(width: 8),
                   const Expanded(
                     child: Text(
-                      'Saran target dari Tutor — ketuk untuk memilih',
+                      'Saran target dari Tutor · ketuk untuk memilih',
                       style: TextStyle(
                         fontSize: 12,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.primaryDark,
                       ),
                     ),
@@ -208,25 +207,26 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
             ...widget.tutorTemplates.map((tpl) {
               final used = _isTemplateUsed(tpl);
               return Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.only(bottom: 8),
                 child: InkWell(
                   onTap: used || allSlotsUsed ? null : () => _pickTemplate(tpl),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    constraints: const BoxConstraints(minHeight: 40),
+                    duration: const Duration(milliseconds: 160),
+                    curve: AppTypography.motionCurve,
+                    constraints: const BoxConstraints(minHeight: 44),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
-                      vertical: 9,
+                      vertical: 8,
                     ),
                     decoration: BoxDecoration(
                       color: used
-                          ? AppColors.dinusGreen.withValues(alpha: 0.08)
+                          ? AppColors.dinusGreenBg
                           : AppColors.surfaceVariant,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: used
-                            ? AppColors.dinusGreen.withValues(alpha: 0.4)
+                            ? AppColors.dinusGreen.withValues(alpha: 0.35)
                             : AppColors.border,
                       ),
                     ),
@@ -236,9 +236,9 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
                           used
                               ? Icons.check_circle_rounded
                               : Icons.add_circle_outline_rounded,
-                          size: 17,
+                          size: 18,
                           color: used
-                              ? AppColors.dinusGreen
+                              ? AppColors.dinusGreenDark
                               : AppColors.primary,
                         ),
                         const SizedBox(width: 8),
@@ -247,9 +247,9 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
                             tpl,
                             style: TextStyle(
                               fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: used
-                                  ? AppColors.dinusGreen
+                                  ? AppColors.dinusGreenDark
                                   : AppColors.textPrimary,
                             ),
                           ),
@@ -260,14 +260,14 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
                 ),
               );
             }),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             const Divider(height: 1, color: AppColors.border),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             const Text(
-              'Target yang akan Anda bawa:',
+              'Target yang akan Anda bawa',
               style: TextStyle(
                 fontSize: 12,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: AppColors.textSecondary,
               ),
             ),
@@ -275,10 +275,10 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
           ],
         ],
 
-        // Stable controller-backed inputs (never lose focus while typing)
+        // Stable controller-backed inputs
         ...List.generate(widget.objectives.length, (index) {
           return Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: 12),
             child: Row(
               children: [
                 Container(
@@ -291,11 +291,10 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
                   alignment: Alignment.center,
                   child: Text(
                     '${index + 1}',
-                    style: const TextStyle(
+                    style: AppTypography.mono(
                       fontSize: 12,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.primaryDark,
-                      fontFeatures: [FontFeature.tabularFigures()],
                     ),
                   ),
                 ),
@@ -305,14 +304,14 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
                     controller: _controllers[index],
                     style: const TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.textPrimary,
                     ),
                     onChanged: (val) => _updateObjective(index, val),
                     decoration: InputDecoration(
                       hintText: index == 0
                           ? 'Ketik atau pilih saran target di atas'
-                          : 'Target belajar ke-${index + 1}...',
+                          : 'Target belajar ke-${index + 1}',
                     ),
                   ),
                 ),
@@ -326,8 +325,8 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
                     ),
                     icon: const Icon(
                       Icons.remove_circle_outline_rounded,
-                      size: 21,
-                      color: AppColors.danger,
+                      size: 20,
+                      color: AppColors.dangerDark,
                     ),
                     onPressed: () => _removeObjective(index),
                   ),
@@ -337,13 +336,12 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
           );
         }),
 
-        if (widget.objectives.length < 3) ...[
-          const SizedBox(height: 2),
+        if (widget.objectives.length < 3)
           OutlinedButton.icon(
             onPressed: _addObjective,
             style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 42),
-              foregroundColor: AppColors.primary,
+              minimumSize: const Size(0, 44),
+              foregroundColor: AppColors.primaryDark,
               side: BorderSide(
                 color: AppColors.primary.withValues(alpha: 0.35),
               ),
@@ -354,10 +352,9 @@ class _LearningObjectivesInputState extends State<LearningObjectivesInput> {
             icon: const Icon(Icons.add_rounded, size: 18),
             label: const Text(
               'Tambah Target Belajar',
-              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
           ),
-        ],
       ],
     );
   }

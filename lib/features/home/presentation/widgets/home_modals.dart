@@ -85,7 +85,7 @@ class _RequestSkillSheetState extends State<RequestSkillSheet> {
                   height: 4,
                   decoration: BoxDecoration(
                     color: AppColors.textMuted,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(4),
                   ),
                 ),
               ),
@@ -101,11 +101,11 @@ class _RequestSkillSheetState extends State<RequestSkillSheet> {
                           'Posting Kebutuhan Belajar',
                           style: TextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                           ),
                         ),
-                        SizedBox(height: 2),
+                        SizedBox(height: 4),
                         Text(
                           'Imbalan standar: 1 Token untuk 1 jam sesi belajar',
                           style: TextStyle(
@@ -118,17 +118,21 @@ class _RequestSkillSheetState extends State<RequestSkillSheet> {
                   ),
                   IconButton(
                     tooltip: 'Tutup',
+                    constraints: const BoxConstraints(
+                      minWidth: 44,
+                      minHeight: 44,
+                    ),
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const Icon(Icons.close_rounded, size: 20),
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 20),
               const Text(
                 'Topik atau Masalah Belajar',
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -148,7 +152,7 @@ class _RequestSkillSheetState extends State<RequestSkillSheet> {
                 'Kategori Keahlian',
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -168,7 +172,7 @@ class _RequestSkillSheetState extends State<RequestSkillSheet> {
                 'Preferensi Waktu & Titik Temu Kampus',
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -184,10 +188,10 @@ class _RequestSkillSheetState extends State<RequestSkillSheet> {
                     ? 'Waktu dan lokasi wajib diisi'
                     : null,
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               ElevatedButton.icon(
                 onPressed: _submit,
-                icon: const Icon(Icons.post_add_rounded, size: 19),
+                icon: const Icon(Icons.post_add_rounded, size: 18),
                 label: const Text('Terbitkan Permintaan (1 Token)'),
               ),
             ],
@@ -205,6 +209,7 @@ class HomeNotificationsSheet extends StatelessWidget {
   static void show(BuildContext context) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => const HomeNotificationsSheet(),
     );
@@ -214,129 +219,140 @@ class HomeNotificationsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     const items = [
       (
-        icon: Icons.lock_clock_rounded,
-        color: AppColors.escrowPurple,
+        icon: Icons.lock_outline_rounded,
+        color: AppColors.escrowPurpleDark,
         title: '1 Token Ditahan untuk Sesi Aktif',
-        subtitle: 'Sesi Clean Architecture & State BLoC bersama Budi Santoso.',
-        time: '15 menit lagi',
+        subtitle: 'Sesi Clean Architecture & State BLoC bersama Budi Santoso',
+        time: '15 mnt lagi',
       ),
       (
-        icon: Icons.verified_user_rounded,
-        color: AppColors.dinusGreen,
+        icon: Icons.verified_user_outlined,
+        color: AppColors.dinusGreenDark,
         title: 'Verifikasi Email Kampus Aktif',
-        subtitle: 'Akun @mhs.dinus.ac.id aktif & 3 Starter Token tersedia.',
+        subtitle: 'Akun @mhs.dinus.ac.id aktif & 3 Starter Token tersedia',
         time: 'Hari ini',
       ),
       (
         icon: Icons.handshake_outlined,
         color: AppColors.primary,
         title: 'Permintaan Belajar Baru di FIK',
-        subtitle: 'Sarah Amalia membutuhkan bantuan Debug Laravel Sanctum.',
+        subtitle: 'Sarah Amalia membutuhkan bantuan Debug Laravel Sanctum',
         time: '1 jam lalu',
       ),
     ];
 
     return _BottomSheetShell(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.textMuted,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Notifikasi Kampus',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.textMuted,
+                  borderRadius: BorderRadius.circular(4),
                 ),
               ),
-              IconButton(
-                tooltip: 'Tutup',
-                onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.close_rounded),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          for (final item in items) ...[
-            Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceVariant,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      color: item.color.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(12),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(
+                  child: Text(
+                    'Notifikasi Kampus',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
                     ),
-                    child: Icon(item.icon, size: 19, color: item.color),
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                item.title,
-                                style: const TextStyle(
-                                  fontSize: 13.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.textPrimary,
+                ),
+                IconButton(
+                  tooltip: 'Tutup',
+                  constraints: const BoxConstraints(
+                    minWidth: 44,
+                    minHeight: 44,
+                  ),
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.close_rounded, size: 20),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            for (final item in items) ...[
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceVariant,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Icon(item.icon, size: 18, color: item.color),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.title,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textPrimary,
+                                  ),
                                 ),
                               ),
-                            ),
-                            Text(
-                              item.time,
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.textSecondary,
+                              const SizedBox(width: 8),
+                              Text(
+                                item.time,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textSecondary,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          item.subtitle,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.textSecondary,
-                            height: 1.35,
+                            ],
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          Text(
+                            item.subtitle,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -360,6 +376,7 @@ class ScheduleOverviewSheet extends StatelessWidget {
   }) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => ScheduleOverviewSheet(
         activeSession: activeSession,
@@ -371,45 +388,53 @@ class ScheduleOverviewSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _BottomSheetShell(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.textMuted,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Jadwal Sesi Barter',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.textMuted,
+                  borderRadius: BorderRadius.circular(4),
                 ),
               ),
-              IconButton(
-                tooltip: 'Tutup',
-                onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.close_rounded),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(
+                  child: Text(
+                    'Jadwal Sesi Barter',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Tutup',
+                  constraints: const BoxConstraints(
+                    minWidth: 44,
+                    minHeight: 44,
+                  ),
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.close_rounded, size: 20),
+                ),
+              ],
+            ),
           const SizedBox(height: 12),
           if (activeSession == null)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
               child: Text(
-                'Belum ada sesi belajar terjadwal saat ini.',
+                'Belum ada sesi belajar terjadwal saat ini',
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
             )
@@ -418,7 +443,7 @@ class ScheduleOverviewSheet extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.surfaceVariant,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.border),
               ),
               child: Column(
@@ -429,15 +454,15 @@ class ScheduleOverviewSheet extends StatelessWidget {
                       const Icon(
                         Icons.event_available_rounded,
                         size: 18,
-                        color: AppColors.dinusPurple,
+                        color: AppColors.escrowPurpleDark,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           activeSession!.skillTitle,
                           style: const TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -448,16 +473,16 @@ class ScheduleOverviewSheet extends StatelessWidget {
                   Text(
                     'Partner: ${activeSession!.partnerName} (${activeSession!.partnerRole})',
                     style: const TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Lokasi: ${activeSession!.locationDetails}',
                     style: const TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -465,24 +490,25 @@ class ScheduleOverviewSheet extends StatelessWidget {
                   Text(
                     'Durasi: ${activeSession!.durationMinutes} Menit (1 Token)',
                     style: const TextStyle(
-                      fontSize: 12.5,
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: AppColors.primaryDark,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
               ),
             ),
-          const SizedBox(height: 18),
-          ElevatedButton.icon(
-            onPressed: () {
-              Navigator.of(context).pop();
-              onOpenPresensiTab();
-            },
-            icon: const Icon(Icons.qr_code_scanner_rounded, size: 19),
-            label: const Text('Buka Tab Sesi & Presensi'),
-          ),
-        ],
+          const SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.of(context).pop();
+                onOpenPresensiTab();
+              },
+              icon: const Icon(Icons.qr_code_scanner_rounded, size: 18),
+              label: const Text('Buka Tab Sesi & Presensi'),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -494,7 +520,7 @@ class _BottomSheetShell extends StatelessWidget {
 
   const _BottomSheetShell({
     required this.child,
-    this.bottomPadding = 28,
+    this.bottomPadding = 24,
   });
 
   @override
@@ -508,10 +534,10 @@ class _BottomSheetShell extends StatelessWidget {
           child: Container(
             decoration: const BoxDecoration(
               color: AppColors.surface,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               border: Border(top: BorderSide(color: AppColors.border)),
             ),
-            padding: EdgeInsets.fromLTRB(20, 14, 20, bottomPadding),
+            padding: EdgeInsets.fromLTRB(20, 12, 20, bottomPadding),
             child: child,
           ),
         ),

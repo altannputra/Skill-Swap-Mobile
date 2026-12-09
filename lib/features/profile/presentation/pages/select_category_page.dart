@@ -25,20 +25,29 @@ class SelectCategoryPage extends StatelessWidget {
   String _getCategoryDescription(SkillCategory category) {
     switch (category) {
       case SkillCategory.teknologi:
-        return 'Pemrograman, Mobile App, Web Development, Algoritma, & Basis Data.';
+        return 'Pemrograman, Mobile App, Web Development, Algoritma, dan Basis Data';
       case SkillCategory.desain:
-        return 'UI/UX Design, Figma, Visual Identity, Desain Grafis, & Prototyping.';
+        return 'UI/UX Design, Figma, Visual Identity, Desain Grafis, dan Prototyping';
       case SkillCategory.bisnis:
-        return 'Manajemen Proyek, Digital Marketing, Akuntansi, & Business Plan.';
+        return 'Manajemen Proyek, Digital Marketing, Akuntansi, dan Business Plan';
       case SkillCategory.bahasa:
-        return 'Bahasa Inggris, Persiapan TOEFL, Public Speaking, & Penulisan Akademik.';
+        return 'Bahasa Inggris, Persiapan TOEFL, Public Speaking, dan Penulisan Akademik';
       case SkillCategory.sains:
-        return 'Kalkulus, Statistika, Matematika Diskrit, & Sains Data.';
+        return 'Kalkulus, Statistika, Matematika Diskrit, dan Sains Data';
       case SkillCategory.jaringan:
-        return 'Jaringan Komputer, Cisco, Cloud Computing, Linux, & Keamanan Sistem.';
+        return 'Jaringan Komputer, Cisco, Cloud Computing, Linux, dan Keamanan Sistem';
       case SkillCategory.semua:
-        return 'Seluruh kategori bidang studi.';
+        return 'Seluruh kategori bidang studi';
     }
+  }
+
+  Color _readableAccent(SkillCategory category) {
+    final raw = category.accentColor ?? AppColors.primaryDark;
+    if (category == SkillCategory.bisnis) return AppColors.tokenGoldDark;
+    if (raw == AppColors.dinusGreen) return AppColors.dinusGreenDark;
+    if (raw == AppColors.escrowPurple) return AppColors.escrowPurpleDark;
+    if (raw == AppColors.primary) return AppColors.primaryDark;
+    return raw;
   }
 
   @override
@@ -67,7 +76,7 @@ class SelectCategoryPage extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(12, topPadding + 10, 20, 20),
+                  padding: EdgeInsets.fromLTRB(12, topPadding + 12, 20, 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -81,8 +90,8 @@ class SelectCategoryPage extends StatelessWidget {
                               color: Colors.white,
                             ),
                           ),
-                          const UdinusLogoBadge(size: 38),
-                          const SizedBox(width: 10),
+                          const UdinusLogoBadge(size: 40),
+                          const SizedBox(width: 12),
                           const Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,8 +99,8 @@ class SelectCategoryPage extends StatelessWidget {
                                 Text(
                                   'Pilih Kategori Keahlian',
                                   style: TextStyle(
-                                    fontSize: 19,
-                                    fontWeight: FontWeight.w800,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.textOnNavy,
                                     letterSpacing: -0.3,
                                   ),
@@ -99,8 +108,8 @@ class SelectCategoryPage extends StatelessWidget {
                                 Text(
                                   'Universitas Dian Nuswantoro',
                                   style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
                                     color: AppColors.textOnNavySecondary,
                                   ),
                                 ),
@@ -110,13 +119,13 @@ class SelectCategoryPage extends StatelessWidget {
                         ],
                       ),
                       const Padding(
-                        padding: EdgeInsets.fromLTRB(8, 8, 0, 0),
+                        padding: EdgeInsets.fromLTRB(8, 12, 0, 0),
                         child: Text(
-                          'Pilih bidang yang paling sesuai dengan materi yang ingin kamu ajarkan kepada teman kampus.',
+                          'Pilih bidang yang paling sesuai dengan materi yang ingin kamu ajarkan kepada teman kampus',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: AppColors.textOnNavySecondary,
-                            height: 1.4,
+                            height: 1.45,
                           ),
                         ),
                       ),
@@ -135,20 +144,18 @@ class SelectCategoryPage extends StatelessWidget {
                 child: ListView.separated(
                   padding: const EdgeInsets.all(20),
                   itemCount: categories.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     final cat = categories[index];
                     final isSelected = cat == selectedCategory;
-                    final accent = cat == SkillCategory.bisnis
-                        ? AppColors.tokenGoldDark
-                        : (cat.accentColor ?? AppColors.primary);
+                    final accent = _readableAccent(cat);
 
                     return Container(
                       decoration: BoxDecoration(
                         color: isSelected
                             ? accent.withValues(alpha: 0.05)
                             : AppColors.surface,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                           color: isSelected ? accent : AppColors.border,
                           width: isSelected ? 1.8 : 1,
@@ -157,10 +164,10 @@ class SelectCategoryPage extends StatelessWidget {
                       ),
                       child: Material(
                         color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(20),
                         child: InkWell(
                           onTap: () => Navigator.of(context).pop(cat),
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(20),
                           child: Padding(
                             padding: const EdgeInsets.all(16),
                             child: Row(
@@ -175,7 +182,7 @@ class SelectCategoryPage extends StatelessWidget {
                                   ),
                                   child: Icon(cat.icon, size: 22, color: accent),
                                 ),
-                                const SizedBox(width: 14),
+                                const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -187,8 +194,8 @@ class SelectCategoryPage extends StatelessWidget {
                                             child: Text(
                                               cat.label,
                                               style: TextStyle(
-                                                fontSize: 14.5,
-                                                fontWeight: FontWeight.w800,
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w700,
                                                 color: isSelected
                                                     ? accent
                                                     : AppColors.textPrimary,
@@ -197,7 +204,8 @@ class SelectCategoryPage extends StatelessWidget {
                                           ),
                                           if (isSelected)
                                             Container(
-                                              padding: const EdgeInsets.all(3),
+                                              width: 24,
+                                              height: 24,
                                               decoration: BoxDecoration(
                                                 color: accent,
                                                 shape: BoxShape.circle,
@@ -214,9 +222,9 @@ class SelectCategoryPage extends StatelessWidget {
                                       Text(
                                         _getCategoryDescription(cat),
                                         style: const TextStyle(
-                                          fontSize: 12,
+                                          fontSize: 12.5,
                                           color: AppColors.textSecondary,
-                                          height: 1.4,
+                                          height: 1.45,
                                         ),
                                       ),
                                     ],

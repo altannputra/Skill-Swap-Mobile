@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/udinus_logo_badge.dart';
 import '../../domain/entities/user_profile.dart';
 
@@ -26,12 +27,12 @@ class ProfileHeader extends StatelessWidget {
               const Icon(
                 Icons.content_copy_rounded,
                 size: 18,
-                color: AppColors.primary,
+                color: AppColors.primaryDark,
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'NIM ${profile.nim} disalin ke papan klip.',
+                  'NIM ${profile.nim} disalin ke papan klip',
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -44,7 +45,7 @@ class ProfileHeader extends StatelessWidget {
           backgroundColor: AppColors.surface,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             side: const BorderSide(color: AppColors.border),
           ),
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -68,8 +69,8 @@ class ProfileHeader extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: AppColors.dinusHeaderGradient,
               borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
+                bottomLeft: Radius.circular(28),
+                bottomRight: Radius.circular(28),
               ),
               boxShadow: AppColors.headerShadow,
             ),
@@ -80,11 +81,11 @@ class ProfileHeader extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 960),
             child: Padding(
-              padding: EdgeInsets.fromLTRB(20, topPadding + 14, 20, 6),
+              padding: EdgeInsets.fromLTRB(20, topPadding + 16, 20, 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 1. Campus Brand Row (UdinusLogoBadge + pure text Universitas Dian Nuswantoro)
+                  // 1. Campus Brand Row
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -97,10 +98,10 @@ class ProfileHeader extends StatelessWidget {
                             Text(
                               'Profil Mahasiswa',
                               style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.textOnNavy,
-                                letterSpacing: -0.4,
+                                letterSpacing: -0.3,
                                 height: 1.15,
                               ),
                               maxLines: 1,
@@ -110,8 +111,8 @@ class ProfileHeader extends StatelessWidget {
                             Text(
                               'Universitas Dian Nuswantoro',
                               style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
                                 color: AppColors.textOnNavySecondary,
                               ),
                               maxLines: 1,
@@ -124,11 +125,11 @@ class ProfileHeader extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
-                          vertical: 5,
+                          vertical: 6,
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.dinusGreen.withValues(alpha: 0.22),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(8),
                           border: Border.all(
                             color: AppColors.dinusGreen.withValues(alpha: 0.5),
                           ),
@@ -138,15 +139,15 @@ class ProfileHeader extends StatelessWidget {
                           children: [
                             Icon(
                               Icons.verified_rounded,
-                              size: 13,
+                              size: 14,
                               color: Color(0xFF86EFAC),
                             ),
                             SizedBox(width: 4),
                             Text(
                               'Aktif',
                               style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
                                 color: Colors.white,
                               ),
                             ),
@@ -158,10 +159,10 @@ class ProfileHeader extends StatelessWidget {
 
                   const SizedBox(height: 16),
 
-                  // 2. Frosted Student Identity Panel (no cramped truncation)
+                  // 2. Frosted Student Identity Panel
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
@@ -176,11 +177,11 @@ class ProfileHeader extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Container(
-                              width: 58,
-                              height: 58,
+                              width: 56,
+                              height: 56,
                               decoration: BoxDecoration(
                                 color: AppColors.primaryFill,
-                                borderRadius: BorderRadius.circular(18),
+                                borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
                                   color: Colors.white.withValues(alpha: 0.5),
                                   width: 2,
@@ -194,15 +195,15 @@ class ProfileHeader extends StatelessWidget {
                                   child: Text(
                                     initial,
                                     style: const TextStyle(
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.primary,
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.primaryDark,
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 14),
+                            const SizedBox(width: 12),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,30 +211,29 @@ class ProfileHeader extends StatelessWidget {
                                   Text(
                                     profile.name,
                                     style: const TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w800,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
                                       color: AppColors.textOnNavy,
-                                      letterSpacing: -0.2,
                                     ),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                  const SizedBox(height: 3),
+                                  const SizedBox(height: 2),
                                   Text(
                                     profile.major,
                                     style: const TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       color: Colors.white,
                                     ),
                                   ),
-                                  const SizedBox(height: 1),
+                                  const SizedBox(height: 2),
                                   Text(
                                     profile.faculty,
                                     style: TextStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white.withValues(alpha: 0.78),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                      color: Colors.white.withValues(alpha: 0.8),
                                     ),
                                   ),
                                 ],
@@ -244,51 +244,50 @@ class ProfileHeader extends StatelessWidget {
                         const SizedBox(height: 12),
                         Divider(
                           height: 1,
-                          color: Colors.white.withValues(alpha: 0.14),
+                          color: Colors.white.withValues(alpha: 0.16),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         Wrap(
-                          spacing: 10,
+                          spacing: 12,
                           runSpacing: 8,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Material(
                               color: Colors.white.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(9),
+                              borderRadius: BorderRadius.circular(8),
                               child: InkWell(
-                                borderRadius: BorderRadius.circular(9),
+                                borderRadius: BorderRadius.circular(8),
                                 onTap: () => _copyNim(context),
-                                child: Padding(
+                                child: Container(
+                                  constraints:
+                                      const BoxConstraints(minHeight: 44),
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 9,
-                                    vertical: 5,
+                                    horizontal: 12,
+                                    vertical: 8,
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       const Icon(
                                         Icons.badge_outlined,
-                                        size: 13,
+                                        size: 14,
                                         color: Color(0xFF93C5FD),
                                       ),
-                                      const SizedBox(width: 5),
+                                      const SizedBox(width: 6),
                                       Text(
                                         'NIM ${profile.nim}',
-                                        style: const TextStyle(
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w700,
+                                        style: AppTypography.mono(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
                                           color: Colors.white,
-                                          fontFeatures: [
-                                            FontFeature.tabularFigures(),
-                                          ],
                                         ),
                                       ),
-                                      const SizedBox(width: 5),
+                                      const SizedBox(width: 6),
                                       Icon(
                                         Icons.copy_rounded,
-                                        size: 12,
+                                        size: 14,
                                         color:
-                                            Colors.white.withValues(alpha: 0.8),
+                                            Colors.white.withValues(alpha: 0.85),
                                       ),
                                     ],
                                   ),
@@ -300,14 +299,14 @@ class ProfileHeader extends StatelessWidget {
                               children: [
                                 Icon(
                                   Icons.mail_outline_rounded,
-                                  size: 13,
+                                  size: 14,
                                   color: Colors.white.withValues(alpha: 0.8),
                                 ),
-                                const SizedBox(width: 5),
+                                const SizedBox(width: 6),
                                 Text(
                                   profile.email,
-                                  style: TextStyle(
-                                    fontSize: 11.5,
+                                  style: AppTypography.mono(
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w500,
                                     color: Colors.white.withValues(alpha: 0.88),
                                   ),
@@ -320,18 +319,18 @@ class ProfileHeader extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
 
                   // 3. Floating Claymorphism White Academic Stats Card
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 12,
+                      horizontal: 12,
+                      vertical: 16,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: AppColors.border),
                       boxShadow: AppColors.clayShadow,
                     ),
@@ -342,13 +341,13 @@ class ProfileHeader extends StatelessWidget {
                             icon: Icons.event_available_rounded,
                             value: '${profile.sessionsCompleted}',
                             label: 'Sesi Selesai',
-                            iconBg: AppColors.tokenGold.withValues(alpha: 0.16),
+                            iconBg: AppColors.tokenGoldBg,
                             iconColor: AppColors.tokenGoldDark,
                           ),
                         ),
                         Container(
                           width: 1,
-                          height: 34,
+                          height: 36,
                           color: AppColors.border,
                         ),
                         Expanded(
@@ -356,13 +355,13 @@ class ProfileHeader extends StatelessWidget {
                             icon: Icons.record_voice_over_rounded,
                             value: '${profile.teachingHours} Jam',
                             label: 'Mengajar',
-                            iconBg: AppColors.dinusGreen.withValues(alpha: 0.12),
-                            iconColor: AppColors.dinusGreen,
+                            iconBg: AppColors.dinusGreenBg,
+                            iconColor: AppColors.dinusGreenDark,
                           ),
                         ),
                         Container(
                           width: 1,
-                          height: 34,
+                          height: 36,
                           color: AppColors.border,
                         ),
                         Expanded(
@@ -371,7 +370,7 @@ class ProfileHeader extends StatelessWidget {
                             value: '${profile.learningHours} Jam',
                             label: 'Belajar',
                             iconBg: AppColors.primaryFill,
-                            iconColor: AppColors.primary,
+                            iconColor: AppColors.primaryDark,
                           ),
                         ),
                       ],
@@ -412,23 +411,22 @@ class _StatItem extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              width: 24,
-              height: 24,
+              width: 28,
+              height: 28,
               decoration: BoxDecoration(
                 color: iconBg,
-                borderRadius: BorderRadius.circular(7),
+                borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(icon, size: 14, color: iconColor),
+              child: Icon(icon, size: 16, color: iconColor),
             ),
             const SizedBox(width: 6),
             Flexible(
               child: Text(
                 value,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
+                style: AppTypography.mono(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
-                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -436,13 +434,13 @@ class _StatItem extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 3),
+        const SizedBox(height: 4),
         Text(
           label,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             color: AppColors.textSecondary,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

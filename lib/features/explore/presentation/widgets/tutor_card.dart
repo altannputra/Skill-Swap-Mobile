@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/tutor_profile.dart';
 import '../../domain/entities/tutor_skill.dart';
 
+/// Tutor Catalog Card for ExplorePage.
+/// Restrained chrome, 4px spacing grid, >=12px readable labels, WCAG AA contrast,
+/// and JetBrains Mono metrics.
 class TutorCard extends StatelessWidget {
   final TutorProfile tutor;
   final VoidCallback onTap;
@@ -34,8 +38,8 @@ class TutorCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.border, width: 1.2),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border, width: 1),
         boxShadow: AppColors.clayShadow,
       ),
       child: Material(
@@ -45,7 +49,7 @@ class TutorCard extends StatelessWidget {
             HapticFeedback.lightImpact();
             onTap();
           },
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -56,15 +60,12 @@ class TutorCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      width: 50,
-                      height: 50,
+                      width: 48,
+                      height: 48,
                       decoration: BoxDecoration(
-                        color: AppColors.primaryFill,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: AppColors.primaryLight.withValues(alpha: 0.5),
-                          width: 1.4,
-                        ),
+                        color: AppColors.surfaceVariant,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border, width: 1),
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: SvgPicture.network(
@@ -77,8 +78,8 @@ class TutorCard extends StatelessWidget {
                                 : 'T',
                             style: const TextStyle(
                               fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primary,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.headerNavy,
                             ),
                           ),
                         ),
@@ -96,16 +97,15 @@ class TutorCard extends StatelessWidget {
                                   tutor.name,
                                   style: const TextStyle(
                                     fontSize: 15,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.textPrimary,
-                                    letterSpacing: -0.2,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               if (tutor.isVerified) ...[
-                                const SizedBox(width: 5),
+                                const SizedBox(width: 4),
                                 const Icon(
                                   Icons.verified_rounded,
                                   size: 16,
@@ -114,13 +114,26 @@ class TutorCard extends StatelessWidget {
                               ],
                             ],
                           ),
-                          const SizedBox(height: 3),
-                          Text(
-                            '${tutor.nim} • ${tutor.major}',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                              fontWeight: FontWeight.w500,
+                          const SizedBox(height: 4),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: tutor.nim,
+                                  style: AppTypography.mono(
+                                    fontSize: 12,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: ' · ${tutor.major}',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.textSecondary,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ],
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -131,12 +144,12 @@ class TutorCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 5,
+                        horizontal: 8,
+                        vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEF9C3),
-                        borderRadius: BorderRadius.circular(10),
+                        color: AppColors.tokenGoldBg,
+                        borderRadius: BorderRadius.circular(8),
                         border: Border.all(
                           color: AppColors.tokenGold.withValues(alpha: 0.35),
                         ),
@@ -146,17 +159,16 @@ class TutorCard extends StatelessWidget {
                         children: [
                           const Icon(
                             Icons.star_rounded,
-                            size: 14,
-                            color: Color(0xFF854D0E),
+                            size: 16,
+                            color: AppColors.tokenGoldDark,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             tutor.rating.toStringAsFixed(1),
-                            style: const TextStyle(
+                            style: AppTypography.mono(
                               fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF854D0E),
-                              fontFeatures: [FontFeature.tabularFigures()],
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.tokenGoldDark,
                             ),
                           ),
                         ],
@@ -167,39 +179,37 @@ class TutorCard extends StatelessWidget {
 
                 const SizedBox(height: 12),
 
-                // Category Badges
+                // Quiet Category Chips
                 if (categories.isNotEmpty)
                   Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: categories.map((cat) {
-                      final accent = cat.accentColor ?? AppColors.primary;
-                      final badgeColor = accent == AppColors.tokenGold
-                          ? AppColors.tokenGoldDark
-                          : accent;
                       return Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: badgeColor.withValues(alpha: 0.1),
+                          color: AppColors.surfaceVariant,
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: badgeColor.withValues(alpha: 0.3),
-                          ),
+                          border: Border.all(color: AppColors.border),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(cat.icon, size: 12, color: badgeColor),
-                            const SizedBox(width: 5),
+                            Icon(
+                              cat.icon,
+                              size: 14,
+                              color: AppColors.textSecondary,
+                            ),
+                            const SizedBox(width: 6),
                             Text(
                               cat.label,
-                              style: TextStyle(
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w700,
-                                color: badgeColor,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ],
@@ -213,85 +223,89 @@ class TutorCard extends StatelessWidget {
                 // Primary Skill & Bio
                 if (primarySkill != null) ...[
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 11,
-                      vertical: 8,
-                    ),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceVariant,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppColors.border),
                     ),
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
-                          Icons.school_rounded,
-                          size: 15,
-                          color: AppColors.primary,
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.school_outlined,
+                              size: 16,
+                              color: AppColors.primary,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                primarySkill.title,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textPrimary,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 7),
-                        Expanded(
-                          child: Text(
-                            primarySkill.title,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: primarySkill.isMultiSession
+                                    ? AppColors.tokenGoldBg
+                                    : AppColors.surface,
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(
+                                  color: primarySkill.isMultiSession
+                                      ? AppColors.tokenGold
+                                          .withValues(alpha: 0.35)
+                                      : AppColors.border,
+                                ),
+                              ),
+                              child: Text(
+                                primarySkill.formatShortLabel,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: primarySkill.isMultiSession
+                                      ? AppColors.tokenGoldDark
+                                      : AppColors.textSecondary,
+                                ),
+                              ),
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: primarySkill.isMultiSession
-                                ? AppColors.tokenGold.withValues(alpha: 0.14)
-                                : AppColors.surface,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: primarySkill.isMultiSession
-                                  ? AppColors.tokenGold.withValues(alpha: 0.35)
-                                  : AppColors.border,
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primaryFill,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                primarySkill.proficiency.label,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primaryDark,
+                                ),
+                              ),
                             ),
-                          ),
-                          child: Text(
-                            primarySkill.formatShortLabel,
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w700,
-                              color: primarySkill.isMultiSession
-                                  ? AppColors.tokenGoldDark
-                                  : AppColors.textSecondary,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 5),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryFill,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color:
-                                  AppColors.primaryLight.withValues(alpha: 0.35),
-                            ),
-                          ),
-                          child: Text(
-                            primarySkill.proficiency.label,
-                            style: const TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primaryDark,
-                            ),
-                          ),
+                          ],
                         ),
                       ],
                     ),
@@ -302,7 +316,7 @@ class TutorCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
-                      height: 1.4,
+                      height: 1.45,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -311,7 +325,7 @@ class TutorCard extends StatelessWidget {
 
                 const SizedBox(height: 12),
                 const Divider(height: 1, color: AppColors.border),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
 
                 // Bottom Stats & Booking CTA
                 Row(
@@ -327,18 +341,17 @@ class TutorCard extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const Icon(
-                                Icons.military_tech_rounded,
-                                size: 15,
-                                color: AppColors.dinusGreen,
+                                Icons.verified_user_outlined,
+                                size: 16,
+                                color: AppColors.dinusGreenDark,
                               ),
                               const SizedBox(width: 4),
                               Text(
                                 'Trust ${tutor.trustScore}',
-                                style: const TextStyle(
+                                style: AppTypography.mono(
                                   fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.dinusGreen,
-                                  fontFeatures: [FontFeature.tabularFigures()],
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.dinusGreenDark,
                                 ),
                               ),
                             ],
@@ -348,28 +361,27 @@ class TutorCard extends StatelessWidget {
                             children: [
                               const Icon(
                                 Icons.history_rounded,
-                                size: 14,
+                                size: 16,
                                 color: AppColors.textSecondary,
                               ),
                               const SizedBox(width: 4),
                               Text(
                                 '${tutor.totalSessions} sesi',
-                                style: const TextStyle(
+                                style: AppTypography.mono(
                                   fontSize: 12,
                                   color: AppColors.textSecondary,
-                                  fontWeight: FontWeight.w600,
-                                  fontFeatures: [FontFeature.tabularFigures()],
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ],
                           ),
                           if (tutor.skills.length > 1)
                             Text(
-                              '+${tutor.skills.length - 1} materi lain',
+                              '+${tutor.skills.length - 1} materi',
                               style: const TextStyle(
-                                fontSize: 11.5,
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                         ],
@@ -379,11 +391,14 @@ class TutorCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
-                        vertical: 7,
+                        vertical: 8,
                       ),
                       decoration: BoxDecoration(
                         color: AppColors.primaryFill,
                         borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.25),
+                        ),
                       ),
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
@@ -392,14 +407,14 @@ class TutorCard extends StatelessWidget {
                             'Lihat & Pesan',
                             style: TextStyle(
                               fontSize: 12,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.primaryDark,
                             ),
                           ),
-                          SizedBox(width: 2),
+                          SizedBox(width: 4),
                           Icon(
                             Icons.chevron_right_rounded,
-                            size: 17,
+                            size: 16,
                             color: AppColors.primaryDark,
                           ),
                         ],

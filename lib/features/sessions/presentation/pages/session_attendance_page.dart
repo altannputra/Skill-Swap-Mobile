@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/status_badge.dart';
 import '../../../../core/widgets/udinus_logo_badge.dart';
+import '../../../explore/domain/entities/tutor_skill.dart';
 import '../../data/repositories/mock_session_repository_impl.dart';
 import '../../domain/entities/session_entity.dart';
 import '../../domain/repositories/session_repository.dart';
@@ -74,9 +80,29 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
     }).toList();
   }
 
+  Widget _animateCard(Widget child, int index, bool reduceMotion) {
+    if (reduceMotion || index >= 6) return child;
+    final delay = Duration(milliseconds: index * 45);
+    return child
+        .animate()
+        .fadeIn(
+          delay: delay,
+          duration: const Duration(milliseconds: 300),
+          curve: AppTypography.motionCurve,
+        )
+        .slideY(
+          begin: 0.025,
+          end: 0,
+          delay: delay,
+          duration: const Duration(milliseconds: 300),
+          curve: AppTypography.motionCurve,
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     final topPadding = MediaQuery.of(context).padding.top;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -110,14 +136,14 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
 
           return Column(
             children: [
-              // 1. Dinus Navy Header (aligned with Auth & Home)
+              // 1. Dinus Navy Header
               Container(
                 width: double.infinity,
                 decoration: const BoxDecoration(
                   gradient: AppColors.dinusHeaderGradient,
                   borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(30),
-                    bottomRight: Radius.circular(30),
+                    bottomLeft: Radius.circular(28),
+                    bottomRight: Radius.circular(28),
                   ),
                   boxShadow: AppColors.headerShadow,
                 ),
@@ -127,7 +153,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
                         20,
-                        topPadding + 14,
+                        topPadding + 16,
                         20,
                         20,
                       ),
@@ -137,7 +163,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              const UdinusLogoBadge(size: 46),
+                              const UdinusLogoBadge(size: 44),
                               const SizedBox(width: 12),
                               const Expanded(
                                 child: Column(
@@ -146,21 +172,19 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                                     Text(
                                       'Sesi & Presensi',
                                       style: TextStyle(
-                                        fontSize: 22,
-                                        fontWeight: FontWeight.w800,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w700,
                                         color: AppColors.textOnNavy,
-                                        letterSpacing: -0.5,
-                                        height: 1.1,
+                                        height: 1.15,
                                       ),
                                     ),
-                                    SizedBox(height: 3),
+                                    SizedBox(height: 4),
                                     Text(
                                       'Universitas Dian Nuswantoro',
                                       style: TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: FontWeight.w600,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
                                         color: AppColors.textOnNavySecondary,
-                                        letterSpacing: 0.15,
                                       ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
@@ -170,24 +194,24 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
                           const Text(
-                            'Validasi kehadiran tatap muka dan target capaian belajar.',
+                            'Validasi kehadiran tatap muka dan target capaian belajar',
                             style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
                               color: AppColors.textOnNavySecondary,
                             ),
                           ),
                           const SizedBox(height: 16),
 
-                          // Role Switcher
+                          // Role Switcher (>= 44dp touch targets)
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: Colors.white.withValues(alpha: 0.18),
                               ),
@@ -196,7 +220,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                               children: [
                                 _RolePill(
                                   label: 'Mode Belajar',
-                                  icon: Icons.school_rounded,
+                                  icon: Icons.school_outlined,
                                   active: activeRole == SessionRole.learner,
                                   onTap: () {
                                     HapticFeedback.selectionClick();
@@ -208,7 +232,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                                 const SizedBox(width: 4),
                                 _RolePill(
                                   label: 'Mode Mengajar',
-                                  icon: Icons.workspace_premium_rounded,
+                                  icon: Icons.workspace_premium_outlined,
                                   active: activeRole == SessionRole.tutor,
                                   onTap: () {
                                     HapticFeedback.selectionClick();
@@ -227,7 +251,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                 ),
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
 
               // 2. Status Filter Tabs
               SessionTabBar(
@@ -255,8 +279,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                       builder: (context, value, _) => TextField(
                         controller: _searchController,
                         decoration: InputDecoration(
-                          hintText:
-                              'Cari topik sesi, nama partner, atau kode booking...',
+                          hintText: 'Cari topik, partner, atau kode booking',
                           fillColor: AppColors.surface,
                           prefixIcon: const Icon(
                             Icons.search_rounded,
@@ -266,6 +289,10 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                           suffixIcon: value.text.isNotEmpty
                               ? IconButton(
                                   tooltip: 'Hapus pencarian',
+                                  constraints: const BoxConstraints(
+                                    minWidth: 44,
+                                    minHeight: 44,
+                                  ),
                                   onPressed: _searchController.clear,
                                   icon: const Icon(
                                     Icons.close_rounded,
@@ -286,11 +313,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
               // 4. Responsive Session List
               Expanded(
                 child: state is SessionLoading
-                    ? const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
-                        ),
-                      )
+                    ? const _SessionListSkeleton()
                     : loaded == null
                         ? _buildEmptyState(context, hasSearch: false)
                         : ValueListenableBuilder<TextEditingValue>(
@@ -311,6 +334,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                                 onRefresh: () =>
                                     context.read<SessionCubit>().loadSessions(),
                                 color: AppColors.primary,
+                                backgroundColor: AppColors.surface,
                                 child: Center(
                                   child: ConstrainedBox(
                                     constraints:
@@ -328,12 +352,16 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                                               28,
                                             ),
                                             itemCount: filtered.length,
-                                            separatorBuilder: (_, __) =>
-                                                const SizedBox(height: 14),
+                                            separatorBuilder: (_, _) =>
+                                                const SizedBox(height: 16),
                                             itemBuilder: (ctx, index) =>
-                                                _buildSessionCard(
-                                              ctx,
-                                              filtered[index],
+                                                _animateCard(
+                                              _buildSessionCard(
+                                                ctx,
+                                                filtered[index],
+                                              ),
+                                              index,
+                                              reduceMotion,
                                             ),
                                           );
                                         }
@@ -349,7 +377,7 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                                             28,
                                           ),
                                           itemCount: rowCount,
-                                          separatorBuilder: (_, __) =>
+                                          separatorBuilder: (_, _) =>
                                               const SizedBox(height: 16),
                                           itemBuilder: (ctx, rowIndex) {
                                             final leftIdx = rowIndex * 2;
@@ -359,18 +387,26 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                                                   CrossAxisAlignment.start,
                                               children: [
                                                 Expanded(
-                                                  child: _buildSessionCard(
-                                                    ctx,
-                                                    filtered[leftIdx],
+                                                  child: _animateCard(
+                                                    _buildSessionCard(
+                                                      ctx,
+                                                      filtered[leftIdx],
+                                                    ),
+                                                    leftIdx,
+                                                    reduceMotion,
                                                   ),
                                                 ),
                                                 const SizedBox(width: 16),
                                                 Expanded(
                                                   child: rightIdx <
                                                           filtered.length
-                                                      ? _buildSessionCard(
-                                                          ctx,
-                                                          filtered[rightIdx],
+                                                      ? _animateCard(
+                                                          _buildSessionCard(
+                                                            ctx,
+                                                            filtered[rightIdx],
+                                                          ),
+                                                          rightIdx,
+                                                          reduceMotion,
                                                         )
                                                       : const SizedBox.shrink(),
                                                 ),
@@ -459,11 +495,11 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
               height: 64,
               decoration: BoxDecoration(
                 color: AppColors.surfaceVariant,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.border),
               ),
               child: Icon(
-                hasSearch ? Icons.search_off_rounded : Icons.event_note_rounded,
+                hasSearch ? Icons.search_off_rounded : Icons.event_note_outlined,
                 size: 28,
                 color: AppColors.textSecondary,
               ),
@@ -475,20 +511,20 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                   : 'Belum ada sesi pada kategori ini',
               style: const TextStyle(
                 fontSize: 15,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               hasSearch
-                  ? 'Coba kata kunci topik, nama partner, atau kode booking lain.'
-                  : 'Pesan sesi baru di tab Eksplor atau terima permintaan belajar yang masuk.',
+                  ? 'Coba kata kunci topik, nama partner, atau kode booking lain'
+                  : 'Pesan sesi baru di tab Eksplor atau terima permintaan belajar yang masuk',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 12.5,
+                fontSize: 13,
                 color: AppColors.textSecondary,
-                height: 1.4,
+                height: 1.45,
               ),
             ),
           ],
@@ -512,23 +548,32 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
                 isError
                     ? Icons.error_outline_rounded
                     : Icons.check_circle_rounded,
-                color: Colors.white,
-                size: 19,
+                color: isError
+                    ? AppColors.dangerDark
+                    : AppColors.dinusGreenDark,
+                size: 20,
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   message,
-                  style: const TextStyle(fontSize: 12.5, color: Colors.white),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ),
             ],
           ),
-          backgroundColor: isError ? AppColors.danger : AppColors.dinusGreen,
+          backgroundColor: AppColors.surface,
           behavior: SnackBarBehavior.floating,
+          elevation: 4,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: AppColors.border),
           ),
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         ),
       );
   }
@@ -539,23 +584,32 @@ class _SessionAttendanceViewState extends State<_SessionAttendanceView> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: AppColors.border),
         ),
         title: const Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: AppColors.danger),
+            Icon(Icons.warning_amber_rounded, color: AppColors.dangerDark, size: 20),
             SizedBox(width: 8),
             Expanded(
               child: Text(
                 'Tolak Sesi Belajar?',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
               ),
             ),
           ],
         ),
         content: const Text(
           '1 Token yang ditahan akan otomatis dikembalikan penuh ke dompet Learner.',
-          style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+          style: TextStyle(
+            fontSize: 13,
+            color: AppColors.textSecondary,
+            height: 1.45,
+          ),
         ),
         actions: [
           TextButton(
@@ -605,24 +659,15 @@ class _RolePill extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(8),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOutCubic,
-              constraints: const BoxConstraints(minHeight: 42),
-              padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+              duration: const Duration(milliseconds: 180),
+              curve: AppTypography.motionCurve,
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
               decoration: BoxDecoration(
                 color: active ? Colors.white : Colors.transparent,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: active
-                    ? const [
-                        BoxShadow(
-                          color: Color(0x26000000),
-                          offset: Offset(0, 2),
-                          blurRadius: 6,
-                        ),
-                      ]
-                    : null,
+                borderRadius: BorderRadius.circular(8),
               ),
               alignment: Alignment.center,
               child: Row(
@@ -636,17 +681,16 @@ class _RolePill extends StatelessWidget {
                         ? AppColors.headerNavy
                         : AppColors.textOnNavySecondary,
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 8),
                   Flexible(
                     child: Text(
                       label,
                       style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                        fontSize: 13,
+                        fontWeight: active ? FontWeight.w600 : FontWeight.w500,
                         color: active
                             ? AppColors.headerNavy
                             : AppColors.textOnNavySecondary,
-                        letterSpacing: -0.2,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -654,6 +698,59 @@ class _RolePill extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SessionListSkeleton extends StatelessWidget {
+  const _SessionListSkeleton();
+
+  static final _placeholder = SessionEntity(
+    id: 'sk_1',
+    bookingCode: 'SWAP-2026-000',
+    skillTitle: 'Memuat sesi belajar aktif mahasiswa',
+    category: SkillCategory.teknologi,
+    tutorId: 't_0',
+    tutorName: 'Tutor Kampus',
+    tutorNim: 'A11.2022.00000',
+    learnerId: 'l_0',
+    learnerName: 'Learner Kampus',
+    learnerNim: 'A11.2023.00000',
+    userRole: SessionRole.learner,
+    scheduledAt: DateTime(2026, 12, 1, 14),
+    isOffline: true,
+    meetingSpot: 'Perpustakaan Gedung H Lantai 2',
+    locationNotes: 'Meja Diskusi',
+    status: SessionStatusType.inProgress,
+    otpCode: '0000',
+    qrToken: 'QR',
+    learningObjectives: const [
+      'Memuat target capaian belajar sesi pertama',
+      'Memuat target capaian belajar sesi kedua',
+    ],
+    completedObjectives: const [true, false],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeletonizer(
+      enabled: true,
+      effect: AppTheme.skeletonEffect,
+      containersColor: AppColors.surface,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              SessionCard(session: _placeholder),
+              const SizedBox(height: 16),
+              SessionCard(session: _placeholder),
+            ],
           ),
         ),
       ),

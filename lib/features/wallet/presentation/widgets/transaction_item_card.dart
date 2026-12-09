@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/token_transaction.dart';
 
 class TransactionItemCard extends StatelessWidget {
@@ -28,9 +29,48 @@ class TransactionItemCard extends StatelessWidget {
     return '${dt.day} ${months[dt.month - 1]} ${dt.year} • $hour:$min WIB';
   }
 
+  static Color _aaColorForType(TransactionType type) {
+    switch (type) {
+      case TransactionType.initialGrant:
+        return AppColors.primaryDark;
+      case TransactionType.escrowHold:
+        return AppColors.escrowPurpleDark;
+      case TransactionType.escrowRelease:
+        return AppColors.dinusGreenDark;
+      case TransactionType.escrowRefund:
+        return const Color(0xFF0369A1);
+      case TransactionType.emergencyFaucet:
+        return AppColors.tokenGoldDark;
+    }
+  }
+
+  static Color _bgColorForType(TransactionType type) {
+    switch (type) {
+      case TransactionType.initialGrant:
+        return AppColors.primaryFill;
+      case TransactionType.escrowHold:
+        return AppColors.escrowPurpleBg;
+      case TransactionType.escrowRelease:
+        return AppColors.dinusGreenBg;
+      case TransactionType.escrowRefund:
+        return const Color(0xFFE0F2FE);
+      case TransactionType.emergencyFaucet:
+        return AppColors.tokenGoldBg;
+    }
+  }
+
   static void showDetailSheet(BuildContext context, TokenTransaction tx) {
     final isCredit = tx.isCredit;
-    final amountColor = isCredit ? AppColors.dinusGreen : AppColors.danger;
+    final amountColor =
+        isCredit ? AppColors.dinusGreenDark : AppColors.dangerDark;
+    final amountBg = isCredit
+        ? AppColors.dinusGreenBg
+        : AppColors.danger.withValues(alpha: 0.1);
+    final amountBorder = isCredit
+        ? AppColors.dinusGreen.withValues(alpha: 0.28)
+        : AppColors.danger.withValues(alpha: 0.25);
+    final typeColor = _aaColorForType(tx.type);
+    final typeBg = _bgColorForType(tx.type);
 
     showModalBottomSheet<void>(
       context: context,
@@ -39,7 +79,7 @@ class TransactionItemCard extends StatelessWidget {
       builder: (ctx) => Container(
         decoration: const BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         child: SafeArea(
@@ -62,13 +102,13 @@ class TransactionItemCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: 42,
-                    height: 42,
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
-                      color: tx.type.color.withValues(alpha: 0.12),
+                      color: typeBg,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(tx.type.icon, size: 22, color: tx.type.color),
+                    child: Icon(tx.type.icon, size: 22, color: typeColor),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -78,46 +118,44 @@ class TransactionItemCard extends StatelessWidget {
                         Text(
                           tx.type.label,
                           style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w800,
-                            color: tx.type.color,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: typeColor,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           tx.title,
                           style: const TextStyle(
-                            fontSize: 15.5,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
                           ),
                         ),
                       ],
                     ),
                   ),
+                  const SizedBox(width: 8),
                   Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
-                      color: amountColor.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: amountColor.withValues(alpha: 0.25),
-                      ),
+                      color: amountBg,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: amountBorder),
                     ),
                     child: Text(
                       tx.formattedAmount,
-                      style: TextStyle(
+                      style: AppTypography.mono(
                         fontSize: 14,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: amountColor,
-                        fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               Text(
                 tx.description,
                 style: const TextStyle(
@@ -126,13 +164,13 @@ class TransactionItemCard extends StatelessWidget {
                   height: 1.45,
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppColors.border),
                 ),
                 child: Column(
@@ -180,7 +218,7 @@ class TransactionItemCard extends StatelessWidget {
                     const Icon(
                       Icons.info_outline_rounded,
                       size: 16,
-                      color: AppColors.primary,
+                      color: AppColors.primaryDark,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -189,7 +227,7 @@ class TransactionItemCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 12,
                           color: AppColors.primaryDark,
-                          height: 1.35,
+                          height: 1.4,
                         ),
                       ),
                     ),
@@ -214,79 +252,87 @@ class TransactionItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isCredit = transaction.isCredit;
-    final color = isCredit ? AppColors.dinusGreen : AppColors.danger;
+    final amountColor =
+        isCredit ? AppColors.dinusGreenDark : AppColors.dangerDark;
+    final amountBg = isCredit
+        ? AppColors.dinusGreenBg
+        : AppColors.danger.withValues(alpha: 0.1);
+    final amountBorder = isCredit
+        ? AppColors.dinusGreen.withValues(alpha: 0.28)
+        : AppColors.danger.withValues(alpha: 0.22);
+    final typeColor = _aaColorForType(transaction.type);
+    final typeBg = _bgColorForType(transaction.type);
 
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.border),
         boxShadow: AppColors.clayShadow,
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(20),
           onTap: () {
             HapticFeedback.selectionClick();
             showDetailSheet(context, transaction);
           },
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top Row: Type Badge & Date
+                // Top Row: Type Badge & Transaction Code
                 Row(
                   children: [
                     Container(
-                      width: 30,
-                      height: 30,
+                      width: 32,
+                      height: 32,
                       decoration: BoxDecoration(
-                        color: transaction.type.color.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(9),
+                        color: typeBg,
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
                         transaction.type.icon,
                         size: 16,
-                        color: transaction.type.color,
+                        color: typeColor,
                       ),
                     ),
                     const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
-                        vertical: 3,
+                        vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: transaction.type.color.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(7),
+                        color: typeBg,
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         transaction.type.label,
                         style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
-                          color: transaction.type.color,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: typeColor,
                         ),
                       ),
                     ),
                     const Spacer(),
                     Text(
                       transaction.transactionCode,
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.mono(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.textTertiary,
-                        fontFeatures: [FontFeature.tabularFigures()],
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 11),
+                const SizedBox(height: 12),
 
                 // Title & Amount Row
                 Row(
@@ -299,19 +345,18 @@ class TransactionItemCard extends StatelessWidget {
                           Text(
                             transaction.title,
                             style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
-                              letterSpacing: -0.2,
                             ),
                           ),
-                          const SizedBox(height: 3),
+                          const SizedBox(height: 4),
                           Text(
                             transaction.description,
                             style: const TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12.5,
                               color: AppColors.textSecondary,
-                              height: 1.38,
+                              height: 1.4,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -326,24 +371,23 @@ class TransactionItemCard extends StatelessWidget {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: color.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: color.withValues(alpha: 0.22)),
+                        color: amountBg,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: amountBorder),
                       ),
                       child: Text(
                         transaction.formattedAmount,
-                        style: TextStyle(
+                        style: AppTypography.mono(
                           fontSize: 13,
-                          fontWeight: FontWeight.w900,
-                          color: color,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+                          fontWeight: FontWeight.w700,
+                          color: amountColor,
                         ),
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 const Divider(height: 1, color: AppColors.border),
                 const SizedBox(height: 8),
 
@@ -355,34 +399,32 @@ class TransactionItemCard extends StatelessWidget {
                         transaction.counterpartyName != null
                             ? '${transaction.counterpartyName} • ${formatDate(transaction.timestamp)}'
                             : formatDate(transaction.timestamp),
-                        style: const TextStyle(
-                          fontSize: 10.5,
+                        style: AppTypography.mono(
+                          fontSize: 12,
                           color: AppColors.textSecondary,
                           fontWeight: FontWeight.w500,
-                          fontFeatures: [FontFeature.tabularFigures()],
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     if (transaction.bookingCode != null) ...[
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 2,
+                          horizontal: 8,
+                          vertical: 4,
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.surfaceVariant,
-                          borderRadius: BorderRadius.circular(5),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           transaction.bookingCode!,
-                          style: const TextStyle(
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w700,
+                          style: AppTypography.mono(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textSecondary,
-                            fontFeatures: [FontFeature.tabularFigures()],
                           ),
                         ),
                       ),
@@ -420,8 +462,8 @@ class _DetailRow extends StatelessWidget {
           child: Text(
             label,
             style: const TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w600,
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
               color: AppColors.textSecondary,
             ),
           ),
@@ -430,11 +472,10 @@ class _DetailRow extends StatelessWidget {
           child: Text(
             value,
             textAlign: TextAlign.right,
-            style: const TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
+            style: AppTypography.mono(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
-              fontFeatures: [FontFeature.tabularFigures()],
             ),
           ),
         ),

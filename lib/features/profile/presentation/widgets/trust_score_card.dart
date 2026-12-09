@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 
 class TrustScoreCard extends StatelessWidget {
   final int trustScore;
@@ -9,17 +10,25 @@ class TrustScoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final normalized = (trustScore / 100).clamp(0.0, 1.0);
-    final Color statusColor;
+    final Color statusTextColor;
+    final Color statusBarColor;
+    final Color statusBgColor;
     final String statusLabel;
 
     if (trustScore >= 90) {
-      statusColor = AppColors.dinusGreen;
+      statusTextColor = AppColors.dinusGreenDark;
+      statusBarColor = AppColors.dinusGreen;
+      statusBgColor = AppColors.dinusGreenBg;
       statusLabel = 'Sangat Baik';
     } else if (trustScore >= 75) {
-      statusColor = AppColors.primary;
+      statusTextColor = AppColors.primaryDark;
+      statusBarColor = AppColors.primary;
+      statusBgColor = AppColors.primaryFill;
       statusLabel = 'Baik';
     } else {
-      statusColor = AppColors.tokenGoldDark;
+      statusTextColor = AppColors.tokenGoldDark;
+      statusBarColor = AppColors.tokenGold;
+      statusBgColor = AppColors.tokenGoldBg;
       statusLabel = 'Perlu Ditingkatkan';
     }
 
@@ -29,7 +38,7 @@ class TrustScoreCard extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: statusColor.withValues(alpha: 0.28),
+          color: statusBarColor.withValues(alpha: 0.28),
         ),
         boxShadow: AppColors.clayShadow,
       ),
@@ -40,25 +49,25 @@ class TrustScoreCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 34,
-                height: 34,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+                  color: statusBgColor,
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
                   Icons.shield_rounded,
                   size: 18,
-                  color: statusColor,
+                  color: statusTextColor,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               const Expanded(
                 child: Text(
                   'Skor Kepercayaan',
                   style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                   maxLines: 1,
@@ -67,28 +76,29 @@ class TrustScoreCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.12),
+                  color: statusBgColor,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   statusLabel,
                   style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w800,
-                    color: statusColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: statusTextColor,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 8,
-            runSpacing: 6,
+            runSpacing: 8,
             children: [
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -97,23 +107,20 @@ class TrustScoreCard extends StatelessWidget {
                 children: [
                   Text(
                     '$trustScore',
-                    style: TextStyle(
-                      fontSize: 34,
-                      fontWeight: FontWeight.w900,
-                      color: statusColor,
+                    style: AppTypography.mono(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w700,
+                      color: statusTextColor,
                       height: 1.0,
-                      letterSpacing: -1.0,
-                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                   const SizedBox(width: 4),
-                  const Text(
+                  Text(
                     '/ 100 Poin',
-                    style: TextStyle(
+                    style: AppTypography.mono(
                       fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.textSecondary,
-                      fontFeatures: [FontFeature.tabularFigures()],
                     ),
                   ),
                 ],
@@ -124,14 +131,14 @@ class TrustScoreCard extends StatelessWidget {
                   Icon(
                     Icons.check_circle_outline_rounded,
                     size: 14,
-                    color: statusColor,
+                    color: statusTextColor,
                   ),
                   const SizedBox(width: 4),
                   const Text(
                     '0 Catatan Pelanggaran',
                     style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -139,23 +146,23 @@ class TrustScoreCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
               value: normalized,
               backgroundColor: AppColors.surfaceVariant,
-              valueColor: AlwaysStoppedAnimation<Color>(statusColor),
+              valueColor: AlwaysStoppedAnimation<Color>(statusBarColor),
               minHeight: 8,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           const Text(
-            'Skor diperbarui otomatis dari ketepatan waktu presensi tatap muka di kampus dan ulasan teman belajarmu.',
+            'Skor diperbarui otomatis dari ketepatan waktu presensi dan ulasan teman belajar',
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               color: AppColors.textSecondary,
-              height: 1.4,
+              height: 1.45,
             ),
           ),
         ],
